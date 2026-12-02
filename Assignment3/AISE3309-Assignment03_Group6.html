@@ -58,22 +58,22 @@ td code { font-size: 8pt; }
 <div class="tr l1"><span>1. Task 1: SQL Database Schema Creation</span><span class="dots"></span><span>4</span></div>
 <div class="tr l2"><span>1.1 Design decisions</span><span class="dots"></span><span>4</span></div>
 <div class="tr l2"><span>1.2 CREATE TABLE statements and responses</span><span class="dots"></span><span>4</span></div>
-<div class="tr l2"><span>1.3 DESCRIBE output for each relation</span><span class="dots"></span><span>9</span></div>
-<div class="tr l2"><span>1.4 Constraints not enforced by the DBMS</span><span class="dots"></span><span>11</span></div>
-<div class="tr l1"><span>2. Task 2: Basic Data Insertion</span><span class="dots"></span><span>12</span></div>
-<div class="tr l1"><span>3. Task 3: Substantial Data Loading</span><span class="dots"></span><span>14</span></div>
-<div class="tr l2"><span>3.1 How to rebuild the database</span><span class="dots"></span><span>14</span></div>
-<div class="tr l2"><span>3.2 Coverage of edge cases</span><span class="dots"></span><span>14</span></div>
-<div class="tr l2"><span>3.3 Integrity checks and relation sizes</span><span class="dots"></span><span>14</span></div>
-<div class="tr l2"><span>3.4 Sample records</span><span class="dots"></span><span>17</span></div>
-<div class="tr l2"><span>3.5 Database dump</span><span class="dots"></span><span>19</span></div>
-<div class="tr l1"><span>4. Task 4: SQL Queries (SELECT)</span><span class="dots"></span><span>20</span></div>
-<div class="tr l1"><span>5. Task 5: Data Modification Commands</span><span class="dots"></span><span>24</span></div>
-<div class="tr l1"><span>6. Task 6: View Creation and Evaluation</span><span class="dots"></span><span>28</span></div>
-<div class="tr l2"><span>6.1 Are the views updatable?</span><span class="dots"></span><span>31</span></div>
-<div class="tr l1"><span>7. Notes on ISO SQL</span><span class="dots"></span><span>33</span></div>
-<div class="tr l1"><span>8. AI Use</span><span class="dots"></span><span>34</span></div>
-<div class="tr l1"><span>9. Team Contribution Efforts</span><span class="dots"></span><span>35</span></div>
+<div class="tr l2"><span>1.3 DESCRIBE output for each relation</span><span class="dots"></span><span>10</span></div>
+<div class="tr l2"><span>1.4 Constraints not enforced by the DBMS</span><span class="dots"></span><span>12</span></div>
+<div class="tr l1"><span>2. Task 2: Basic Data Insertion</span><span class="dots"></span><span>13</span></div>
+<div class="tr l1"><span>3. Task 3: Substantial Data Loading</span><span class="dots"></span><span>19</span></div>
+<div class="tr l2"><span>3.1 How to rebuild the database</span><span class="dots"></span><span>19</span></div>
+<div class="tr l2"><span>3.2 Coverage of edge cases</span><span class="dots"></span><span>19</span></div>
+<div class="tr l2"><span>3.3 Integrity checks and relation sizes</span><span class="dots"></span><span>19</span></div>
+<div class="tr l2"><span>3.4 Sample records</span><span class="dots"></span><span>23</span></div>
+<div class="tr l2"><span>3.5 Database dump</span><span class="dots"></span><span>25</span></div>
+<div class="tr l1"><span>4. Task 4: SQL Queries (SELECT)</span><span class="dots"></span><span>26</span></div>
+<div class="tr l1"><span>5. Task 5: Data Modification Commands</span><span class="dots"></span><span>39</span></div>
+<div class="tr l1"><span>6. Task 6: View Creation and Evaluation</span><span class="dots"></span><span>46</span></div>
+<div class="tr l2"><span>6.1 Are the views updatable?</span><span class="dots"></span><span>52</span></div>
+<div class="tr l1"><span>7. Notes on ISO SQL</span><span class="dots"></span><span>54</span></div>
+<div class="tr l1"><span>8. AI Use</span><span class="dots"></span><span>55</span></div>
+<div class="tr l1"><span>9. Team Contribution Efforts</span><span class="dots"></span><span>56</span></div>
 <h2 class="sec pb">0.&nbsp; Final Schema Evaluation and Refinement</h2>
 <p>Assignment 3 starts with a final, critical evaluation of the Assignment 2 schema. The peer review of Assignment 2 raised four points; the table records what changed and why. Every relation is still in BCNF: the only new determinants are the changed alternate keys, and both are candidate keys.</p>
 <table width="100%" style="width:100%">
@@ -363,7 +363,7 @@ Records: 0  Duplicates: 0  Warnings: 0</pre></div>
 <div class="stmt"><pre class="sql">-- Price Match: all offers for one part ordered by price. Also serves the FK to Part, so InnoDB reuses it instead of building a separate FK index.
 CREATE INDEX ix_Listing_Part_Price ON Listing (ManufacturerName, Manufacturer_PartNum, UnitPrice);</pre><pre class="out">Query OK, 0 rows affected (0.124 sec)
 Records: 0  Duplicates: 0  Warnings: 0</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t1_create.png</b><br>Run task3.sql on an empty database. Action Output panel showing every CREATE TABLE and CREATE INDEX with its response (0 row(s) affected).</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t1_create.png"><p class="shotlabel ok">Figure: MySQL Workbench, Run task3.sql on an empty database. Action Output panel showing every CREATE TABLE and CREATE INDEX with its response (0 row(s) affected).</p></div>
 <h3 class="pb">1.3&nbsp; DESCRIBE output for each relation</h3>
 <p>The handout accepts the CREATE TABLE responses above <i>or</i> DESCRIBE output. Both are given; the DESCRIBE output below was recorded with the mysql client.</p>
 <div class="stmt"><pre class="sql">DESCRIBE Customer;</pre><pre class="out">+--------------+--------------+------+-----+---------+-------+
@@ -612,7 +612,7 @@ VALUES (&#x27;task2.demo@example.com&#x27;, &#x27;Rover Rev A&#x27;, &#x27;Espre
 | task2.demo@example.com | Rover Rev A | Espressif        | ESP32-C3-MINI-1      |        1 |
 +------------------------+-------------+------------------+----------------------+----------+
 1 row in set (0.001 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t2_select1.png</b><br>task4.sql: result grid of the 1st SELECT * FROM BOMLine (after INSERT 1).</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t2_select1.png"><p class="shotlabel ok">Figure: MySQL Workbench, task4.sql: result grid of the 1st SELECT * FROM BOMLine (after INSERT 1).</p></div>
 <div class="stmt"><pre class="sql">-- ---------------------------------------------------------------------------
 -- INSERT 2: several rows in ONE statement, with an explicit column list in a
 -- DIFFERENT order from the table (Quantity first, the BOM key last).
@@ -634,7 +634,7 @@ Records: 3  Duplicates: 0  Warnings: 0</pre></div>
 | task2.demo@example.com | Rover Rev A | Wurth Elektronik | 61300411121          |        2 |
 +------------------------+-------------+------------------+----------------------+----------+
 4 rows in set (0.001 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t2_select2.png</b><br>task4.sql: result grid of the 2nd SELECT * FROM BOMLine (after INSERT 2).</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t2_select2.png"><p class="shotlabel ok">Figure: MySQL Workbench, task4.sql: result grid of the 2nd SELECT * FROM BOMLine (after INSERT 2).</p></div>
 <div class="stmt"><pre class="sql">-- ---------------------------------------------------------------------------
 -- INSERT 3: INSERT ... SELECT. The new tuples are the RESULT OF A QUERY, not
 -- literals: Rev B of the rover starts as a copy of Rev A, with double the
@@ -662,8 +662,8 @@ Records: 3  Duplicates: 0  Warnings: 0</pre></div>
 | task2.demo@example.com | Rover Rev B | Wurth Elektronik | 61300411121          |        4 |
 +------------------------+-------------+------------------+----------------------+----------+
 7 rows in set (0.001 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t2_select3.png</b><br>task4.sql: result grid of the 3rd SELECT * FROM BOMLine (after INSERT 3).</div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t2_output.png</b><br>task4.sql: Action Output panel with the response of each INSERT.</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t2_select3.png"><p class="shotlabel ok">Figure: MySQL Workbench, task4.sql: result grid of the 3rd SELECT * FROM BOMLine (after INSERT 3).</p></div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t2_output.png"><p class="shotlabel ok">Figure: MySQL Workbench, task4.sql: Action Output panel with the response of each INSERT.</p></div>
 <h2 class="sec pb">3.&nbsp; Task 3: Substantial Data Loading</h2>
 <p><code>SRC/generate_data.py</code> (Python 3, standard library only, fixed seed 3309) fabricates the data and writes <code>SRC/load_data.sql</code>: multi-row <code>INSERT INTO ... VALUES</code> batches of 500 tuples inside one <code>START TRANSACTION ... COMMIT</code>, in dependency order (parents first). The data is mock data: manufacturer and distributor names look real, but every part, price, address and review is invented. Before writing anything, the script asserts every key, every foreign key and constraints C1 to C6, because the DBMS does not enforce C3, C4 and C5.</p>
 <h3>3.1&nbsp; How to rebuild the database</h3>
@@ -835,7 +835,7 @@ UNION ALL SELECT &#x27;Review&#x27;, COUNT(*) FROM Review;</pre><pre class="out"
 | Review          |   1500 |
 +-----------------+--------+
 12 rows in set (0.109 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t3_counts.png</b><br>check_data.sql: result grid of the final row-count query (tuples per relation).</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t3_counts.png"><p class="shotlabel ok">Figure: MySQL Workbench, check_data.sql: result grid of the final row-count query (tuples per relation).</p></div>
 <h3 class="pb">3.4&nbsp; Sample records</h3>
 <h4>Customer</h4>
 <p>The first row is the showcase customer that the rows below belong to.</p>
@@ -1001,7 +1001,7 @@ ORDER BY ShippingFee, Name;</pre><pre class="out">+--------------------+--------
 | SparkFun           | https://www.sparkfun.com          |        6.75 |
 +--------------------+-----------------------------------+-------------+
 7 rows in set (0.003 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t4_q1.png</b><br>task6.sql: Q1 with its result grid.</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t4_q1.png"><p class="shotlabel ok">Figure: MySQL Workbench, task6.sql: Q1 with its result grid.</p></div>
 <h4>Q2</h4>
 <div class="stmt"><pre class="sql">-- ---------------------------------------------------------------------------
 -- Q2 (multi-table inner join over a composite key, computed column).
@@ -1025,7 +1025,7 @@ ORDER BY CostFor100;</pre><pre class="out">+------------------+-----------------
 | Vishay           | Avnet             | AV-000013           | Tray      |      0.25 |        119605 |          11 |      25.00 |
 +------------------+-------------------+---------------------+-----------+-----------+---------------+-------------+------------+
 2 rows in set (0.007 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t4_q2.png</b><br>task6.sql: Q2 with its result grid.</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t4_q2.png"><p class="shotlabel ok">Figure: MySQL Workbench, task6.sql: Q2 with its result grid.</p></div>
 <h4>Q3</h4>
 <div class="stmt"><pre class="sql">-- ---------------------------------------------------------------------------
 -- Q3 (LEFT OUTER JOIN with GROUP BY and aggregates).
@@ -1065,7 +1065,7 @@ ORDER BY TotalCost DESC;</pre><pre class="out">+-------------------------------+
 | Empty Draft                   |             0 |             0 |      0.00 |
 +-------------------------------+---------------+---------------+-----------+
 9 rows in set (0.009 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t4_q3.png</b><br>task6.sql: Q3 with its result grid.</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t4_q3.png"><p class="shotlabel ok">Figure: MySQL Workbench, task6.sql: Q3 with its result grid.</p></div>
 <h4>Q4</h4>
 <div class="stmt"><pre class="sql">-- ---------------------------------------------------------------------------
 -- Q4 (GROUP BY with HAVING on two aggregates).
@@ -1101,7 +1101,7 @@ ORDER BY AvgStarRating DESC, Reviews DESC, p.ManufacturerName, p.Manufacturer_Pa
 | Vishay             | RC23965-A            | 47k Ohm 0805 Resistor 5%    | Resistor   |       6 |        4.5000 |
 +--------------------+----------------------+-----------------------------+------------+---------+---------------+
 16 rows in set (0.289 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t4_q4.png</b><br>task6.sql: Q4 with its result grid.</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t4_q4.png"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t4_q4_2.png"><p class="shotlabel ok">Figure: MySQL Workbench, task6.sql: Q4 with its result grid.</p></div>
 <h4>Q5</h4>
 <div class="stmt"><pre class="sql">-- ---------------------------------------------------------------------------
 -- Q5 (correlated EXISTS and NOT EXISTS).
@@ -1133,7 +1133,7 @@ ORDER BY p.ManufacturerName, p.Manufacturer_PartNum;</pre><pre class="out">+----
 | Texas Instruments  | OA30825-D            | Op-Amp 0402 2975   |
 +--------------------+----------------------+--------------------+
 8 rows in set (0.048 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t4_q5.png</b><br>task6.sql: Q5 with its result grid.</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t4_q5.png"><p class="shotlabel ok">Figure: MySQL Workbench, task6.sql: Q5 with its result grid.</p></div>
 <h4>Q6</h4>
 <div class="stmt"><pre class="sql">-- ---------------------------------------------------------------------------
 -- Q6 (scalar subquery with an aggregate, compared in WHERE).
@@ -1167,7 +1167,7 @@ ORDER BY LineCost DESC, l.DistributorName;</pre><pre class="out">+--------------
 | Bourns           | RC18330-H            |       10 | TME                | TM-002509           |      0.03 |     0.30 |
 +------------------+----------------------+----------+--------------------+---------------------+-----------+----------+
 7 rows in set (0.012 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t4_q6.png</b><br>task6.sql: Q6 with its result grid.</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t4_q6.png"><p class="shotlabel ok">Figure: MySQL Workbench, task6.sql: Q6 with its result grid.</p></div>
 <h4>Q7</h4>
 <div class="stmt"><pre class="sql">-- ---------------------------------------------------------------------------
 -- Q7 (set operation: UNION).
@@ -1195,7 +1195,7 @@ ORDER BY AltManufacturer;</pre><pre class="out">+-----------------+------------+
 | Vishay          | 1N4148     | 1N4148 Small Signal Diode 100V | stored as Part2 |
 +-----------------+------------+--------------------------------+-----------------+
 2 rows in set (0.020 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t4_q7.png</b><br>task6.sql: Q7 with its result grid.</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t4_q7.png"><p class="shotlabel ok">Figure: MySQL Workbench, task6.sql: Q7 with its result grid.</p></div>
 <h2 class="sec pb">5.&nbsp; Task 5: Data Modification Commands</h2>
 <p>M1 is an <code>INSERT ... SELECT</code>, M2 an <code>UPDATE</code> of 129 tuples chosen by a subquery, and M3 a <code>DELETE</code> chosen by a correlated <code>NOT EXISTS</code> that cascades to CartLine. M2b and M3b fail on purpose to show a CHECK constraint and an ON DELETE RESTRICT foreign key rejecting a change. Each command sits between SELECTs that show its effect. The file runs in one transaction that ends with ROLLBACK, so it can be rerun and the database stays equal to the dump.</p>
 <pre class="sql">-- task7.sql: Task 5, three data modification commands
@@ -1274,7 +1274,7 @@ ORDER BY bl.ManufacturerName, bl.Manufacturer_PartNum;</pre><pre class="out">+--
 | Battery Charger (copied) | Yageo            | CC15313-F            |       10 |
 +--------------------------+------------------+----------------------+----------+
 5 rows in set (0.001 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t5_m1.png</b><br>task7.sql: result grid of the SELECT after M1 (Jordan&#x27;s 5 copied lines).</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t5_m1.png"><p class="shotlabel ok">Figure: MySQL Workbench, task7.sql: result grid of the SELECT after M1 (Jordan&#x27;s 5 copied lines).</p></div>
 <div class="stmt"><pre class="sql">-- ---------------------------------------------------------------------------
 -- M2: UPDATE many tuples, chosen by a subquery on another relation.
 -- LCSC raises the price of all its capacitor listings by 10% and records the
@@ -1312,7 +1312,7 @@ WHERE DistributorName = &#x27;LCSC&#x27;
 |                   129 | 0.528140 |
 +-----------------------+----------+
 1 row in set (0.011 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t5_m2.png</b><br>task7.sql: result grid of the SELECT after M2 (129 listings, higher average price).</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t5_m2.png"><p class="shotlabel ok">Figure: MySQL Workbench, task7.sql: result grid of the SELECT after M2 (129 listings, higher average price).</p></div>
 <div class="stmt"><pre class="sql">-- M2b (fails on purpose): a $1.00 discount on every LCSC listing would make
 -- the cheap ones negative. CHECK ck_Listing_price (C1: UnitPrice &gt;= 0)
 -- rejects the WHOLE statement (expected: ERROR 3819), so no row changes.
@@ -1358,7 +1358,7 @@ FROM ShoppingCart;</pre><pre class="out">+-------+-----------+
 |   182 |      1110 |
 +-------+-----------+
 1 row in set (0.123 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t5_m3.png</b><br>task7.sql: result grid of the SELECT after M3 (182 carts, 1110 cart lines).</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t5_m3.png"><p class="shotlabel ok">Figure: MySQL Workbench, task7.sql: result grid of the SELECT after M3 (182 carts, 1110 cart lines).</p></div>
 <div class="stmt"><pre class="sql">-- No orphaned cart line is left behind
 SELECT COUNT(*) AS OrphanCartLines
 FROM CartLine c
@@ -1381,7 +1381,7 @@ WHERE ManufacturerName = &#x27;Eaton&#x27; AND Category = &#x27;Fuse&#x27;;</pre
 +------------+
 1 row in set (0.003 sec)</pre></div>
 <div class="stmt"><pre class="sql">ROLLBACK;</pre><pre class="out">Query OK, 0 rows affected (0.099 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t5_output.png</b><br>task7.sql: Action Output panel for the whole file, showing the M1-M3 responses (rows affected) and the M2b/M3b errors 3819 and 1451.</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t5_output.png"><p class="shotlabel ok">Figure: MySQL Workbench, task7.sql: Action Output panel for the whole file, showing the M1-M3 responses (rows affected) and the M2b/M3b errors 3819 and 1451.</p></div>
 <h2 class="sec pb">6.&nbsp; Task 6: View Creation and Evaluation</h2>
 <p><b>BOMTotals</b> (not updatable) gives each BOM's /NumberOfParts, /UnpricedParts and /TotalCost. <b>InStockListing</b> (updatable, WITH CHECK OPTION) holds the listings that can be bought now. The script shows each CREATE VIEW, a query on each view, and modification attempts on both.</p>
 <pre class="sql">-- task8.sql: Task 6, two views, a query on each, and modification attempts
@@ -1452,7 +1452,7 @@ SELECT DistributorName, Distributor_PartNum, ManufacturerName, Manufacturer_Part
 FROM Listing
 WHERE StockQuantity &gt; 0
 WITH CHECK OPTION;</pre><pre class="out">Query OK, 0 rows affected (0.015 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t6_create.png</b><br>task8.sql: Action Output panel with the two CREATE VIEW responses.</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t6_create.png"><p class="shotlabel ok">Figure: MySQL Workbench, task8.sql: Action Output panel with the two CREATE VIEW responses.</p></div>
 <div class="stmt"><pre class="sql">-- ---------------------------------------------------------------------------
 -- Queries on the views
 -- ---------------------------------------------------------------------------
@@ -1474,7 +1474,7 @@ ORDER BY t.TotalCost DESC;</pre><pre class="out">+---------------------------+--
 | Open LED Matrix Clock     | leila.patel143@example.com |             8 |     15.42 |
 +---------------------------+----------------------------+---------------+-----------+
 4 rows in set (0.702 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t6_v1_query.png</b><br>task8.sql: result grid of the query on BOMTotals.</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t6_v1_query.png"><p class="shotlabel ok">Figure: MySQL Workbench, task8.sql: result grid of the query on BOMTotals.</p></div>
 <div class="stmt"><pre class="sql">-- Query on V2: every in-stock offer for the generic 1N4148 diode, with the
 -- distributor&#x27;s shipping fee.
 SELECT v.ManufacturerName, v.DistributorName, v.Distributor_PartNum, v.Packaging,
@@ -1493,7 +1493,7 @@ ORDER BY v.UnitPrice;</pre><pre class="out">+------------------+----------------
 | Vishay           | Avnet              | AV-000013           | Tray        |      0.25 |        119605 |        0.00 |
 +------------------+--------------------+---------------------+-------------+-----------+---------------+-------------+
 6 rows in set (0.060 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t6_v2_query.png</b><br>task8.sql: result grid of the query on InStockListing.</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t6_v2_query.png"><p class="shotlabel ok">Figure: MySQL Workbench, task8.sql: result grid of the query on InStockListing.</p></div>
 <div class="stmt"><pre class="sql">-- ---------------------------------------------------------------------------
 -- Modification attempts
 -- ---------------------------------------------------------------------------
@@ -1556,7 +1556,7 @@ FROM Listing WHERE Distributor_PartNum LIKE &#x27;DK-1N4148-%&#x27;;</pre><pre c
 +-----------------+---------------------+-----------+---------------+
 1 row in set (0.011 sec)</pre></div>
 <div class="stmt"><pre class="sql">ROLLBACK;</pre><pre class="out">Query OK, 0 rows affected (0.021 sec)</pre></div>
-<div class="shot missing"><b>Screenshot needed: screenshots/t6_modify.png</b><br>task8.sql: Action Output panel for the modification attempts (errors 1471, 1288, 1369, 1369 and the successful INSERT and UPDATE).</div>
+<div class="shot"><img src="file:///C:/Users/leism/Documents/Western/AISE-3309/project/Assignment3/screenshots/t6_modify.png"><p class="shotlabel ok">Figure: MySQL Workbench, task8.sql: Action Output panel for the modification attempts (errors 1471, 1288, 1369, 1369 and the successful INSERT and UPDATE).</p></div>
 <h3 class="pb">6.1&nbsp; Are the views updatable?</h3>
 <h4>The ISO rules (Connolly &amp; Begg, ch. 7) used below</h4>
 <p>A view is updatable only if: 1. DISTINCT is not specified; 2. every element in the SELECT list is a column name (no expressions, constants or aggregates), and no column appears more than once; 3. the FROM clause names exactly one table (no joins, UNION, INTERSECT or EXCEPT); if that table is a view, it must be updatable too; 4. the WHERE clause has no nested SELECT that refers to the table in FROM; 5. there is no GROUP BY or HAVING.</p>

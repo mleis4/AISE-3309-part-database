@@ -16,26 +16,26 @@ The report already shows every statement's response as text (recorded by `captur
 
 | | File | Task | What to capture |
 |---|---|---|---|
-| [ ] | `t1_create.png` | Task 1 | Run task3.sql on an empty database. Action Output panel showing every CREATE TABLE and CREATE INDEX with its response (0 row(s) affected). |
-| [ ] | `t2_select1.png` | Task 2 | task4.sql: result grid of the 1st SELECT * FROM BOMLine (after INSERT 1). |
-| [ ] | `t2_select2.png` | Task 2 | task4.sql: result grid of the 2nd SELECT * FROM BOMLine (after INSERT 2). |
-| [ ] | `t2_select3.png` | Task 2 | task4.sql: result grid of the 3rd SELECT * FROM BOMLine (after INSERT 3). |
-| [ ] | `t2_output.png` | Task 2 | task4.sql: Action Output panel with the response of each INSERT. |
-| [ ] | `t3_counts.png` | Task 3 | check_data.sql: result grid of the final row-count query (tuples per relation). |
-| [ ] | `t4_q1.png` | Task 4 | task6.sql: Q1 with its result grid. |
-| [ ] | `t4_q2.png` | Task 4 | task6.sql: Q2 with its result grid. |
-| [ ] | `t4_q3.png` | Task 4 | task6.sql: Q3 with its result grid. |
-| [ ] | `t4_q4.png` | Task 4 | task6.sql: Q4 with its result grid. |
-| [ ] | `t4_q5.png` | Task 4 | task6.sql: Q5 with its result grid. |
-| [ ] | `t4_q6.png` | Task 4 | task6.sql: Q6 with its result grid. |
-| [ ] | `t4_q7.png` | Task 4 | task6.sql: Q7 with its result grid. |
-| [ ] | `t5_m1.png` | Task 5 | task7.sql: result grid of the SELECT after M1 (Jordan's 5 copied lines). |
-| [ ] | `t5_m2.png` | Task 5 | task7.sql: result grid of the SELECT after M2 (129 listings, higher average price). |
-| [ ] | `t5_m3.png` | Task 5 | task7.sql: result grid of the SELECT after M3 (182 carts, 1110 cart lines). |
-| [ ] | `t5_output.png` | Task 5 | task7.sql: Action Output panel for the whole file, showing the M1-M3 responses (rows affected) and the M2b/M3b errors 3819 and 1451. |
-| [ ] | `t6_create.png` | Task 6 | task8.sql: Action Output panel with the two CREATE VIEW responses. |
-| [ ] | `t6_v1_query.png` | Task 6 | task8.sql: result grid of the query on BOMTotals. |
-| [ ] | `t6_v2_query.png` | Task 6 | task8.sql: result grid of the query on InStockListing. |
-| [ ] | `t6_modify.png` | Task 6 | task8.sql: Action Output panel for the modification attempts (errors 1471, 1288, 1369, 1369 and the successful INSERT and UPDATE). |
+| [x] | `t1_create.png` | Task 1 | Run task3.sql on an empty database. Action Output panel showing every CREATE TABLE and CREATE INDEX with its response (0 row(s) affected). |
+| [x] | `t2_select1.png` | Task 2 | task4.sql: result grid of the 1st SELECT * FROM BOMLine (after INSERT 1). |
+| [x] | `t2_select2.png` | Task 2 | task4.sql: result grid of the 2nd SELECT * FROM BOMLine (after INSERT 2). |
+| [x] | `t2_select3.png` | Task 2 | task4.sql: result grid of the 3rd SELECT * FROM BOMLine (after INSERT 3). |
+| [x] | `t2_output.png` | Task 2 | task4.sql: Action Output panel with the response of each INSERT. |
+| [x] | `t3_counts.png` | Task 3 | check_data.sql: result grid of the final row-count query (tuples per relation). |
+| [x] | `t4_q1.png` | Task 4 | task6.sql: Q1 with its result grid. |
+| [x] | `t4_q2.png` | Task 4 | task6.sql: Q2 with its result grid. |
+| [x] | `t4_q3.png` | Task 4 | task6.sql: Q3 with its result grid. |
+| [x] | `t4_q4.png` | Task 4 | task6.sql: Q4 with its result grid. |
+| [x] | `t4_q5.png` | Task 4 | task6.sql: Q5 with its result grid. |
+| [x] | `t4_q6.png` | Task 4 | task6.sql: Q6 with its result grid. |
+| [x] | `t4_q7.png` | Task 4 | task6.sql: Q7 with its result grid. |
+| [x] | `t5_m1.png` | Task 5 | task7.sql: result grid of the SELECT after M1 (Jordan's 5 copied lines). |
+| [x] | `t5_m2.png` | Task 5 | task7.sql: result grid of the SELECT after M2 (129 listings, higher average price). |
+| [x] | `t5_m3.png` | Task 5 | task7.sql: result grid of the SELECT after M3 (182 carts, 1110 cart lines). |
+| [x] | `t5_output.png` | Task 5 | task7.sql: Action Output panel for the whole file, showing the M1-M3 responses (rows affected) and the M2b/M3b errors 3819 and 1451. |
+| [x] | `t6_create.png` | Task 6 | task8.sql: Action Output panel with the two CREATE VIEW responses. |
+| [x] | `t6_v1_query.png` | Task 6 | task8.sql: result grid of the query on BOMTotals. |
+| [x] | `t6_v2_query.png` | Task 6 | task8.sql: result grid of the query on InStockListing. |
+| [x] | `t6_modify.png` | Task 6 | task8.sql: Action Output panel for the modification attempts (errors 1471, 1288, 1369, 1369 and the successful INSERT and UPDATE). |
 
-Still missing: 21 of 21.
+Still missing: 0 of 21.

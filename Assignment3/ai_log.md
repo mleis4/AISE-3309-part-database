@@ -30,3 +30,13 @@ The work was done in one session, following the agent specs in `.claude/agents/`
 - `explanation.md` and `ai_log.md` are not in the zip by default (the handout's list does not include them); `python package.py --with-explanation` adds them.
 
 **Not done (only a person can do it):** Workbench screenshots (21, checklist in `screenshots/README.md`; reduced from 79 per-statement placeholders on 2026-11-25), a Workbench Data Export to replace the mysqldump stand-in, team contributions in the report, and rewriting the AI-drafted text in the group's own words.
+
+## 2026-12-02: Workbench screenshots (Claude Code, desktop control)
+
+**Asked:** "take the A3 screen shots in workbench".
+
+**What was done:** Claude drove MySQL Workbench 26.10 on the group's machine (saved connection `root@localhost`), created an empty schema `ep_sourcer`, opened and ran each file with the Run button in the documented order (task3 → task4 → load_data → check_data → task6 → task7 → task8; "Stop on Error" turned off in the Run menu for task7/task8), and saved the 21 checklist PNGs plus `t4_q4_2.png` (rest of Q4's 16 rows) to `screenshots/`. Images were taken with a Windows screen capture cropped to the Workbench window.
+
+**How the output was checked:** every PNG was looked at before saving. Responses match the recorded ones: task3 27/27 OK; task4 SELECTs return 1, 4, 7 rows; check_data counts match (Listing 7,259; BOMLine 4,007); task7 fails only with 3819 and 1451 (and names `ep_sourcer`.`listing`); task8 fails only with 1471, 1288, 1369, 1369.
+
+**Notes for the group:** this Workbench version's Output panel lists responses as `#n: OK, …` without the statement text, so each Output screenshot shows the script above it. The 1451 message in `t5_output.png` is cut at the right edge (the error number is visible). Schema `ep_sourcer` now exists on the server with the loaded data and both views.
