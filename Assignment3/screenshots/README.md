@@ -32,7 +32,7 @@ The report already shows every statement's response as text (recorded by `captur
 | [x] | `t5_m1.png` | Task 5 | task7.sql: result grid of the SELECT after M1 (Jordan's 5 copied lines). |
 | [x] | `t5_m2.png` | Task 5 | task7.sql: result grid of the SELECT after M2 (129 listings, higher average price). |
 | [x] | `t5_m3.png` | Task 5 | task7.sql: result grid of the SELECT after M3 (182 carts, 1110 cart lines). |
-| [x] | `t5_output.png` | Task 5 | task7.sql: Action Output panel for the whole file, showing the M1-M3 responses (rows affected) and the M2b/M3b errors 3819 and 1451. |
+| [x] | `t5_output.png` | Task 5 | task7.sql: Action Output panel for the whole file, showing the M1-M3 responses (rows affected) and the M2b/M3b errors 3819 and 1451. The 1451 line runs past the right edge of the panel; the recorded text of the same response is under M3b in section 5. MySQL itself cuts that message off after "ON DELETE RE". The constraint it names, fk_Listing_Part, is the ON DELETE RESTRICT foreign key from Listing to Part. |
 | [x] | `t6_create.png` | Task 6 | task8.sql: Action Output panel with the two CREATE VIEW responses. |
 | [x] | `t6_v1_query.png` | Task 6 | task8.sql: result grid of the query on BOMTotals. |
 | [x] | `t6_v2_query.png` | Task 6 | task8.sql: result grid of the query on InStockListing. |

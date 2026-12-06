@@ -177,7 +177,9 @@ SHOT_PLAN = [
     ("t5_m3", "Task 5", "task7.sql: result grid of the SELECT after M3 (182 carts, 1110 cart lines)."),
     ("t5_output", "Task 5",
      "task7.sql: Action Output panel for the whole file, showing the M1-M3 responses (rows affected) and the "
-     "M2b/M3b errors 3819 and 1451."),
+     "M2b/M3b errors 3819 and 1451. The 1451 line runs past the right edge of the panel; the recorded text of the same "
+     "response is under M3b in section 5. MySQL itself cuts that message off after \"ON DELETE RE\". The constraint "
+     "it names, fk_Listing_Part, is the ON DELETE RESTRICT foreign key from Listing to Part."),
     ("t6_create", "Task 6", "task8.sql: Action Output panel with the two CREATE VIEW responses."),
     ("t6_v1_query", "Task 6", "task8.sql: result grid of the query on BOMTotals."),
     ("t6_v2_query", "Task 6", "task8.sql: result grid of the query on InStockListing."),
@@ -385,7 +387,10 @@ def build_html():
     H.append(h3("3.5", "Database dump"))
     H.append('<p><code>DUMP/ep_sourcer_dump.sql</code> holds the loaded database as one self-contained file: the 12 '
              'tables with all their data, and both views. Running it on an empty schema restores the database in one '
-             'step, as an alternative to steps 1 to 4 of section 3.1.</p>')
+             'step, as an alternative to steps 1 to 4 of section 3.1. The dump was taken on Windows, where MySQL stores '
+             'table names in lower case, so it creates <code>bom</code>, <code>listing</code> and so on. On Windows or '
+             'macOS the task files still find these tables, because table names are not case-sensitive there; on Linux '
+             'the server needs <code>lower_case_table_names=1</code>.</p>')
 
     # ---- 4. Task 4
     H.append(h2("4.", "Task 4: SQL Queries (SELECT)"))
@@ -399,7 +404,7 @@ def build_html():
         ["Q3", "BOM totals and unpriced lines for one customer", "LEFT OUTER JOIN + GROUP BY + COUNT/SUM/COALESCE", "9"],
         ["Q4", "Best-rated parts", "GROUP BY + HAVING on two aggregates", "16"],
         ["Q5", "Op-amps listed but out of stock everywhere", "correlated EXISTS and NOT EXISTS", "8"],
-        ["Q6", "Cheapest in-stock offer for each line of a BOM", "correlated scalar subquery with MIN", "7"],
+        ["Q6", "Cheapest in-stock offer for each line of a BOM that has one", "correlated scalar subquery with MIN", "7"],
         ["Q7", "Alternatives to a part, both directions", "UNION", "2"],
     ], ["6%", "40%", "44%", "10%"]))
     for n, r in enumerate(responses("task6"), start=1):
@@ -436,8 +441,11 @@ def build_html():
     H.append(h2("7.", "Notes on ISO SQL"))
     H.append("<p>All statements use ISO SQL as covered in lectures: unquoted identifiers, ISO types, named constraints, "
              "<code>DATE '...'</code> literals (and <code>TIMESTAMP '...'</code> in the generated load script), <code>CURRENT_DATE</code>/"
-             "<code>CURRENT_TIMESTAMP</code>, <code>COALESCE</code> and <code>CAST</code>. The MySQL-specific features "
-             "below were unavoidable; each is marked <code>-- MySQL-specific:</code> in the files.</p>")
+             "<code>CURRENT_TIMESTAMP</code>, <code>COALESCE</code> and <code>CAST</code>. The table lists every place "
+             "where the files depart from ISO SQL. DROP ... IF EXISTS and CREATE INDEX are MySQL syntax, and each use is "
+             "marked <code>-- MySQL-specific:</code>. CREATE DOMAIN, CREATE ASSERTION and the C4 CHECK are ISO features "
+             "that MySQL lacks or rejects, so their ISO form is kept as a comment next to the substitute. The last row "
+             "is about running the scripts rather than about SQL, and the header of each file says what to do.</p>")
     H.append(table(["Feature", "Where", "Why it is needed / ISO form"], [
         ["DROP TABLE IF EXISTS, DROP VIEW IF EXISTS", "task3.sql, task8.sql", "Lets the scripts be rerun. ISO has DROP TABLE/VIEW without IF EXISTS."],
         ["CREATE INDEX", "task3.sql", "Indexes are not part of ISO SQL (physical design), but CREATE INDEX is the form taught in the course."],

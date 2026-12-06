@@ -63,3 +63,26 @@ The work was done in one session, following the agent specs in `.claude/agents/`
 **How the output was checked:** every page of the new PDF was rendered and the changed pages were viewed. A text search finds no "Placeholder", "24,000", "5 BOMLine" or "C3 trigger", and each file header appears once. No SQL statement was changed and no database was touched; recorded server responses are unchanged.
 
 **Not done (left for the group):** team contributions (section 9); a Workbench Data Export to replace the mysqldump file in `DUMP/`; the wording of the AI-use statement (section 8), which should match this log; and any change to the Task 2, Q6 or M1 SQL, because those would need rerunning and new screenshots.
+
+## 2026-12-06: Wording fixes after the second review (Claude Code)
+
+**Asked:** "make the changes to the other parts that are just wording editting".
+
+**What was changed (wording only):**
+- `SRC/build_ddl.py`, `SQL/task3.sql`, `responses/task3.json`: the Customer.Password comment now says "a password hash" instead of "a salted hash", since the Task 2 value is an unsalted SHA-256. The line count is unchanged, and rerunning `build_ddl.py` gives a byte-identical `task3.sql`.
+- `SQL/task8.sql` and `responses/task8.json`: the header now points to "explanation.md (Task 6 section)" instead of a "section V" that does not exist.
+- `explanation.md`:
+  - The Q6 heading now says "each line of a BOM that has one" in stock.
+  - Q7 point 4 wrongly said a pair stored in both directions would come back once. Because the two rows differ in StoredAs, it would come back twice; this is now corrected.
+  - The UNION vs UNION ALL answer now says why UNION ALL would give the same result.
+- `build_report.py`:
+  - The Q6 row of the query table now matches the new Q6 heading.
+  - The t5_output caption explains the 1451 line cut at the panel edge and the message MySQL itself cuts after "ON DELETE RE".
+  - Section 3.5 notes that the dump's table names are lower case and when that matters.
+  - The section 7 intro now says which rows are marked `-- MySQL-specific:` and which are ISO features kept as comments.
+
+**Not changed:**
+- The Q6 and Q7 comments in `task6.sql`, because those lines are visible in the Workbench screenshots.
+- All SQL statements and recorded responses. No database was touched.
+
+**How the output was checked:** the PDF was rebuilt (still 56 pages) and pages 26, 45 and 54 were viewed. A text search finds no "salted" or "section V".

@@ -194,7 +194,7 @@ Query OK, 0 rows affected (0.047 sec)</pre></div>
 <div class="stmt"><pre class="sql">CREATE TABLE Customer (
     Email        VARCHAR(254) NOT NULL,
     Username     VARCHAR(30) NOT NULL,
-    Password     VARCHAR(255) NOT NULL,  -- a salted hash, never plain text
+    Password     VARCHAR(255) NOT NULL,  -- a password hash, never plain text
     FirstName    VARCHAR(50) NOT NULL,
     LastName     VARCHAR(50) NOT NULL,
     HouseAddress VARCHAR(100) NOT NULL,
@@ -943,7 +943,7 @@ UNION ALL SELECT &#x27;Review&#x27;, COUNT(*) FROM Review;</pre><pre class="out"
 </tbody></table>
 <p>Customer.Password holds a mock SHA-256 hash and is left out of the sample above.</p>
 <h3>3.5&nbsp; Database dump</h3>
-<p><code>DUMP/ep_sourcer_dump.sql</code> holds the loaded database as one self-contained file: the 12 tables with all their data, and both views. Running it on an empty schema restores the database in one step, as an alternative to steps 1 to 4 of section 3.1.</p>
+<p><code>DUMP/ep_sourcer_dump.sql</code> holds the loaded database as one self-contained file: the 12 tables with all their data, and both views. Running it on an empty schema restores the database in one step, as an alternative to steps 1 to 4 of section 3.1. The dump was taken on Windows, where MySQL stores table names in lower case, so it creates <code>bom</code>, <code>listing</code> and so on. On Windows or macOS the task files still find these tables, because table names are not case-sensitive there; on Linux the server needs <code>lower_case_table_names=1</code>.</p>
 <h2 class="sec pb">4.&nbsp; Task 4: SQL Queries (SELECT)</h2>
 <p>Seven queries, each answering a question an Assignment 1 function asks. Q1 is the one plain query; each of the other six uses a different main feature. No row-limit syntax is used: the conditions keep every result short. <code>explanation.md</code> explains each query's logic, execution order and relational algebra.</p>
 <table width="100%" style="width:100%">
@@ -954,7 +954,7 @@ UNION ALL SELECT &#x27;Review&#x27;, COUNT(*) FROM Review;</pre><pre class="out"
 <tr><td>Q3</td><td>BOM totals and unpriced lines for one customer</td><td>LEFT OUTER JOIN + GROUP BY + COUNT/SUM/COALESCE</td><td>9</td></tr>
 <tr><td>Q4</td><td>Best-rated parts</td><td>GROUP BY + HAVING on two aggregates</td><td>16</td></tr>
 <tr><td>Q5</td><td>Op-amps listed but out of stock everywhere</td><td>correlated EXISTS and NOT EXISTS</td><td>8</td></tr>
-<tr><td>Q6</td><td>Cheapest in-stock offer for each line of a BOM</td><td>correlated scalar subquery with MIN</td><td>7</td></tr>
+<tr><td>Q6</td><td>Cheapest in-stock offer for each line of a BOM that has one</td><td>correlated scalar subquery with MIN</td><td>7</td></tr>
 <tr><td>Q7</td><td>Alternatives to a part, both directions</td><td>UNION</td><td>2</td></tr>
 </tbody></table>
 <h4>Q1</h4>
@@ -1349,7 +1349,7 @@ WHERE ManufacturerName = &#x27;Eaton&#x27; AND Category = &#x27;Fuse&#x27;;</pre
 +------------+
 1 row in set (0.003 sec)</pre></div>
 <div class="stmt"><pre class="sql">ROLLBACK;</pre><pre class="out">Query OK, 0 rows affected (0.099 sec)</pre></div>
-<div class="shot"><img src="file:///Users/samuelhuang/Documents/GitHub/AISE-3309-part-database/Assignment3/screenshots/t5_output.png"><p class="shotlabel ok">Figure: MySQL Workbench, task7.sql: Action Output panel for the whole file, showing the M1-M3 responses (rows affected) and the M2b/M3b errors 3819 and 1451.</p></div>
+<div class="shot"><img src="file:///Users/samuelhuang/Documents/GitHub/AISE-3309-part-database/Assignment3/screenshots/t5_output.png"><p class="shotlabel ok">Figure: MySQL Workbench, task7.sql: Action Output panel for the whole file, showing the M1-M3 responses (rows affected) and the M2b/M3b errors 3819 and 1451. The 1451 line runs past the right edge of the panel; the recorded text of the same response is under M3b in section 5. MySQL itself cuts that message off after &quot;ON DELETE RE&quot;. The constraint it names, fk_Listing_Part, is the ON DELETE RESTRICT foreign key from Listing to Part.</p></div>
 <h2 class="sec pb">6.&nbsp; Task 6: View Creation and Evaluation</h2>
 <p><b>BOMTotals</b> (not updatable) gives each BOM's /NumberOfParts, /UnpricedParts and /TotalCost. <b>InStockListing</b> (updatable, WITH CHECK OPTION) holds the listings that can be bought now. The script shows each CREATE VIEW, a query on each view, and modification attempts on both.</p>
 <div class="stmt"><pre class="sql">-- task8.sql: Task 6, two views, a query on each, and modification attempts
@@ -1358,7 +1358,7 @@ WHERE ManufacturerName = &#x27;Eaton&#x27; AND Category = &#x27;Fuse&#x27;;</pre
 -- V1 BOMTotals is NOT updatable (joins, outer join, GROUP BY, aggregates).
 -- V2 InStockListing IS updatable (one base table, plain columns, simple
 -- WHERE) and uses WITH CHECK OPTION. The updatability of each is explained
--- in explanation.md (section V) with the ISO rules from C&amp;B.
+-- in explanation.md (Task 6 section) with the ISO rules from C&amp;B.
 --
 -- Several statements fail on purpose. In the mysql client run this file with
 -- --force; in Workbench, turn on &quot;Continue SQL script execution on errors&quot;.
@@ -1543,7 +1543,7 @@ WITH CHECK OPTION;</pre>
 <tr><td>MySQL response to INSERT</td><td>ERROR 1471</td><td>success, or ERROR 1369 when the row leaves the view</td></tr>
 </tbody></table>
 <h2 class="sec pb">7.&nbsp; Notes on ISO SQL</h2>
-<p>All statements use ISO SQL as covered in lectures: unquoted identifiers, ISO types, named constraints, <code>DATE '...'</code> literals (and <code>TIMESTAMP '...'</code> in the generated load script), <code>CURRENT_DATE</code>/<code>CURRENT_TIMESTAMP</code>, <code>COALESCE</code> and <code>CAST</code>. The MySQL-specific features below were unavoidable; each is marked <code>-- MySQL-specific:</code> in the files.</p>
+<p>All statements use ISO SQL as covered in lectures: unquoted identifiers, ISO types, named constraints, <code>DATE '...'</code> literals (and <code>TIMESTAMP '...'</code> in the generated load script), <code>CURRENT_DATE</code>/<code>CURRENT_TIMESTAMP</code>, <code>COALESCE</code> and <code>CAST</code>. The table lists every place where the files depart from ISO SQL. DROP ... IF EXISTS and CREATE INDEX are MySQL syntax, and each use is marked <code>-- MySQL-specific:</code>. CREATE DOMAIN, CREATE ASSERTION and the C4 CHECK are ISO features that MySQL lacks or rejects, so their ISO form is kept as a comment next to the substitute. The last row is about running the scripts rather than about SQL, and the header of each file says what to do.</p>
 <table width="100%" style="width:100%">
 <colgroup><col style="width:30%"><col style="width:22%"><col style="width:48%"></colgroup>
 <thead><tr><th>Feature</th><th>Where</th><th>Why it is needed / ISO form</th></tr></thead><tbody>

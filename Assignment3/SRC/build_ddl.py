@@ -84,7 +84,7 @@ NULLABLE = {
 COLUMN_NOTES = {
     ("Listing", "EstShipTime"): "estimated shipping time in days",
     ("Part", "Length"): "millimetres",
-    ("Customer", "Password"): "a salted hash, never plain text",
+    ("Customer", "Password"): "a password hash, never plain text",
 }
 
 # C1 and other domain rules. None of these columns has an FK referential action,
