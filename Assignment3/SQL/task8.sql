@@ -111,7 +111,7 @@ SELECT DistributorName, Distributor_PartNum, Packaging, UnitPrice, StockQuantity
 FROM Listing WHERE Distributor_PartNum = 'DK-1N4148-ON';
 
 -- V2, attempt 2 (fails): insert an OUT-of-stock listing through the view.
--- Expected: ERROR 1369, "CHECK OPTION failed 'ep_sourcer_test.InStockListing'".
+-- Expected: ERROR 1369, "CHECK OPTION failed '<schema>.InStockListing'".
 -- Without WITH CHECK OPTION this row would be inserted into Listing and then
 -- vanish from the view (a "migrating" row).
 INSERT INTO InStockListing (DistributorName, Distributor_PartNum, ManufacturerName,

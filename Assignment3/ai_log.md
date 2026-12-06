@@ -40,3 +40,26 @@ The work was done in one session, following the agent specs in `.claude/agents/`
 **How the output was checked:** every PNG was looked at before saving. Responses match the recorded ones: task3 27/27 OK; task4 SELECTs return 1, 4, 7 rows; check_data counts match (Listing 7,259; BOMLine 4,007); task7 fails only with 3819 and 1451 (and names `ep_sourcer`.`listing`); task8 fails only with 1471, 1288, 1369, 1369.
 
 **Notes for the group:** this Workbench version's Output panel lists responses as `#n: OK, …` without the statement text, so each Output screenshot shows the script above it. The 1451 message in `t5_output.png` is cut at the right edge (the error number is visible). Schema `ep_sourcer` now exists on the server with the loaded data and both views.
+
+## 2026-12-06: Report and archive fixes after a strict review (Claude Code)
+
+**Asked:** "fix the issues in the pdf and zip right now", leaving out the team contributions and anything that needs all five members' approval.
+
+**What was changed:**
+- `SCHEMA_CHANGES.md` (report section 0): removed the note-to-self "The A3 report should say so…"; row 2 no longer mentions a "C3 trigger"; rows 1 and 4 now say their section numbers are from the A2 report.
+- `build_report.py`:
+  - added section 0.1, a per-relation normal-form table built from `RELS`, and a paragraph on redundancy and denormalization; the no-triggers section is now 0.2;
+  - added a note at the start of section 1 that text responses come from `ep_sourcer_test` (mysql client) and screenshots from `ep_sourcer` (Workbench);
+  - stopped printing each file's header comment twice (Tasks 1, 2, 5, 6);
+  - corrected section 3.1 (7 BOMLine tuples, not 5; 21,772 generated tuples, not "about 24,000") and the size paragraph in 3.3;
+  - replaced the yellow dump placeholder in 3.5 with a plain description;
+  - fixed the t1_create caption (the Output panel shows "OK" lines, not "0 row(s) affected");
+  - section 7 now says TIMESTAMP literals appear only in the generated load script;
+  - finds Chrome on macOS too, and builds file URLs for both Windows and macOS paths.
+- `SRC/generate_data.py` and `SRC/samples.md`: the Review sample caption now matches the five rows shown. Only the caption string changed; the generator was not rerun, so `load_data.sql` is unchanged.
+- `SQL/task8.sql` (a comment only), `responses/task8.json` (the same comment) and `explanation.md`: the expected 1369 message now reads `'<schema>.InStockListing'` instead of naming the test database.
+- The PDF was rebuilt (56 pages). The zip was rebuilt with `python package.py --with-explanation`, so `explanation.md` and `ai_log.md` are included.
+
+**How the output was checked:** every page of the new PDF was rendered and the changed pages were viewed. A text search finds no "Placeholder", "24,000", "5 BOMLine" or "C3 trigger", and each file header appears once. No SQL statement was changed and no database was touched; recorded server responses are unchanged.
+
+**Not done (left for the group):** team contributions (section 9); a Workbench Data Export to replace the mysqldump file in `DUMP/`; the wording of the AI-use statement (section 8), which should match this log; and any change to the Task 2, Q6 or M1 SQL, because those would need rerunning and new screenshots.

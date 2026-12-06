@@ -4,14 +4,14 @@ Assignment 3 begins with "a final, critical evaluation of your relational schema
 
 | # | Peer feedback | Change | Effect on the schema |
 |---|---|---|---|
-| 1 | "Part key: generic part numbers like 1N4148 are made by several manufacturers, so use (Manufacturer, Manufacturer_PartNum)." | No change needed. The key was already (ManufacturerName, Manufacturer_PartNum) in RELS, and table 1.4 records the change from Assignment 1. | None |
-| 2 | "C2 (one listing per distributor per part) is a shortcut: a distributor that sells a part as both cut tape and reel can't store both." | Added the attribute **Listing.Packaging**. C2 is now "at most one listing per distributor, part and packaging", and the AK of Listing is (DistributorName, ManufacturerName, Manufacturer_PartNum, Packaging). | Listing has a new column, and its AK and FD2 change. It is still in BCNF, since both determinants are candidate keys. C3 is unchanged: a BOM still selects at most one listing per part, and the C3 trigger now has real alternatives to choose between. |
+| 1 | "Part key: generic part numbers like 1N4148 are made by several manufacturers, so use (Manufacturer, Manufacturer_PartNum)." | No change needed. The key was already (ManufacturerName, Manufacturer_PartNum) in RELS, and table 1.4 of the Assignment 2 report records the change from Assignment 1. | None |
+| 2 | "C2 (one listing per distributor per part) is a shortcut: a distributor that sells a part as both cut tape and reel can't store both." | Added the attribute **Listing.Packaging**. C2 is now "at most one listing per distributor, part and packaging", and the AK of Listing is (DistributorName, ManufacturerName, Manufacturer_PartNum, Packaging). | Listing has a new column, and its AK and FD2 change. It is still in BCNF, since both determinants are candidate keys. C3 is unchanged: a BOM still selects at most one listing per part, and a distributor can now offer several packagings of that part to choose between. |
 | 3 | "SharedProject.Title unique across all customers means two users can't share projects with the same name." | The AK changed from Title to **(CustomerEmail, Title)**. | Titles are unique per customer only. FD2 of SharedProject changes, and it is still in BCNF. |
-| 4 | "BCNF section is dense; add a short summary at the start." | Added a summary paragraph at the start of 3.3.3: everything is in BCNF, and why BOMLine and BOMSelection are kept separate. | Report text only |
+| 4 | "BCNF section is dense; add a short summary at the start." | Added a summary paragraph at the start of section 3.3.3 of the Assignment 2 report: everything is in BCNF, and why BOMLine and BOMSelection are kept separate. | Report text only |
 
 ## Implementation decision: no triggers
 
-Section 2.4 of the A2 report says triggers will maintain C3, C5 and C7. In A3 the group uses **no triggers**, because the handout only asks us to "consider" them. The A3 report should say so and explain how each constraint is handled instead:
+Section 2.4 of the A2 report says triggers will maintain C3, C5 and C7. In A3 the group uses **no triggers**, because the handout only asks us to "consider" them. Each constraint that the DBMS cannot enforce is handled as follows:
 
 | Constraint | Why the DBMS cannot enforce it | How it is upheld |
 |---|---|---|

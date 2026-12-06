@@ -60,7 +60,7 @@
   "response": "+-----------------+---------------------+-----------+-----------+---------------+\n| DistributorName | Distributor_PartNum | Packaging | UnitPrice | StockQuantity |\n+-----------------+---------------------+-----------+-----------+---------------+\n| DigiKey         | DK-1N4148-ON        | Tube      |      0.09 |           500 |\n+-----------------+---------------------+-----------+-----------+---------------+\n1 row in set (0.017 sec)"
  },
  {
-  "comments": "-- V2, attempt 2 (fails): insert an OUT-of-stock listing through the view.\n-- Expected: ERROR 1369, \"CHECK OPTION failed 'ep_sourcer_test.InStockListing'\".\n-- Without WITH CHECK OPTION this row would be inserted into Listing and then\n-- vanish from the view (a \"migrating\" row).",
+  "comments": "-- V2, attempt 2 (fails): insert an OUT-of-stock listing through the view.\n-- Expected: ERROR 1369, \"CHECK OPTION failed '<schema>.InStockListing'\".\n-- Without WITH CHECK OPTION this row would be inserted into Listing and then\n-- vanish from the view (a \"migrating\" row).",
   "sql": "INSERT INTO InStockListing (DistributorName, Distributor_PartNum, ManufacturerName,\n                            Manufacturer_PartNum, Packaging, UnitPrice, StockQuantity,\n                            EstShipTime, LastUpdated)\nVALUES ('DigiKey', 'DK-1N4148-OUT', 'onsemi', '1N4148', 'Bulk', 0.08, 0, 3, CURRENT_TIMESTAMP);",
   "response": "ERROR 1369 (HY000) at line 54: CHECK OPTION failed 'ep_sourcer_test.instocklisting'"
  },

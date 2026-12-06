@@ -16,7 +16,7 @@ The report already shows every statement's response as text (recorded by `captur
 
 | | File | Task | What to capture |
 |---|---|---|---|
-| [x] | `t1_create.png` | Task 1 | Run task3.sql on an empty database. Action Output panel showing every CREATE TABLE and CREATE INDEX with its response (0 row(s) affected). |
+| [x] | `t1_create.png` | Task 1 | task3.sql run as one script. Output panel with one OK line per statement, in file order: #1 to #12 are the DROP TABLE statements, #13 to #24 the CREATE TABLE statements in the order printed above, #25 and #26 the two CREATE INDEX statements, and #27 the comment block at the end of the file. |
 | [x] | `t2_select1.png` | Task 2 | task4.sql: result grid of the 1st SELECT * FROM BOMLine (after INSERT 1). |
 | [x] | `t2_select2.png` | Task 2 | task4.sql: result grid of the 2nd SELECT * FROM BOMLine (after INSERT 2). |
 | [x] | `t2_select3.png` | Task 2 | task4.sql: result grid of the 3rd SELECT * FROM BOMLine (after INSERT 3). |
