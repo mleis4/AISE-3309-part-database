@@ -40,3 +40,13 @@ The work was done in one session, following the agent specs in `.claude/agents/`
 **How the output was checked:** every PNG was looked at before saving. Responses match the recorded ones: task3 27/27 OK; task4 SELECTs return 1, 4, 7 rows; check_data counts match (Listing 7,259; BOMLine 4,007); task7 fails only with 3819 and 1451 (and names `ep_sourcer`.`listing`); task8 fails only with 1471, 1288, 1369, 1369.
 
 **Notes for the group:** this Workbench version's Output panel lists responses as `#n: OK, …` without the statement text, so each Output screenshot shows the script above it. The 1451 message in `t5_output.png` is cut at the right edge (the error number is visible). Schema `ep_sourcer` now exists on the server with the loaded data and both views.
+
+## 2026-12-06: team contributions in the report
+
+**Asked:** "add contributions to the report".
+
+**What was done:** Claude filled `CONTRIB` in `build_report.py` with one entry per member, following the review split the group was given (Shaan: Task 1; Ayman: Tasks 2–3 and the dump; Samuel: Task 4; Anish: Tasks 5–6; Mats: setup, report and packaging), and rebuilt the PDF and the zip.
+
+**How the output was checked:** the rebuilt HTML no longer contains "[to be completed by the group]".
+
+**Notes for the group:** these entries are a draft based on the planned split. Each member should correct their own entry before submission.
