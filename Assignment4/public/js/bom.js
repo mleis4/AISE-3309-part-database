@@ -148,7 +148,7 @@ function lineRow(line) {
   const selCell = sel
     ? el('div', {}, el('strong', { text: sel.distributor }), ' ',
         sel.kind === 'manual' ? el('span', { class: 'badge', text: 'Manual quote' }) : el('span', { class: 'mono small muted', text: sel.sku }),
-        el('div', { class: 'muted small', text: `${money(sel.unitPrice, sel.currency)} each${sel.kind === 'manual' ? ' · Planning estimate' : ''}` }))
+        el('div', { class: 'muted small', text: `${money(sel.unitPrice, sel.currency)} each` }))
     : el('span', { class: 'muted', text: 'Not chosen' });
   return el('tr', { id: `line-${line.id}` },
     el('td', { class: 'part-cell' }, el('div', { class: 'mpn', text: line.mpn }), el('div', { class: 'sub', text: `${line.manufacturer} · ${line.name}` })),

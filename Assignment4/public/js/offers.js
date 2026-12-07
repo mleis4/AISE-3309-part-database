@@ -45,8 +45,7 @@ export function renderOffers(data, opts = {}) {
       el('td', { class: 'num' }, fmtInt(o.orderQuantity), orderNote && o.orderQuantity !== quantity ? el('div', { class: 'muted small', text: `need ${fmtInt(quantity)}` }) : null),
       el('td', { class: 'num' }, stockCell),
       el('td', { class: 'num hide-sm', text: money(o.shippingFee) }),
-      el('td', { class: 'num' }, el('strong', { text: money(o.estimatedTotal, o.currency) }),
-        el('div', { class: 'muted small', text: o.source === 'planning_estimate' ? 'Planning estimate' : 'A3 sample data' })),
+      el('td', { class: 'num' }, el('strong', { text: money(o.estimatedTotal, o.currency) })),
       opts.onChoose ? el('td', { class: 'actions' }, el('button', {
         class: isBest(o) ? 'btn btn-sm btn-primary' : 'btn btn-sm', type: 'button',
         text: isSel(o) ? 'Chosen' : 'Choose', disabled: isSel(o),
