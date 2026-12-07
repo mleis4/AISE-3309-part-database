@@ -7,11 +7,13 @@ import { loadUser } from './auth/session.js';
 import { errorMiddleware, ah } from './http/errors.js';
 import { bomsRouter } from './boms/routes.js';
 import { sourcingRouter } from './sourcing/routes.js';
+import { reviewsRouter } from './sourcing/review-routes.js';
 import { sharingRouter } from './sharing/routes.js';
 import { purchasingRouter } from './boms/purchasing-routes.js';
 import { importRouter } from './boms/import-routes.js';
 import { reviewRouter } from './review/routes.js';
 import { aiRouter } from './ai/routes.js';
+import { cartRouter } from './cart/routes.js';
 
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 
@@ -45,8 +47,10 @@ app.use('/api/boms', bomsRouter);
 app.use('/api/boms', purchasingRouter);
 app.use('/api/boms', importRouter);
 app.use('/api/boms', reviewRouter);
+app.use('/api/cart', cartRouter);
 app.use('/api', aiRouter);
 app.use('/api', sourcingRouter);
+app.use('/api', reviewsRouter);
 app.use('/api', sharingRouter);
 
 app.use('/api', (_req, res) => res.status(404).json({ code: 'not_found', message: 'Unknown API route.' }));
@@ -59,6 +63,7 @@ app.get('/marketplace', page('marketplace.html'));
 app.get('/p/:token', page('project.html'));
 app.get('/app', page('app.html'));
 app.get('/app/parts', page('app.html'));
+app.get('/app/cart', page('cart.html'));
 app.get('/app/boms/:bomId', page('bom.html'));
 
 app.use(express.static(PUBLIC_DIR, { index: false, maxAge: 0 }));

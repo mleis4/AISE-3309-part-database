@@ -424,6 +424,7 @@ async function openCompare(line) {
     const selected = line.selection?.kind === 'catalogue' ? line.selection : null;
     clear(out).append(renderOffers(data, {
       selected,
+      cart: true,
       onChoose: canEdit() ? async (o) => {
         try {
           await mutate('PUT', selPath(line), { kind: 'catalogue', distributor: o.distributor, sku: o.sku, revision: ws.revision },

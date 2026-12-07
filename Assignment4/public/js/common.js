@@ -85,6 +85,7 @@ const ICONS = {
   gauge: 'M12 14l4-4M3.3 19a10 10 0 1 1 17.4 0',
   copy: 'M8 8h12v12H8zM16 8V4H4v12h4',
   clock: 'M12 7v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z',
+  cart: 'M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6M10 21h.01M17 21h.01',
 };
 /** Inline SVG icon (stroke style). Decorative unless a label is given. */
 export function icon(name, label) {
@@ -191,7 +192,8 @@ export function renderTopbar(user, active) {
   if (!bar) return;
   const link = (href, label, key, ic) => el('a', { href, 'aria-current': active === key ? 'page' : null }, icon(ic), label);
   const nav = user
-    ? [link('/app', 'My BOMs', 'boms', 'layers'), link('/app/parts', 'Parts', 'parts', 'cpu'), link('/marketplace', 'Marketplace', 'marketplace', 'store')]
+    ? [link('/app', 'My BOMs', 'boms', 'layers'), link('/app/parts', 'Parts', 'parts', 'cpu'), link('/marketplace', 'Marketplace', 'marketplace', 'store'),
+        link('/app/cart', 'Cart', 'cart', 'cart')]
     : [link('/marketplace', 'Browse Marketplace', 'marketplace', 'store')];
   const right = user
     ? [themeToggle(),
@@ -202,6 +204,7 @@ export function renderTopbar(user, active) {
     el('a', { class: 'brand', href: user ? '/app' : '/' }, el('span', { class: 'brand-mark' }, brandMark()), 'Part Sourcer'),
     el('nav', { class: 'nav', 'aria-label': 'Main' }, nav),
     el('div', { class: 'nav-right' }, right)));
+  if (user) refreshCartBadge();
   if (user && !document.body.dataset.noAssistant) {
     import('/js/chat-widget.js?v=20261207g').then((m) => m.mountAssistant()).catch(() => { /* optional */ });
   }
@@ -210,6 +213,21 @@ export function renderTopbar(user, active) {
     const onScroll = () => bar.classList.toggle('is-scrolled', window.scrollY > 4);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+  }
+}
+
+/** Update the top bar Cart link's line-count badge (best effort). */
+export async function refreshCartBadge(count) {
+  const linkEl = document.querySelector('#topbar a[href="/app/cart"]');
+  if (!linkEl) return;
+  if (count === undefined) {
+    try { count = (await api('GET', '/api/cart/count')).lineCount; } catch { return; }
+  }
+  linkEl.querySelector('.nav-count')?.remove();
+  linkEl.removeAttribute('aria-label');
+  if (count > 0) {
+    linkEl.append(el('span', { class: 'nav-count', 'aria-hidden': 'true', text: count > 99 ? '99+' : String(count) }));
+    linkEl.setAttribute('aria-label', `Cart, ${count} ${count === 1 ? 'item' : 'items'}`);
   }
 }
 
