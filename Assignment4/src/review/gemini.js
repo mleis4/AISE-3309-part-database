@@ -1,12 +1,13 @@
 /*
- * Gemini Developer API client for the BOM reviewer.
- * One generateContent call with structured JSON output. The model only
- * chooses which verified facts matter and words the next actions; all ids it
- * returns are revalidated here and nothing it says reaches prices,
- * permissions or writes.
+ * Prompt, schema and output validation for the BOM reviewer. The call itself
+ * goes through the shared provider layer (src/ai), so the review runs on
+ * Claude or Gemini. The model only chooses which verified facts matter and
+ * words the next actions; all ids it returns are revalidated here and nothing
+ * it says reaches prices, permissions or writes.
  */
+import { AiError } from '../ai/errors.js';
 
-export const API_BASE = 'https://generativelanguage.googleapis.com/v1beta';
+export const PROMPT_VERSION = 'review@2026-12-07.1';
 export const MAX_MODEL_LINES = 60;
 export const MAX_MODEL_FACTS = 120;
 export const MAX_OUTPUT_TOKENS = 800;
@@ -77,8 +78,8 @@ const safeJson = (value) => JSON.stringify(value).replace(/[<>&]/g, (c) => `\\u$
 
 const clip = (s, n) => (typeof s === 'string' ? s.slice(0, n) : s);
 
-/** Build the generateContent request body. */
-export function buildRequest({ facts, lines, priority }) {
+/** Build the provider-neutral prompt: system text, user text and response schema. */
+export function buildPrompt({ facts, lines, priority }) {
   const verified = {
     priority: priority ? { key: priority, meaning: PRIORITIES[priority] } : null,
     facts: facts.map((f) => ({ id: f.id, lineId: f.lineId, severity: f.severity, kind: f.kind, text: f.text })),
@@ -104,88 +105,15 @@ export function buildRequest({ facts, lines, priority }) {
   const lineIds = lines.map((l) => l.id);
   const factIds = facts.map((f) => f.id);
   return {
-    systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-    contents: [{ role: 'user', parts: [{ text }] }],
-    generationConfig: {
-      temperature: 0.2,
-      maxOutputTokens: MAX_OUTPUT_TOKENS,
-      responseMimeType: 'application/json',
-      responseJsonSchema: responseSchema(factIds, lineIds),
-    },
+    system: SYSTEM_PROMPT,
+    text,
+    schema: responseSchema(factIds, lineIds),
+    maxOutputTokens: MAX_OUTPUT_TOKENS,
   };
 }
 
-/**
- * Thinking settings per model family. Thinking tokens share the output budget,
- * so Gemini 2.5 Flash runs with thinking off; Gemini 3 models use the lowest
- * level that all Flash variants accept and get extra room for it.
- */
-export function thinkingFor(model) {
-  if (/^gemini-2\.5-flash/.test(model)) return { thinkingConfig: { thinkingBudget: 0 }, extraTokens: 0 };
-  if (/^gemini-2\.5-pro/.test(model)) return { thinkingConfig: { thinkingBudget: 128 }, extraTokens: 1024 }; // cannot turn thinking off
-  if (/^gemini-[3-9]/.test(model)) return { thinkingConfig: { thinkingLevel: 'low' }, extraTokens: 1200 };
-  return { thinkingConfig: null, extraTokens: 0 };
-}
-
-export class ProviderError extends Error {
-  constructor(outcome, message) {
-    super(message);
-    this.outcome = outcome; // 'provider_error' | 'invalid_output'
-  }
-}
-
-/**
- * Call generateContent once. Returns the parsed JSON object from the model.
- * Throws ProviderError on HTTP errors, timeouts, blocked or truncated output.
- */
-export async function callGemini({ apiKey, model, timeoutMs, fetchImpl = globalThis.fetch, body }) {
-  if (!/^[A-Za-z0-9._-]{1,80}$/.test(model)) throw new ProviderError('provider_error', 'invalid model name');
-  const { thinkingConfig, extraTokens } = thinkingFor(model);
-  const payload = {
-    ...body,
-    generationConfig: {
-      ...body.generationConfig,
-      maxOutputTokens: body.generationConfig.maxOutputTokens + extraTokens,
-      ...(thinkingConfig ? { thinkingConfig } : {}),
-    },
-  };
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  let res;
-  let data;
-  try {
-    res = await fetchImpl(`${API_BASE}/models/${model}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-      body: JSON.stringify(payload),
-      signal: controller.signal,
-    });
-    if (!res.ok) {
-      // Never log the key or the prompt; status and a short reason only.
-      let reason = '';
-      try { reason = (await res.json())?.error?.status || ''; } catch { /* ignore */ }
-      throw new ProviderError('provider_error', `Gemini HTTP ${res.status} ${reason}`.trim());
-    }
-    data = await res.json();
-  } catch (err) {
-    if (err instanceof ProviderError) throw err;
-    if (err?.name === 'AbortError') throw new ProviderError('provider_error', `Gemini timed out after ${timeoutMs} ms`);
-    throw new ProviderError('provider_error', `Gemini request failed: ${err?.message || err}`);
-  } finally {
-    clearTimeout(timer);
-  }
-
-  if (data?.promptFeedback?.blockReason) throw new ProviderError('invalid_output', `prompt blocked: ${data.promptFeedback.blockReason}`);
-  const cand = data?.candidates?.[0];
-  if (!cand) throw new ProviderError('invalid_output', 'no candidates');
-  if (cand.finishReason && cand.finishReason !== 'STOP') throw new ProviderError('invalid_output', `finishReason ${cand.finishReason}`);
-  const text = (cand.content?.parts || []).filter((p) => !p.thought && typeof p.text === 'string').map((p) => p.text).join('');
-  try {
-    return JSON.parse(text.trim().replace(/^```(?:json)?\s*|\s*```$/g, ''));
-  } catch {
-    throw new ProviderError('invalid_output', 'response is not JSON');
-  }
-}
+// Model failures share the provider layer's error type.
+export { AiError as ProviderError };
 
 /** Remove markup and control characters, collapse whitespace, cap length. */
 export function cleanText(value, max) {
@@ -223,7 +151,7 @@ const groundedAmounts = (text, factText) => {
  * Returns { summary, findings } or throws ProviderError('invalid_output').
  */
 export function validateOutput(output, { facts, lineIds }) {
-  if (!output || typeof output !== 'object' || Array.isArray(output)) throw new ProviderError('invalid_output', 'not an object');
+  if (!output || typeof output !== 'object' || Array.isArray(output)) throw new AiError('invalid_output', 'not an object');
   const factById = new Map(facts.map((f) => [f.id, f]));
   const knownLines = new Set(lineIds);
   const allFactText = facts.map((f) => f.text).join('\n');
@@ -251,9 +179,9 @@ export function validateOutput(output, { facts, lineIds }) {
   let summary = cleanText(output.summary, LIMITS.summary);
   if (summary && !groundedAmounts(summary, allFactText)) summary = '';
   const proposed = Array.isArray(output.findings) ? output.findings.length : 0;
-  if (!findings.length && !summary) throw new ProviderError('invalid_output', 'no valid findings or summary');
+  if (!findings.length && !summary) throw new AiError('invalid_output', 'no valid findings or summary');
   // Every proposed finding was ungrounded: the summary cannot be trusted either.
-  if (!findings.length && proposed > 0) throw new ProviderError('invalid_output', 'all findings referenced unknown ids or amounts');
+  if (!findings.length && proposed > 0) throw new AiError('invalid_output', 'all findings referenced unknown ids or amounts');
   if (!summary) summary = `${findings.length === 1 ? 'One item needs' : `${findings.length} items need`} attention before buying.`;
   return { summary, findings };
 }

@@ -54,7 +54,11 @@ Run the tests (they use the database in `.env`; point `DOTENV_CONFIG_PATH` at a 
 npm test
 ```
 
-### Optional: Gemini reviewer
+### Optional: AI features (Claude or Gemini)
+
+Add `ANTHROPIC_API_KEY` (Claude, default model `claude-opus-5-5`) or `GEMINI_API_KEY` to `.env`. `AI_PROVIDER=auto` picks Claude first, then Gemini. With no key every AI feature falls back to a deterministic path: smart import uses the line parser, substitutes are ranked by spec match and stock, and the assistant says it is unavailable. Run `npm run eval:smart-import` (add `-- --basic` for the line parser only) to score extraction against `test/evals/smart-import-cases.json`.
+
+### Gemini reviewer
 
 Create a free key in [Google AI Studio](https://aistudio.google.com/apikey) and add `GEMINI_API_KEY` (and optionally `GEMINI_MODEL`, default `gemini-2.5-flash`) to `.env`. Without a key, **Review BOM** still shows the SQL-computed stock and price facts and says the AI review is not configured.
 

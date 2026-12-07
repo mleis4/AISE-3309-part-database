@@ -1,5 +1,5 @@
 // My BOMs (/app) and Parts catalogue (/app/parts)
-import { api, el, clear, toast, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, playEnter } from '/js/common.js?v=20261207d';
+import { api, el, clear, toast, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, playEnter } from '/js/common.js?v=20261207e';
 
 const main = document.getElementById('main');
 const isParts = location.pathname === '/app/parts';
@@ -12,7 +12,7 @@ if (isParts) renderParts(); else renderBoms();
 async function renderBoms() {
   document.title = 'My BOMs · Part Sourcer';
   const form = el('form', { class: 'row', novalidate: true },
-    el('div', { class: 'field' },
+    el('div', { class: 'field field-grow' },
       el('label', { for: 'new-name', class: 'sr-only', text: 'New BOM name' }),
       el('input', { id: 'new-name', name: 'name', type: 'text', maxlength: 100, required: true, placeholder: 'New BOM name, e.g. Rover drive board' })),
     el('div', { class: 'field' }, el('button', { class: 'btn btn-primary', type: 'submit', text: 'Create BOM' })));
@@ -23,8 +23,9 @@ async function renderBoms() {
     el('div', { class: 'page-header' },
       el('div', {}, el('h1', { text: 'My BOMs' }), el('p', { text: 'Create a parts list, copy one from the Marketplace, or open a BOM a teammate shared with you.' })),
       el('a', { class: 'btn', href: '/marketplace', text: 'Browse Marketplace' })),
-    el('div', { class: 'panel stack' }, el('h2', { class: 'h3', text: 'New BOM' }), form),
-    el('div', { class: 'stack' }, owned, shared));
+    el('div', { class: 'sections' },
+      el('div', { class: 'panel stack' }, el('h2', { class: 'h3', text: 'New BOM' }), form),
+      owned, shared));
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -147,7 +148,7 @@ async function showOffers(box, part) {
   const load = async () => {
     try {
       const data = await api('GET', `/api/offers?${new URLSearchParams({ manufacturer: part.manufacturer, mpn: part.mpn, quantity: qtyForm.elements.quantity.value })}`);
-      const { renderOffers } = await import('/js/offers.js?v=20261207d');
+      const { renderOffers } = await import('/js/offers.js?v=20261207e');
       clear(out).append(renderOffers(data));
     } catch (err) { clear(out).append(el('div', { class: 'form-error', role: 'alert', text: err.message })); }
   };

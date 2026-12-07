@@ -109,6 +109,17 @@ Use the contract below for parallel work. Agree and record changes in the integr
 
 Use the Google Gemini Developer API directly from the server so the user can use their AI Studio project. Select a text model with structured output verified against the project's free quota. Put the key and model in environment variables. One call per deliberate user action with bounded input and output, a timeout and account/global rate limits. Revalidate IDs, quantities and the current BOM revision. Treat imported names or notes as untrusted text. Keep pricing, permission decisions, picking a substitute and writes in the app. If Gemini is unavailable, preserve the computed review facts and present a useful retry message from the route. [Structured output](https://ai.google.dev/gemini-api/docs/structured-output) · [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing)
 
+## AI layer
+
+Four features share one layer in `src/ai/`: **smart paste import** (free-form text to BOM rows), **substitute finder** (per line), the **BOM assistant** (Ask tab, tool-using chat) and **Review BOM**.
+
+- **Providers** (`src/ai/providers/`): Claude (Anthropic SDK, structured outputs, adaptive effort), Gemini (REST, `responseJsonSchema`) and a mock for tests. All expose `session({system, tools, schema}).send(input)` returning `{text, json, toolCalls, usage}`; adapters keep native history so thinking blocks round-trip.
+- **Contracts**: every structured answer is checked against its JSON schema in `src/ai/schema.js`; unknown tools are rejected. Each feature has a versioned prompt (`smart-import@…`, `substitutes@…`, `assistant@…`, `review@…`).
+- **Grounding**: the model never decides facts. Specs come from a deterministic parser (`specs.js`), parts and prices from SQL (`catalogue.js`, same order-quantity rule as Compare offers). MPNs must appear in the pasted text, picks must be gathered candidates, money in prose must appear in the facts, and citations `[L3]` must name real lines.
+- **Safety**: untrusted text (pastes, names, notes, earlier chat) is wrapped in tags and escaped; the assistant re-checks BOM access before every tool call, with a turn cap, call cap and result size cap. Writes (swap a part, import rows) stay in normal app routes that check revision and role.
+- **Limits and cost**: in-memory sliding windows (12/min per account, 30/min per IP, `429` with `Retry-After`), durable hourly/daily quotas in `a4_review_usage`, and per-call provider, model, prompt version, tokens, cost and latency recorded there (`db/migrations/003_ai_usage.sql`).
+- **Degradation**: provider missing, over quota or failing never breaks the page; each feature has a deterministic fallback or a clear retry message.
+
 ## User experience
 
 A bright, calm engineering workspace with a readable table, one clear primary action per view, and visible stock and cost where they matter. Use Geist and IBM Plex Mono or equivalent local fonts. Check the layout on a projector-sized window at 1280 × 720 and on a small screen. Public navigation offers **Browse Marketplace** and **Sign in**. Signed-in navigation offers **My BOMs**, **Parts** and **Marketplace**, with **Shared with me** grouped in My BOMs. Put purchasing, supplier comparison, review and sharing in the BOM workflow. Make loading, empty states, editing feedback and errors specific to the action.

@@ -274,6 +274,16 @@ export function mount(container, ctx) {
   });
 
   return {
+    /** Load CSV produced elsewhere (smart paste) and preview it right away. */
+    loadCsv(text, message) {
+      textarea.value = text;
+      csvText = text;
+      fileInput.value = '';
+      showCsvError('');
+      clearPreview();
+      if (message) status.textContent = message;
+      previewBtn.click();
+    },
     unmount() { URL.revokeObjectURL(sampleUrl); container.replaceChildren(); },
   };
 }

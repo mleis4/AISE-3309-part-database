@@ -1,5 +1,5 @@
 // Public Marketplace: title search and category filter over published snapshots.
-import { api, el, clear, getMe, renderTopbar, fmtInt, icon } from '/js/common.js?v=20261207d';
+import { api, el, clear, getMe, renderTopbar, fmtInt, icon } from '/js/common.js?v=20261207e';
 
 const form = document.getElementById('market-filters');
 const input = document.getElementById('market-q');
@@ -55,7 +55,7 @@ function renderChips() {
 }
 
 const COVERS = { Robotics: 'robotics', Power: 'power', Sensors: 'sensors', Audio: 'audio', IoT: 'iot', Tools: 'tools' };
-const coverSrc = (category) => `/img/market/${COVERS[category] || 'other'}.svg?v=20261207d`;
+const coverSrc = (category) => `/img/market/${COVERS[category] || 'other'}.svg?v=20261207e`;
 
 function card(project, { featured = false, index = 0 } = {}) {
   const parts = `${fmtInt(project.partCount)} ${project.partCount === 1 ? 'part' : 'parts'}`;

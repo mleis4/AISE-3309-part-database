@@ -3,7 +3,10 @@ import { resolveBom, assertRole } from '../boms/access.js';
 import { getWorkspace } from '../boms/service.js';
 import { conflict, HttpError } from '../http/errors.js';
 import { collectFacts } from './facts.js';
-import { buildRequest, callGemini, validateOutput, selectModelInput, ProviderError } from './gemini.js';
+import { buildPrompt, validateOutput, selectModelInput, PROMPT_VERSION } from './gemini.js';
+import { AiError } from '../ai/errors.js';
+import { getProvider, trackProvider, estimateCostMicros } from '../ai/provider.js';
+import { finish as recordUsageDetails } from '../ai/quota.js';
 import * as quota from './quota.js';
 
 export const MESSAGES = {
@@ -15,22 +18,18 @@ export const MESSAGES = {
 };
 
 /**
- * Overridable dependencies. Tests swap fetch and the Gemini settings; the
- * defaults read the environment through config.
+ * Overridable dependencies. provider is the shared AI provider (Claude or
+ * Gemini, see src/ai/provider.js); gemini supplies the review quota limits.
+ * Tests swap both.
  */
 export const reviewDeps = {
-  fetch: (...args) => globalThis.fetch(...args),
+  provider: () => getProvider(),
   gemini: () => config.gemini,
   now: () => new Date(),
   log: (...args) => console.warn(...args),
 };
 
 const staleRevision = () => conflict('stale_revision', 'This BOM changed since you opened it. Reload to see the latest version, then run the review again.');
-
-/** Record the final outcome; a failed bookkeeping write never hides the review. */
-async function settle(usageId, outcome) {
-  try { await quota.setOutcome(usageId, outcome); } catch (err) { reviewDeps.log(`[review] could not record outcome ${outcome}: ${err.message}`); }
-}
 
 async function currentRevision(bomId, user) {
   return (await resolveBom(bomId, user)).revision;
@@ -59,7 +58,8 @@ export async function runReview(user, bomId, { revision, priority }) {
   if (!workspace.lines.length) return unavailable(MESSAGES.empty);
 
   const gemini = reviewDeps.gemini();
-  if (!gemini.apiKey) {
+  const provider = reviewDeps.provider();
+  if (!provider) {
     await quota.recordUsage(user.id, bom.bomId, 'no_key');
     return unavailable(MESSAGES.noKey);
   }
@@ -73,37 +73,46 @@ export async function runReview(user, bomId, { revision, priority }) {
   }
 
   const input = selectModelInput({ facts, workspaceLines: workspace.lines });
+  const usage = { calls: 0, inputTokens: 0, outputTokens: 0 };
+  const started = Date.now();
+  const settle = async (outcome) => {
+    try {
+      await recordUsageDetails(reservation.usageId, {
+        outcome, provider: provider.name, model: provider.model, promptVersion: PROMPT_VERSION,
+        inputTokens: usage.inputTokens, outputTokens: usage.outputTokens,
+        costMicros: estimateCostMicros(provider.model, usage), latencyMs: Date.now() - started,
+      });
+    } catch (err) { reviewDeps.log(`[review] could not record outcome ${outcome}: ${err.message}`); }
+  };
   let result;
   try {
-    const output = await callGemini({
-      apiKey: gemini.apiKey,
-      model: gemini.model,
-      timeoutMs: gemini.timeoutMs,
-      fetchImpl: reviewDeps.fetch,
-      body: buildRequest({ facts: input.facts, lines: input.lines, priority }),
+    const prompt = buildPrompt({ facts: input.facts, lines: input.lines, priority });
+    const session = trackProvider(provider, usage).session({
+      system: prompt.system, schema: prompt.schema, maxOutputTokens: prompt.maxOutputTokens, effort: 'low', lenient: true,
     });
-    result = validateOutput(output, { facts: input.facts, lineIds: input.lines.map((l) => l.id) });
+    const turn = await session.send(prompt.text);
+    result = validateOutput(turn.json, { facts: input.facts, lineIds: input.lines.map((l) => l.id) });
   } catch (err) {
-    if (!(err instanceof ProviderError)) {
-      await settle(reservation.usageId, 'provider_error');
+    if (!(err instanceof AiError)) {
+      await settle('provider_error');
       throw err;
     }
     reviewDeps.log(`[review] ${err.outcome}: ${err.message}`);
-    await settle(reservation.usageId, err.outcome);
+    await settle(err.outcome);
     return unavailable(MESSAGES.unavailable);
   }
 
   // A teammate may have edited the BOM while the model was running; the
   // discarded result does not count against the user's quota.
   if ((await currentRevision(bomId, user)) !== bom.revision) {
-    await settle(reservation.usageId, 'stale');
+    await settle('stale');
     throw staleRevision();
   }
-  await settle(reservation.usageId, 'ok');
+  await settle('ok');
 
   return {
     status: 'ok',
-    model: gemini.model,
+    model: provider.model,
     summary: result.summary,
     findings: result.findings,
     ...base,
