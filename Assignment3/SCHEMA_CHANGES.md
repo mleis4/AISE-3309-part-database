@@ -4,10 +4,10 @@ Assignment 3 begins with "a final, critical evaluation of your relational schema
 
 | # | Peer feedback | Change | Effect on the schema |
 |---|---|---|---|
-| 1 | "Part key: generic part numbers like 1N4148 are made by several manufacturers, so use (Manufacturer, Manufacturer_PartNum)." | No change needed. The key was already (ManufacturerName, Manufacturer_PartNum) in RELS, and table 1.4 of the Assignment 2 report records the change from Assignment 1. | None |
+| 1 | "Part key: generic part numbers like 1N4148 are made by several manufacturers, so use (Manufacturer, Manufacturer_PartNum)." | No change needed. The submitted Assignment 2 report already uses the key (ManufacturerName, Manufacturer_PartNum), and its table 1.4 records the change from Assignment 1. | None |
 | 2 | "C2 (one listing per distributor per part) is a shortcut: a distributor that sells a part as both cut tape and reel can't store both." | Added the attribute **Listing.Packaging**. C2 is now "at most one listing per distributor, part and packaging", and the AK of Listing is (DistributorName, ManufacturerName, Manufacturer_PartNum, Packaging). | Listing has a new column, and its AK and FD2 change. It is still in BCNF, since both determinants are candidate keys. C3 is unchanged: a BOM still selects at most one listing per part, and a distributor can now offer several packagings of that part to choose between. |
 | 3 | "SharedProject.Title unique across all customers means two users can't share projects with the same name." | The AK changed from Title to **(CustomerEmail, Title)**. | Titles are unique per customer only. FD2 of SharedProject changes, and it is still in BCNF. |
-| 4 | "BCNF section is dense; add a short summary at the start." | Added a summary paragraph at the start of section 3.3.3 of the Assignment 2 report: everything is in BCNF, and why BOMLine and BOMSelection are kept separate. | Report text only |
+| 4 | "BCNF section is dense; add a short summary at the start." | The Assignment 2 report was not resubmitted, so the summary is given in this report instead: section 0.1 lists the keys and determinants of every relation, confirms that all 12 are in BCNF, and says why BOMLine and BOMSelection stay separate. | Report text only |
 
 ## Implementation decision: no triggers
 

@@ -83,6 +83,8 @@ pre.err { color: #a00000; }
 .note { background: #fff8e1; border-left: 3px solid #f9a825; padding: 5px 9px; margin: 8px 0; font-size: 9pt; }
 code { font-family: Consolas, 'Courier New', monospace; font-size: 8.5pt; }
 td code { font-size: 8pt; }
+.samples table { font-size: 8pt; }
+.samples th, .samples td { padding: 3px 4px; }
 """
 
 MISSING = []    # screenshots not yet supplied
@@ -301,9 +303,21 @@ def build_html():
                         "BCNF"])
     H.append(table(["Relation", "Candidate keys", "Determinants of non-trivial FDs", "Highest NF"], nf_rows,
                    ["16%", "38%", "36%", "10%"]))
-    H.append("<p><b>Redundancy and denormalization.</b> Every determinant is a candidate key, so no fact is stored "
-             "twice and there are no update, insert or delete anomalies to remove; nothing is decomposed. We also "
-             "chose not to denormalize. The derived attributes (/NumberOfParts, /UnpricedParts and /TotalCost of BOM, "
+    H.append("<p><b>Redundancy and denormalization.</b> For the FDs of our design, every determinant is a candidate "
+             "key, so no relation repeats a fact through one of those FDs and nothing needs to be decomposed. One "
+             "real-world dependency is left out of the design on purpose. In Canada a postal code normally belongs to one city "
+             "and province (PostCode &rarr; City, Province, Country), so Customer stores, for example, "
+             "&ldquo;Calgary, Alberta&rdquo; again for every customer with a T2P postal code. If this FD were declared, "
+             "Customer would not be in 3NF, because City and Province would depend on the key Email only through "
+             "PostCode. We keep the address in Customer as a deliberate denormalization, for three reasons. First, "
+             "decomposing it needs a PostalCode(PostCode, City, Province, Country) relation that lists every code a "
+             "customer might enter, or registration fails on a missing code. Second, the FD does not hold everywhere: "
+             "a US ZIP code can cover several cities, and postal codes are reassigned. Third, the application enters "
+             "and shows an address as one unit and never renames a city, so the update anomaly does not arise in "
+             "practice, and the repeated values are a few short strings per customer. In the loaded data the "
+             "dependency holds for all 300 customers, because the generator takes each postal code's first three "
+             "characters from its city.</p>")
+    H.append("<p>We also chose not to store derived values. The derived attributes (/NumberOfParts, /UnpricedParts and /TotalCost of BOM, "
              "/Subtotal, /ShippingPrice and /TotalPrice of ShoppingCart, /AvgStarRating of Part) are not stored; "
              "they are computed by queries and by the BOMTotals view (section 6). Storing /TotalCost in BOM would "
              "save the join and aggregate of Q3, but the stored value would go out of date whenever a price, quantity "
@@ -410,7 +424,7 @@ def build_html():
     H.append(file_blocks("check_data", [("SELECT 'Customer'", 1, "t3_counts")], show_comments=False))
     H.append(h3("3.4", "Sample records", pb=True))
     samples = read("SRC/samples.md")
-    H.append(md_to_html(samples[samples.index("## Customer"):], 2))
+    H.append('<div class="samples">' + md_to_html(samples[samples.index("## Customer"):], 2) + "</div>")
     H.append(h3("3.5", "Database dump"))
     H.append('<p><code>DUMP/ep_sourcer_dump.sql</code> holds the loaded database as one self-contained file: the 12 '
              'tables with all their data, and both views. Running it on an empty schema restores the database in one '
