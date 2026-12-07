@@ -14,7 +14,7 @@
     "db:migrate": "node scripts/migrate.js",
     "db:seed": "node scripts/seed.js",
     "accounts:provision": "node scripts/provision-accounts.js",
-    "test": "node --test test/",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
     "package": "node scripts/package-zip.js"
   },
   "dependencies": {

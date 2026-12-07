@@ -31,7 +31,7 @@ app.use((_req, res, next) => {
 // Better Auth handles its own body parsing, so mount it before express.json().
 app.all('/api/auth/{*splat}', toNodeHandler(auth));
 
-app.use('/api', express.json({ limit: '256kb' }));
+app.use('/api', express.json({ limit: '640kb' }));
 app.use('/api', (_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
