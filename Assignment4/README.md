@@ -2,7 +2,7 @@
 
 Group 6 (AISE 3309). A parts sourcing workspace for student engineering teams: build or import a bill of materials (BOM), check distributor stock at the real order quantity, compare supplier offers including packaging and shipping, resolve shortages and hand off a grouped purchase list. Teammates collaborate privately as Viewer or Editor; guests open read-only public snapshots and browse the Marketplace; signed-in users copy a project into their own private BOM. An optional Gemini reviewer summarizes what needs attention, grounded in SQL-computed facts.
 
-Planning docs: [Architecture](ARCHITECTURE.md) · [Delivery and demo](DELIVERY.md) · [Work packages](WORK-PACKAGES.md) · [Contributing](CONTRIBUTING.md) · [Claude handoff](CLAUDE-HANDOFF.md) · [Seed provenance](db/seed/PROVENANCE.md)
+Planning docs: [Architecture](ARCHITECTURE.md) · [Delivery and demo](DELIVERY.md) · [Work packages](WORK-PACKAGES.md) · [Contributing](CONTRIBUTING.md) · [Seed provenance](db/seed/PROVENANCE.md)
 
 > **New here?** Follow [SETUP.md](SETUP.md): step-by-step for Mac and Windows, about 10 minutes.
 
@@ -32,14 +32,11 @@ Planning docs: [Architecture](ARCHITECTURE.md) · [Delivery and demo](DELIVERY.m
    ```sh
    npm ci
    ```
-4. **Create the database.** Either restore the submitted export (graded data):
+4. **Create the database** by restoring the submitted export (graded data):
    ```sh
    npm run db:setup -- --fresh --dump db/export/ep_sourcer_a4_dump.sql
    ```
-   or rebuild it from the Assignment 3 dump plus A4 migrations and seed:
-   ```sh
-   npm run db:setup -- --fresh
-   ```
+   In a full repository checkout only, `npm run db:setup -- --fresh` rebuilds it instead from `../Assignment3/DUMP` plus the A4 migrations and seed. That folder is not in the ZIP.
    `--fresh` drops and recreates `DB_NAME`. The setup applies any pending migrations in `db/migrations/` and loads the seed in `db/seed/` (both are idempotent).
 5. **Provision sign-in accounts.** Public sign-up is turned off; accounts come from `PROVISION_ACCOUNTS` in `.env` (`email:password:Name`, comma-separated) or from arguments:
    ```sh

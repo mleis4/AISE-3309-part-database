@@ -3,6 +3,7 @@
 //        npm run db:setup -- --dump path  (restore a different dump, e.g. the A4 export)
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import mysql from 'mysql2/promise';
 import { config } from '../src/config.js';
@@ -11,7 +12,15 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const fresh = args.includes('--fresh');
 const dumpIdx = args.indexOf('--dump');
-const dumpPath = dumpIdx >= 0 ? path.resolve(args[dumpIdx + 1]) : path.join(here, '..', '..', 'Assignment3', 'DUMP', 'ep_sourcer_dump.sql');
+const dumpPath = dumpIdx >= 0 ? path.resolve(args[dumpIdx + 1] || '.') : path.join(here, '..', '..', 'Assignment3', 'DUMP', 'ep_sourcer_dump.sql');
+if (dumpIdx >= 0 && !args[dumpIdx + 1]) {
+  console.error('--dump needs a file, e.g. npm run db:setup -- --fresh --dump db/export/ep_sourcer_a4_dump.sql');
+  process.exit(1);
+}
+if (!existsSync(dumpPath)) {
+  console.error(`Dump not found: ${dumpPath}\nFrom the ZIP, use: npm run db:setup -- --fresh --dump db/export/ep_sourcer_a4_dump.sql`);
+  process.exit(1);
+}
 const name = config.db.database;
 
 if (!/^[A-Za-z0-9_]+$/.test(name)) throw new Error('DB_NAME may contain only letters, digits and _');

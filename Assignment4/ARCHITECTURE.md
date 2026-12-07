@@ -36,7 +36,7 @@ Use this layout as a starting point. Keep a behavior in one owning module and pu
 
 ## Data contract
 
-Restore [the A3 dump](../Assignment3/DUMP/ep_sourcer_dump.sql) into a disposable database, then apply additive A4 migrations. Run the A3 task scripts against an A3-only database first if diagnosing baseline behavior. The dump creates lower-case table names, so consistently use lower-case SQL table names for portable imports. Keep the original [A3 schema](../Assignment3/SQL/task3.sql), [documented invariants](../Assignment3/SCHEMA_CHANGES.md) and course artifacts in place.
+Restore the A3 dump (`Assignment3/DUMP/ep_sourcer_dump.sql` in the repository) into a disposable database, then apply additive A4 migrations. Run the A3 task scripts against an A3-only database first if diagnosing baseline behavior. The dump creates lower-case table names, so consistently use lower-case SQL table names for portable imports. Keep the original A3 schema (`Assignment3/SQL/task3.sql` in the repository), documented invariants (`Assignment3/SCHEMA_CHANGES.md` in the repository) and course artifacts in place.
 
 | Data | Contract |
 | --- | --- |

@@ -134,7 +134,7 @@ Then set `DB_USER=eps` and `DB_PASSWORD=choose-a-password` in `.env`.
 
 ## For developers
 
-- Rebuild from the Assignment 3 dump instead of the export: `npm run db:setup -- --fresh`
+- Full repository checkout only (the ZIP has no `Assignment3/` folder): rebuild from the Assignment 3 dump instead of the export with `npm run db:setup -- --fresh`
 - Tests (use a throwaway `DB_NAME`): `npm test`
 - Coursework ZIP: `npm run package` → `dist/AISE3309-Assignment04_Group6.zip`
 - More detail: [README](README.md) · [Architecture](ARCHITECTURE.md) · [Hosting checklist](docs/HOSTING.md)
