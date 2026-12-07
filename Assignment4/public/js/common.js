@@ -203,7 +203,7 @@ export function renderTopbar(user, active) {
     el('nav', { class: 'nav', 'aria-label': 'Main' }, nav),
     el('div', { class: 'nav-right' }, right)));
   if (user && !document.body.dataset.noAssistant) {
-    import('/js/chat-widget.js?v=20261207f').then((m) => m.mountAssistant()).catch(() => { /* optional */ });
+    import('/js/chat-widget.js?v=20261207g').then((m) => m.mountAssistant()).catch(() => { /* optional */ });
   }
   if (!bar.dataset.scrollWatch) {
     bar.dataset.scrollWatch = '1';
