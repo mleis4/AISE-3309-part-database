@@ -83,7 +83,7 @@ export async function stockAudit(email, bomName, { shortageOnly = false } = {}) 
 }
 
 /** Catalogue search by text (name/MPN/manufacturer), exact MPN and category. */
-export async function searchParts({ q, mpn, category, limit = 25 }) {
+export async function searchParts({ q, mpn, category, limit = 25, offset = 0 }) {
   const where = [];
   const params = [];
   if (mpn) { where.push('p.Manufacturer_PartNum = ?'); params.push(mpn); }
@@ -97,14 +97,14 @@ export async function searchParts({ q, mpn, category, limit = 25 }) {
     `SELECT p.ManufacturerName AS manufacturer, p.Manufacturer_PartNum AS mpn, p.Name AS name,
             p.Category AS category, p.Datasheet_link AS datasheetUrl,
             COUNT(l.Distributor_PartNum) AS offerCount, MIN(l.UnitPrice) AS fromPrice,
-            MAX(CASE WHEN x.source_type IS NOT NULL THEN 1 ELSE 0 END) AS verified
+            MAX(CASE WHEN x.source_type = 'planning_estimate' THEN 1 ELSE 0 END) AS verified
        FROM part p
        LEFT JOIN listing l ON l.ManufacturerName = p.ManufacturerName AND l.Manufacturer_PartNum = p.Manufacturer_PartNum
        LEFT JOIN a4_listing_ext x ON x.DistributorName = l.DistributorName AND x.Distributor_PartNum = l.Distributor_PartNum
       ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
       GROUP BY p.ManufacturerName, p.Manufacturer_PartNum, p.Name, p.Category, p.Datasheet_link
-      ORDER BY verified DESC, (p.Manufacturer_PartNum = ?) DESC, p.Name
-      LIMIT ${Number(limit)}`,
+      ORDER BY verified DESC, (p.Manufacturer_PartNum = ?) DESC, p.Name, p.ManufacturerName, p.Manufacturer_PartNum
+      LIMIT ${Number(limit)} OFFSET ${Number(offset)}`,
     [...params, q || mpn || ''],
   );
   return rows.map((r) => ({ ...r, offerCount: Number(r.offerCount), verified: Boolean(r.verified) }));

@@ -50,11 +50,14 @@ sharingRouter.delete('/boms/:bomId/publication', requireUser, ah(async (req, res
 }));
 
 // ---- public ----------------------------------------------------------------
+const MARKET_PAGE = 48;
 sharingRouter.get('/marketplace', ah(async (req, res) => {
   const q = str(req.query, 'q', { max: 100, required: false });
   const category = req.query.category && share.CATEGORIES.includes(req.query.category) ? req.query.category : null;
   res.set('Cache-Control', 'no-store');
-  res.json({ projects: await share.listMarketplace({ q, category }), categories: share.CATEGORIES });
+  const offset = Math.min(Math.max(Number.parseInt(req.query.offset, 10) || 0, 0), 5000);
+  const rows = await share.listMarketplace({ q, category, offset, limit: MARKET_PAGE + 1 });
+  res.json({ projects: rows.slice(0, MARKET_PAGE), hasMore: rows.length > MARKET_PAGE, offset, categories: share.CATEGORIES });
 }));
 
 sharingRouter.get('/public/projects/:token', ah(async (req, res) => {

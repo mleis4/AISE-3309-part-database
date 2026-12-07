@@ -113,7 +113,7 @@ export async function getPublicationForOwner(bomId) {
 }
 
 /** Marketplace: bounded list of snapshots listed publicly, with title search and category filter. */
-export async function listMarketplace({ q, category, limit = 48 }) {
+export async function listMarketplace({ q, category, limit = 48, offset = 0 }) {
   const where = ["p.visibility = 'marketplace'"];
   const params = [];
   if (category) { where.push('p.category = ?'); params.push(category); }
@@ -131,8 +131,8 @@ export async function listMarketplace({ q, category, limit = 48 }) {
        LEFT JOIN a4_publication_line pl ON pl.publication_id = p.publication_id
       WHERE ${where.join(' AND ')}
       GROUP BY p.publication_id, p.token, s.Title, s.Description, p.category, p.published_at
-      ORDER BY p.published_at DESC, s.Title
-      LIMIT ${Number(limit)}`,
+      ORDER BY p.published_at DESC, s.Title, p.publication_id
+      LIMIT ${Number(limit)} OFFSET ${Number(offset)}`,
     params,
   );
   return rows.map((r) => ({ ...r, partCount: Number(r.partCount), unitCount: Number(r.unitCount) }));

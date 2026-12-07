@@ -6,6 +6,7 @@ import { bomForRead } from '../boms/routes.js';
 import { compareOffers, stockAudit, searchParts, listCategories } from './queries.js';
 
 export const sourcingRouter = Router();
+const PAGE = 25;
 
 const toOffer = (o) => ({
   distributor: o.distributor, sku: o.sku, packaging: o.packaging, unitPrice: o.unitPrice, currency: o.currency,
@@ -21,7 +22,9 @@ sourcingRouter.get('/parts', requireUser, ah(async (req, res) => {
   const mpn = str(req.query, 'mpn', { max: 60, required: false });
   const category = str(req.query, 'category', { max: 50, required: false });
   if (!q && !mpn && !category) throw invalid('Enter a search term, part number or category.', { q: 'Type a part name or number.' });
-  res.json({ parts: await searchParts({ q, mpn, category }) });
+  const offset = req.query.offset === undefined ? 0 : int(req.query, 'offset', { label: 'Offset', min: 0, max: 20000 });
+  const rows = await searchParts({ q, mpn, category, limit: PAGE + 1, offset });
+  res.json({ parts: rows.slice(0, PAGE), hasMore: rows.length > PAGE, offset });
 }));
 
 sourcingRouter.get('/parts/categories', requireUser, ah(async (_req, res) => {
