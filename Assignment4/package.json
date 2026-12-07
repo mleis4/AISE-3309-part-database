@@ -1,0 +1,26 @@
+{
+  "name": "engineering-part-sourcer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AISE 3309 Group 6 Assignment 4: Engineering Part Sourcer web app",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:setup": "node scripts/setup-db.js",
+    "db:migrate": "node scripts/migrate.js",
+    "db:seed": "node scripts/seed.js",
+    "accounts:provision": "node scripts/provision-accounts.js",
+    "test": "node --test test/",
+    "package": "node scripts/package-zip.js"
+  },
+  "dependencies": {
+    "better-auth": "^1.7.29",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.1"
+  }
+}
