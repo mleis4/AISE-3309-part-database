@@ -13,6 +13,10 @@ This is our semester-long database project for AISE 3309. Over the term we desig
 | 3. Implementation & data | Assignment 3 | SQL implementation of the schema, loaded with data |
 | 4. Application | Assignment 4 | A simple web application, built with AI assistance, that interacts with the database |
 
+## Assignment 4 development
+
+Start with the [A4 contributor index](Assignment4/README.md). It points to the architecture, work packages, grading and demo checks, and a handoff for any coding assistant. Target `assignment4/engineering-part-sourcer` when contributing A4 changes.
+
 ## The project: Engineering Part Sourcer
 
 Engineering Part Sourcer is a web application that helps engineers find and compare electronic and mechanical parts across multiple distributors. Instead of checking each supplier's site by hand, users can:
