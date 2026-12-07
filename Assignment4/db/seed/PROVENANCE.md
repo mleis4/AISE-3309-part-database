@@ -123,3 +123,17 @@ We parsed `catalogue.json` with Node (`JSON.parse`) and ran an inline check scri
 - every part is used by at least one project.
 
 The same script computed the demo-case figures above.
+
+## Full catalogue and project library (`npm run db:seed`)
+
+The seed also loads a catalogue of about 7,200 further parts and 100 more Marketplace projects, so the app runs at realistic scale (about 10,200 parts and 35,500 listings with the A3 rows). `scripts/lib/catalogue.js` builds it deterministically from source files; nothing is a hand-edited dump.
+
+| Source | What it holds | Parts |
+|---|---|---|
+| Parametric families in `scripts/lib/catalogue.js` | Yageo RC 1% resistors (0402-1206, E96 + E24, 10 Ohm-1 MOhm), Panasonic ERJ-3EK, Samsung CL and Murata GRM MLCCs (C0G/X7R/X5R with size and voltage limits), Panasonic EEE-FK electrolytics, Bourns SRN/SRR/SRP inductors. Part numbers follow each manufacturer's ordering code, so they decode to the stated value. | ~3,500 |
+| `db/seed/catalogue/curated/*.json` | Real IC, module, discrete, connector and electromechanical families (MCUs, regulators, logic, interface, memory, sensors, MOSFETs, diodes, TVS, LEDs, JST/Molex/Hirose connectors, switches, crystals, relays). Written from manufacturer naming schemes, not checked part by part against distributor pages. | ~3,700 |
+| `db/seed/catalogue/projects/*.json` | 100 Marketplace BOMs (Robotics, Power, Sensors, Audio, IoT, Tools, Other), plus any parts they use | — |
+
+Listings for these parts are planning data derived from a hash of the part key: one to four distributors from the A3 distributor table, packaging, minimum order and order multiple (cut tape at 1, reels at 2,500-10,000, LCSC in 100s for passives), stock (about 5% out of stock at a given distributor) and lead time. Their `a4_listing_ext.source_type` is `catalogue`; only the hand-checked listings above (`planning_estimate`) carry the "Verified listing" badge. Product links open the distributor's search for the part number.
+
+The seed is additive and idempotent: it reads the existing part and listing keys first, inserts only rows that are missing, never updates or deletes A3 rows or anything created in the app, and a second run inserts nothing. Category names use the singular A3 spelling (Resistor, Capacitor, MCU, Interface IC, ...). Migration `004_catalogue_indexes.sql` adds the Marketplace ordering index; the Parts search and Marketplace return 25 and 48 rows per page with "Show more".

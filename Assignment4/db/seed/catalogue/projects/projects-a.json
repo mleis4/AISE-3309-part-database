@@ -1,0 +1,6046 @@
+{
+ "projects": [
+  {
+   "slug": "drv8825-stepper-driver-board",
+   "title": "DRV8825 Stepper Driver Board",
+   "bomName": "DRV8825 Stepper Driver Board rev A (5-board build)",
+   "category": "Robotics",
+   "description": "Single-axis stepper driver built around the DRV8825 with up to 1/32 microstepping, a multiturn trimpot for the current limit, 0.1 ohm sense resistors and a 220 uF bulk capacitor for motor supplies up to 35 V. STEP, DIR and EN come out on 2.54 mm headers. Quantities cover five boards.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "DRV8825PWPR",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "WSL1206R1000FEA",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "3296W-1-103LF",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1H221P",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21B105KBFNNNE",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B103KB8NNNC",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B224KO8NNNC",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071ML",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "B4B-XH-A(LF)(SN)",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Phoenix Contact",
+     "mpn": "1935161",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "61300611121",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "slug": "tmc2209-silent-stepper-carrier",
+   "title": "TMC2209 Silent Stepper Carrier",
+   "bomName": "TMC2209 Silent Stepper Carrier rev A (8-board build)",
+   "category": "Robotics",
+   "description": "Quiet stepper carrier for 3D printers and camera sliders using the TMC2209 with StealthChop2, StallGuard sensorless homing and a single-wire UART for current and microstep configuration. Runs motors from 12-24 V at up to 2 A RMS. Quantities cover eight carriers.",
+   "lines": [
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "TMC2209-LA-T",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "WSL1206R1000FEA",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1H221P",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A475KO8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B224KO8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0720KL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100KL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "B4B-XH-A(LF)(SN)",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "61300611121",
+     "quantity": 16
+    }
+   ]
+  },
+  {
+   "slug": "sensorless-bldc-esc",
+   "title": "Sensorless BLDC Speed Controller",
+   "bomName": "Sensorless BLDC Speed Controller rev A (3-board build)",
+   "category": "Robotics",
+   "description": "Field-oriented BLDC speed controller for 2-4S drones and rovers: an STM32G431 runs the control loop while a DRV8323RS gate driver with integrated buck and three current-sense amplifiers switches six 40 V BSC093N04LS MOSFETs through 5 mohm phase shunts. Quantities cover three boards.",
+   "lines": [
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32G431CBT6",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "DRV8323RSRGZR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Infineon",
+     "mpn": "BSC093N04LSGATMA1",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "CRA2512-FZ-R005ELF",
+     "quantity": 9
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1H221P",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21B105KBFNNNE",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B103KB8NNNC",
+     "quantity": 9
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN4018-220M",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABMM-8.000MHZ-B2-T",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "SMBJ24A",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Amass",
+     "mpn": "XT60PW-M",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Samtec",
+     "mpn": "FTSH-105-01-F-DV-K",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "slug": "gimbal-bldc-motor-driver",
+   "title": "Gimbal BLDC Motor Driver",
+   "bomName": "Gimbal BLDC Motor Driver rev A (4-board build)",
+   "category": "Robotics",
+   "description": "Closed-loop driver for low-speed gimbal motors: a DRV8313 triple half-bridge powers the motor, an AS5600 magnetic encoder reads shaft angle and an STM32G431 closes the loop. A TPS563200 buck makes 3.3 V from a 12 V supply and a CAN transceiver links axes together. Quantities cover four boards.",
+   "lines": [
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32G431CBT6",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "DRV8313PWPR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "ams OSRAM",
+     "mpn": "AS5600-ASOM",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN65HVD230DR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS563200DDCR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN4018-2R2M",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0733KL",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07120RL",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABMM-8.000MHZ-B2-T",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "B3B-XH-A(LF)(SN)",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "B4B-XH-A(LF)(SN)",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "slug": "servo-controller-16ch",
+   "title": "16-Channel Servo Controller",
+   "bomName": "16-Channel Servo Controller rev A (5-board build)",
+   "category": "Robotics",
+   "description": "I2C-driven servo controller based on the PCA9685 12-bit PWM chip with sixteen 3-pin servo headers, series resistors on every output and a reverse-protected servo rail with a 330 uF reservoir capacitor. Qwiic connectors allow chaining. Quantities cover five boards of sixteen channels.",
+   "lines": [
+    {
+     "manufacturer": "NXP",
+     "mpn": "PCA9685PW,118",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07220RL",
+     "quantity": 80
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "61300311121",
+     "quantity": 80
+    },
+    {
+     "manufacturer": "Phoenix Contact",
+     "mpn": "1935161",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1A331P",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "DMG2305UX-7",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "61300611121",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "slug": "quadruped-servo-brain",
+   "title": "Quadruped Robot Servo Brain",
+   "bomName": "Quadruped Robot Servo Brain rev A (2-board build)",
+   "category": "Robotics",
+   "description": "Main board for a 12-servo quadruped: an ESP32-S3 module generates gait PWM over Wi-Fi control, an LSM6DSOX IMU tracks body attitude and an INA219 with a 10 mohm shunt watches 2S pack current. A TPS563200 buck makes 3.3 V and servos run straight from the battery. Quantities cover two robots.",
+   "lines": [
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-S3-WROOM-1-N8R8",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "LSM6DSOXTR",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "INA219AIDCNR",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "WSL2512R0100FEA",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS563200DDCR",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN4018-2R2M",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "61300311121",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Amass",
+     "mpn": "XT30PW-M",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0733KL",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191TBKT",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 2
+    }
+   ]
+  },
+  {
+   "slug": "robot-arm-joint-node",
+   "title": "Robot Arm Joint Servo Node",
+   "bomName": "Robot Arm Joint Servo Node rev A (6-board build)",
+   "category": "Robotics",
+   "description": "Per-joint controller for a student robot arm: a DRV8871 drives the brushed gearmotor, an on-board AS5600 reads a magnet on the output shaft and an STM32G431 runs position control and reports over CAN. An LMR33630 buck converts the 24 V bus to 3.3 V. Quantities cover a six-axis arm.",
+   "lines": [
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32G431CBT6",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "DRV8871DDAR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "ams OSRAM",
+     "mpn": "AS5600-ASOM",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN65HVD230DR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "LMR33630ADDAR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN4018-100M",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Murata",
+     "mpn": "GRM31CR71H475KA12L",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1H221P",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 48
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0730KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07120RL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABMM-8.000MHZ-B2-T",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "SMBJ24A",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "B2B-XH-A(LF)(SN)",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "B4B-XH-A(LF)(SN)",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "slug": "micromouse-controller",
+   "title": "Micromouse Controller",
+   "bomName": "Micromouse Controller rev A (4-board build)",
+   "category": "Robotics",
+   "description": "Compact maze-solving robot controller with an STM32G431, a DRV8833 dual H-bridge for two N20 gearmotors, three VL53L1X time-of-flight sensors for wall distance and an ICM-42688-P gyro for heading. A TPS563200 buck runs everything from a 2S LiPo. Quantities cover four mice.",
+   "lines": [
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32G431CBT6",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "DRV8833PWPR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "VL53L1CXV0FY/1",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "TDK",
+     "mpn": "ICM-42688-P",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS563200DDCR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN4018-2R2M",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0733KL",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABMM-8.000MHZ-B2-T",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samtec",
+     "mpn": "FTSH-105-01-F-DV-K",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "mini-sumo-robot-controller",
+   "title": "Mini Sumo Robot Controller",
+   "bomName": "Mini Sumo Robot Controller rev A (6-board build)",
+   "category": "Robotics",
+   "description": "Controller for a 10x10 cm mini sumo robot: an ATmega32U4 with native USB, a TB6612FNG dual motor driver, two TCRT5000 edge sensors and headers for opponent sensors and a start module. A TPS563200 makes 5 V from a 2S pack. Quantities cover six robots.",
+   "lines": [
+    {
+     "manufacturer": "Microchip",
+     "mpn": "ATMEGA32U4-AU",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Toshiba",
+     "mpn": "TB6612FNG,C,8,EL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "TCRT5000",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS563200DDCR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN4018-4R7M",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABM8-16.000MHZ-B2-T",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 48
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C220JB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07220RL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0756KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "61300311121",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "slug": "self-balancing-robot-controller",
+   "title": "Self-Balancing Robot Controller",
+   "bomName": "Self-Balancing Robot Controller rev A (3-board build)",
+   "category": "Robotics",
+   "description": "Two-wheel balancing robot board with an ESP32-C3 module for control and Bluetooth tuning, two TMC2209 stepper drivers for smooth low-speed torque and an ICM-42688-P IMU for tilt. An LMR33630 converts the 12 V pack to 3.3 V. Quantities cover three robots.",
+   "lines": [
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-C3-MINI-1-N4",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "TMC2209-LA-T",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "TDK",
+     "mpn": "ICM-42688-P",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "LMR33630ADDAR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN4018-100M",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "WSL1206R1000FEA",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Murata",
+     "mpn": "GRM31CR71H475KA12L",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1H221P",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0730KL",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100KL",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 9
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "B4B-XH-A(LF)(SN)",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "B2B-XH-A(LF)(SN)",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "slug": "ir-reflectance-sensor-bar",
+   "title": "8-Channel IR Reflectance Sensor Bar",
+   "bomName": "8-Channel IR Reflectance Sensor Bar rev A (10-board build)",
+   "category": "Robotics",
+   "description": "Sensor bar with eight TCRT5000 reflective IR sensors on 10 mm spacing, read through a 74HC4051 analog multiplexer so the whole array needs one ADC pin and three select lines. Emitter current is set by 150 ohm resistors. Quantities cover ten bars.",
+   "lines": [
+    {
+     "manufacturer": "Vishay",
+     "mpn": "TCRT5000",
+     "quantity": 80
+    },
+    {
+     "manufacturer": "Nexperia",
+     "mpn": "74HC4051PW,118",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07150RL",
+     "quantity": 80
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 80
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "61300611121",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "slug": "wireless-hexapod-servo-hub",
+   "title": "Wireless Hexapod Servo Hub",
+   "bomName": "Wireless Hexapod Servo Hub rev A (2-board build)",
+   "category": "Robotics",
+   "description": "Servo hub for an 18-servo hexapod: two PCA9685 PWM controllers driven by an ESP32-C3 module for Wi-Fi control, an INA219 battery monitor and a reverse-protected servo rail fed from an XT60 connector. Quantities cover two hexapods.",
+   "lines": [
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-C3-MINI-1-N4",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "NXP",
+     "mpn": "PCA9685PW,118",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "INA219AIDCNR",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "WSL2512R0100FEA",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS563200DDCR",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN4018-2R2M",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "61300311121",
+     "quantity": 36
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07220RL",
+     "quantity": 36
+    },
+    {
+     "manufacturer": "Amass",
+     "mpn": "XT60PW-M",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1A331P",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0733KL",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191TBKT",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 2
+    }
+   ]
+  },
+  {
+   "slug": "wheel-odometry-board",
+   "title": "Wheel Encoder Odometry Board",
+   "bomName": "Wheel Encoder Odometry Board rev A (5-board build)",
+   "category": "Robotics",
+   "description": "Odometry co-processor that counts two quadrature wheel encoders on STM32G030 timers, cleans the encoder edges with SN74LVC1G14 Schmitt inverters and fuses wheel ticks with an ICM-42688-P gyro. Pose is served over I2C on a Qwiic connector. Quantities cover five boards.",
+   "lines": [
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32G030F6P6",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74LVC1G14DBVR",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "TDK",
+     "mpn": "ICM-42688-P",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B102KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 25
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "B4B-XH-A(LF)(SN)",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Samtec",
+     "mpn": "FTSH-105-01-F-DV-K",
+     "quantity": 5
+    }
+   ]
+  },
+  {
+   "slug": "robot-power-distribution-board",
+   "title": "Robot Power Distribution Board",
+   "bomName": "Robot Power Distribution Board rev A (3-board build)",
+   "category": "Robotics",
+   "description": "Power hub for a competition robot: an XT60 battery input feeds four blade-fuse branch circuits, an INA226 with a 5 mohm shunt logs total current and an LMR33630 provides a regulated 5 V 3 A rail for the computer. TVS input protection and per-branch status LEDs. Quantities cover three boards.",
+   "lines": [
+    {
+     "manufacturer": "Amass",
+     "mpn": "XT60PW-M",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Keystone Electronics",
+     "mpn": "3557-2",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Phoenix Contact",
+     "mpn": "1935161",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "INA226AIDGSR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "CRA2512-FZ-R005ELF",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "LMR33630ADDAR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN6045TA-100M",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "SMBJ24A",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1H221P",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Murata",
+     "mpn": "GRM31CR71H475KA12L",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 9
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100KL",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0724K9L",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "slug": "gripper-actuator-driver",
+   "title": "Gripper Actuator Driver",
+   "bomName": "Gripper Actuator Driver rev A (6-board build)",
+   "category": "Robotics",
+   "description": "Driver for a linear-actuator robot gripper: a DRV8871 H-bridge moves the actuator, an INA180 amplifies a 0.1 ohm shunt for grip-force limiting and an ATtiny1616 handles limit switches and a servo-style PWM command input. Quantities cover six grippers.",
+   "lines": [
+    {
+     "manufacturer": "Microchip",
+     "mpn": "ATTINY1616-SNR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "DRV8871DDAR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "INA180A1IDBVR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "WSL1206R1000FEA",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1E470P",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0730KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "B2B-XH-A(LF)(SN)",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "B3B-XH-A(LF)(SN)",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "61300311121",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "slug": "bms-3to5s-board",
+   "title": "3-5S Battery Management Board",
+   "bomName": "3-5S Battery Management Board rev A (3-board build)",
+   "category": "Power",
+   "description": "Battery management board for 3-5S Li-ion packs built on the BQ76920 analog front end with cell balancing, a 5 mohm coulomb-counting shunt and back-to-back BSC093N04LS charge and discharge MOSFETs. An STM32G030 host handles protection limits over I2C. Quantities cover three packs.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "BQ76920PWR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32G030F6P6",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Infineon",
+     "mpn": "BSC093N04LSGATMA1",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "CRA2512-FZ-R005ELF",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Murata",
+     "mpn": "NCP18XH103F03RB",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A475KO8NNNC",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071ML",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100RL",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "MMBT3904LT1G",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "B6B-XH-A(LF)(SN)",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Amass",
+     "mpn": "XT60PW-M",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "slug": "lipo-charger-power-path",
+   "title": "Single-Cell LiPo Charger with Power Path",
+   "bomName": "Single-Cell LiPo Charger with Power Path rev A (10-board build)",
+   "category": "Power",
+   "description": "USB-C single-cell charger using the BQ24074 so the load runs from USB while the battery charges at up to 1 A. Includes ESD protection, 5.1 kohm CC pull-downs, an NTC input for pack temperature and charge/power-good LEDs. Quantities cover ten modules.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "BQ24074RGTR",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Murata",
+     "mpn": "NCP18XH103F03RB",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A475KO8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071K1L",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071K5L",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "slug": "usb-c-pd-trigger",
+   "title": "USB-C PD Trigger Board",
+   "bomName": "USB-C PD Trigger Board rev A (10-board build)",
+   "category": "Power",
+   "description": "Small USB-C Power Delivery trigger that requests 9, 12, 15 or 20 V from a PD charger using the CYPD3177 sink controller and switches the output through a P-channel MOSFET. Voltage is selected with resistor straps and a green LED shows a valid contract. Quantities cover ten triggers.",
+   "lines": [
+    {
+     "manufacturer": "Infineon",
+     "mpn": "CYPD3177-24LQXQT",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "DMP3056L-7",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Nexperia",
+     "mpn": "2N7002,215",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Phoenix Contact",
+     "mpn": "1935161",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100KL",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "SMBJ24A",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "slug": "usb-c-pd-sink-module",
+   "title": "USB-C Power Delivery Sink Module",
+   "bomName": "USB-C Power Delivery Sink Module rev A (8-board build)",
+   "category": "Power",
+   "description": "Configurable PD sink built on the STUSB4500, which stores three power profiles up to 20 V 5 A in NVM and can be reprogrammed over a Qwiic I2C port. VBUS is switched by a P-channel MOSFET with a TVS on the output. Quantities cover eight modules.",
+   "lines": [
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STUSB4500QTR",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "DMP3056L-7",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "SMBJ24A",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Phoenix Contact",
+     "mpn": "1935161",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0722KL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "slug": "buck-12v-to-5v-3a",
+   "title": "12V to 5V 3A Buck Converter Module",
+   "bomName": "12V to 5V 3A Buck Converter Module rev A (10-board build)",
+   "category": "Power",
+   "description": "Step-down module that converts 7-28 V to a regulated 5 V at up to 3 A using the TPS54331 with a 10 uH shielded inductor and a B340A freewheel diode. Screw terminals in and out, input TVS and a power LED. Quantities cover ten modules.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS54331DR",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN6045TA-100M",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "B340A-13-F",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "SMAJ15A",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B103KB8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0752K3L",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Phoenix Contact",
+     "mpn": "1935161",
+     "quantity": 20
+    }
+   ]
+  },
+  {
+   "slug": "adjustable-linear-lab-supply",
+   "title": "Adjustable Linear Lab Supply",
+   "bomName": "Adjustable Linear Lab Supply rev A (4-board build)",
+   "category": "Power",
+   "description": "Low-noise adjustable bench supply using an LT3080 single-resistor LDO set by a 10-turn precision pot, giving 0-20 V at up to 1.1 A from a 24 V adapter. A TL431 reference feeds the panel meter header and test points expose the output. Quantities cover four supplies.",
+   "lines": [
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "LT3080EST#PBF",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "3590S-2-103L",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TL431AIDBZR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Phoenix Contact",
+     "mpn": "1935161",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1H221P",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21B105KBFNNNE",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-072K2L",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Keystone Electronics",
+     "mpn": "5000",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "B340A-13-F",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "solar-mppt-charger",
+   "title": "Solar MPPT Battery Charger",
+   "bomName": "Solar MPPT Battery Charger rev A (3-board build)",
+   "category": "Power",
+   "description": "Synchronous buck solar charger built on the BQ24650 with input-voltage MPPT, two BSC093N04LS MOSFETs, a 10 uH 15 A inductor and a 10 mohm charge-current shunt. Charges a 12 V LiFePO4 or lead-acid battery from an 18 V panel with B560C reverse blocking. Quantities cover three chargers.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "BQ24650RVAR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Infineon",
+     "mpn": "BSC093N04LSGATMA1",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRP1265A-100M",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "WSL2512R0100FEA",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "B560C-13-F",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Murata",
+     "mpn": "NCP18XH103F03RB",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1H221P",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21B105KBFNNNE",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Phoenix Contact",
+     "mpn": "1935161",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "SMBJ24A",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "slug": "small-solar-energy-harvester",
+   "title": "Small Solar Energy Harvester",
+   "bomName": "Small Solar Energy Harvester rev A (10-board build)",
+   "category": "Power",
+   "description": "Energy harvester for small 1-4 cell solar panels: the SPV1040 boost converter tracks the panel's maximum power point and charges a single LiPo cell, while a TLV755P LDO provides a 3.3 V output for a sensor node. Quantities cover ten harvesters.",
+   "lines": [
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "SPV1040TTR",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TLV75533PDBVR",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN4018-100M",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "MBR0520LT1G",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A475KO8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071ML",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07330KL",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07220KL",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100KL",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "slug": "18650-usb-power-bank",
+   "title": "18650 USB-C Power Bank",
+   "bomName": "18650 USB-C Power Bank rev A (4-board build)",
+   "category": "Power",
+   "description": "Two-cell parallel 18650 power bank built on the BQ25895, which charges at up to 3 A from USB-C and boosts back to 5.1 V on the same port. A BQ27441 fuel gauge with a 10 mohm shunt reports state of charge to four LEDs via an ATtiny1616. Quantities cover four banks.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "BQ25895RTWR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "BQ27441DRZR-G1A",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Microchip",
+     "mpn": "ATTINY1616-SNR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "WSL2512R0100FEA",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN4018-1R0M",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Keystone Electronics",
+     "mpn": "1042",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Murata",
+     "mpn": "NCP18XH103F03RB",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL31A476MQHNNNE",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191TBKT",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "ideal-diode-oring-board",
+   "title": "Dual-Input Ideal Diode OR-ing Board",
+   "bomName": "Dual-Input Ideal Diode OR-ing Board rev A (10-board build)",
+   "category": "Power",
+   "description": "Combines a USB rail and a battery or second supply into one 5 V load path using two LM66100 ideal diodes with reverse-current blocking and low forward drop. LEDs show which source is active. Quantities cover ten boards.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "LM66100DCKR",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KSKT",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "slug": "battery-fuel-gauge-breakout",
+   "title": "Battery Fuel Gauge Breakout",
+   "bomName": "Battery Fuel Gauge Breakout rev A (10-board build)",
+   "category": "Power",
+   "description": "Breakout for the BQ27441-G1 Impedance Track fuel gauge that reports state of charge, remaining capacity and current for a single LiPo through a 10 mohm sense resistor. Pass-through PH connectors and Qwiic I2C ports. Quantities cover ten breakouts.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "BQ27441DRZR-G1A",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "WSL2512R0100FEA",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100RL",
+     "quantity": 20
+    }
+   ]
+  },
+  {
+   "slug": "single-cell-protection-module",
+   "title": "Single-Cell Battery Protection Module",
+   "bomName": "Single-Cell Battery Protection Module rev A (20-board build)",
+   "category": "Power",
+   "description": "Inline protection module for one Li-ion cell using the BQ29700 protector with two back-to-back IRLML6344 MOSFETs for over-voltage, under-voltage, over-current and short-circuit cut-off. Fits on a pouch cell tab. Quantities cover twenty modules.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "BQ29700DSER",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Infineon",
+     "mpn": "IRLML6344TRPBF",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07330RL",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-072K2L",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+     "quantity": 40
+    }
+   ]
+  },
+  {
+   "slug": "single-cell-5v-boost",
+   "title": "Single-Cell 5V Boost Converter",
+   "bomName": "Single-Cell 5V Boost Converter rev A (20-board build)",
+   "category": "Power",
+   "description": "Boost module that turns a 3-4.2 V LiPo into a regulated 5 V at up to 1 A using the TPS61023 synchronous converter with a 1 uH inductor. Includes enable pin, input and output PH connectors and a power LED. Quantities cover twenty modules.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS61023DRLR",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN4018-1R0M",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07732KL",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100KL",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 20
+    }
+   ]
+  },
+  {
+   "slug": "dual-rail-analog-supply",
+   "title": "Dual-Rail 12V Analog Supply",
+   "bomName": "Dual-Rail 12V Analog Supply rev A (5-board build)",
+   "category": "Power",
+   "description": "USB-C powered split supply that generates +12 V and -12 V for op-amp and audio test circuits using the TPS65131 positive/negative converter with two 4.7 uH inductors and B340A rectifiers. Quantities cover five supplies.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS65131RGER",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN4018-4R7M",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "B340A-13-F",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "MF-MSMF050-2",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071ML",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0768KL",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100KL",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Phoenix Contact",
+     "mpn": "1935174",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "slug": "raspberry-pi-ups-hat",
+   "title": "Raspberry Pi UPS HAT",
+   "bomName": "Raspberry Pi UPS HAT rev A (3-board build)",
+   "category": "Power",
+   "description": "Uninterruptible supply HAT for a Raspberry Pi: a BQ24074 charges an 18650 cell from USB-C, a TPS61088 boost provides 5 V 3 A to the Pi and an INA219 reports battery current over I2C so the Pi can shut down cleanly. Quantities cover three HATs.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "BQ24074RGTR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS61088RHLR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "INA219AIDCNR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "LM66100DCKR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "WSL1206R1000FEA",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN4018-1R0M",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Keystone Electronics",
+     "mpn": "1042",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Sullins Connector Solutions",
+     "mpn": "PRPC040SAAN-RC",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071K1L",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "slug": "usb-logic-analyzer-front-end",
+   "title": "USB Logic Analyzer Front End",
+   "bomName": "USB Logic Analyzer Front End rev A (4-board build)",
+   "category": "Tools",
+   "description": "16-channel USB 2.0 logic analyzer built on the CY7C68013A FX2LP with a 24 MHz crystal and 24LC256 boot EEPROM. Two SN74LVC245A buffers with series resistors give 5 V tolerant inputs. Works with sigrok/PulseView. Quantities cover four analyzers.",
+   "lines": [
+    {
+     "manufacturer": "Infineon",
+     "mpn": "CY7C68013A-56LTXC",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Microchip",
+     "mpn": "24LC256T-I/SN",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABM8-24.000MHZ-B2-T",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74LVC245APWR",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100RL",
+     "quantity": 64
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-072K2L",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C220JB8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "61301011121",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "usb-uart-adapter",
+   "title": "USB to UART Adapter",
+   "bomName": "USB to UART Adapter rev A (10-board build)",
+   "category": "Tools",
+   "description": "USB-C serial adapter built on the CP2102N bridge with full flow-control pins on a 6-pin FTDI-style header, a 3.3/5 V I/O select switch, a resettable fuse and TX/RX activity LEDs. Quantities cover ten adapters.",
+   "lines": [
+    {
+     "manufacturer": "Silicon Labs",
+     "mpn": "CP2102N-A02-GQFN28R",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "MF-MSMF050-2",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "JS102011SAQN",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "61300611121",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A475KO8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0722KL",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0747KL",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "slug": "usb-i2c-bus-explorer",
+   "title": "USB I2C Bus Explorer",
+   "bomName": "USB I2C Bus Explorer rev A (5-board build)",
+   "category": "Tools",
+   "description": "Bench tool for scanning and talking to I2C devices from a PC: an MCP2221A USB bridge feeds a PCA9306 level translator and a TCA9548A 8-channel switch so eight Qwiic ports can hold same-address sensors. Quantities cover five explorers.",
+   "lines": [
+    {
+     "manufacturer": "Microchip",
+     "mpn": "MCP2221A-I/SL",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "PCA9306DCUR",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TCA9548APWR",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "JS102011SAQN",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 45
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 25
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A475KO8NNNC",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KSKT",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "slug": "scope-probe-calibrator",
+   "title": "Oscilloscope Probe Calibrator",
+   "bomName": "Oscilloscope Probe Calibrator rev A (8-board build)",
+   "category": "Tools",
+   "description": "Pocket probe-compensation source that outputs a crystal-locked 1 kHz and 100 kHz square wave with fast edges from an SN74LVC1G14 buffer, plus a precise 1.000 V level. An ATtiny1616 with a 32.768 kHz crystal sets the frequency. Quantities cover eight calibrators.",
+   "lines": [
+    {
+     "manufacturer": "Microchip",
+     "mpn": "ATTINY1616-SNR",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74LVC1G14DBVR",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABS07-32.768KHZ-T",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TL431AIDBZR",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Amphenol",
+     "mpn": "031-5431",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Keystone Electronics",
+     "mpn": "5000",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C100JB8NNNC",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0749R9L",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 16
+    }
+   ]
+  },
+  {
+   "slug": "dds-function-generator",
+   "title": "DDS Function Generator",
+   "bomName": "DDS Function Generator rev A (4-board build)",
+   "category": "Tools",
+   "description": "Bench function generator producing sine, triangle and square waves up to 1 MHz from an AD9833 DDS clocked by the STM32G030, with an MCP4131 digital pot for amplitude and an OPA2365 output buffer driving a BNC jack. Rotary encoder interface. Quantities cover four generators.",
+   "lines": [
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "AD9833BRMZ-REEL7",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32G030F6P6",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Microchip",
+     "mpn": "MCP4131-103E/SN",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "OPA2365AIDR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABM8-24.000MHZ-B2-T",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PEC11R-4215F-S0024",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Amphenol",
+     "mpn": "031-5431",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C220JB8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0749R9L",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "usb-c-power-meter",
+   "title": "USB-C Inline Power Meter",
+   "bomName": "USB-C Inline Power Meter rev A (6-board build)",
+   "category": "Tools",
+   "description": "Inline USB-C meter that measures voltage and current with an INA226 across a 10 mohm shunt and shows readings on an I2C OLED driven by an STM32G030. Pass-through receptacle on both ends. Quantities cover six meters.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "INA226AIDGSR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32G030F6P6",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "WSL2512R0100FEA",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TLV75533PDBVR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "slug": "t12-soldering-station-controller",
+   "title": "T12 Soldering Station Controller",
+   "bomName": "T12 Soldering Station Controller rev A (3-board build)",
+   "category": "Tools",
+   "description": "Temperature controller for Hakko T12 tips: an OPA2333 zero-drift amplifier reads the tip thermocouple between heater pulses, an NTC handles cold-junction compensation and an IRLR7843 switches the 24 V heater. STM32G030 firmware with encoder and OLED; LMR33630 makes 3.3 V. Quantities cover three stations.",
+   "lines": [
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32G030F6P6",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "OPA2333AIDR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Infineon",
+     "mpn": "IRLR7843TRPBF",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "MMBT3904LT1G",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Murata",
+     "mpn": "NCP18XH103F03RB",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "LMR33630ADDAR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN4018-100M",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PEC11R-4215F-S0024",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Phoenix Contact",
+     "mpn": "1935161",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "B3B-XH-A(LF)(SN)",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Murata",
+     "mpn": "GRM31CR71H475KA12L",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1H221P",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 9
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0730KL",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100KL",
+     "quantity": 9
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 9
+    },
+    {
+     "manufacturer": "Nexperia",
+     "mpn": "BAT54S,215",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "SMBJ24A",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "slug": "dc-electronic-load",
+   "title": "DC Electronic Load",
+   "bomName": "DC Electronic Load rev A (3-board build)",
+   "category": "Tools",
+   "description": "Constant-current electronic load for testing supplies and batteries: a TLV9062 op amp drives an IRFP250N on a heatsink against a 10 mohm shunt, set by an MCP4725 DAC. An INA226 measures voltage and current and an STM32G030 handles the encoder and OLED. Quantities cover three loads.",
+   "lines": [
+    {
+     "manufacturer": "Infineon",
+     "mpn": "IRFP250NPBF",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TLV9062IDR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Microchip",
+     "mpn": "MCP4725A0T-E/CH",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "INA226AIDGSR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32G030F6P6",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "WSL2512R0100FEA",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TLV75533PDBVR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PEC11R-4215F-S0024",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Phoenix Contact",
+     "mpn": "1935161",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 9
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B102KB8NNNC",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100RL",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "slug": "usb-can-bus-adapter",
+   "title": "USB CAN Bus Adapter",
+   "bomName": "USB CAN Bus Adapter rev A (8-board build)",
+   "category": "Tools",
+   "description": "USB-C to CAN adapter based on the crystal-less STM32F042 running candleLight firmware and an SN65HVD230 transceiver. Screw terminals for CANH/CANL/GND, a switchable 120 ohm terminator and TX/RX LEDs. Quantities cover eight adapters.",
+   "lines": [
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32F042F6P6",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN65HVD230DR",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Phoenix Contact",
+     "mpn": "1935174",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "JS102011SAQN",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A475KO8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07120RL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KSKT",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Omron",
+     "mpn": "B3U-1000P",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "slug": "usb-rs485-adapter",
+   "title": "USB RS-485 Adapter",
+   "bomName": "USB RS-485 Adapter rev A (8-board build)",
+   "category": "Tools",
+   "description": "USB-C to RS-485 adapter pairing an FT231X UART bridge with a THVD1450 half-duplex transceiver, automatic direction control from TXDEN, an SM712 TVS on the bus and selectable bias and termination resistors. Quantities cover eight adapters.",
+   "lines": [
+    {
+     "manufacturer": "FTDI",
+     "mpn": "FT231XS-R",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "THVD1450DR",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "SM712-02HTG",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "MF-MSMF050-2",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Phoenix Contact",
+     "mpn": "1935174",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "61300611121",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A475KO8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07120RL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07680RL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0727RL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "slug": "rp2040-swd-debug-probe",
+   "title": "RP2040 SWD Debug Probe",
+   "bomName": "RP2040 SWD Debug Probe rev A (6-board build)",
+   "category": "Tools",
+   "description": "CMSIS-DAP debug probe built on the RP2040 with QSPI flash and a 12 MHz crystal, SN74LVC1T45 level shifters so it can debug 1.8-5 V targets, a 10-pin Cortex SWD header and a USB-UART bridge on the spare pins. Quantities cover six probes.",
+   "lines": [
+    {
+     "manufacturer": "Raspberry Pi",
+     "mpn": "RP2040",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Winbond",
+     "mpn": "W25Q16JVSSIQ",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABM8-12.000MHZ-B2-T",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74LVC1T45DBVR",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samtec",
+     "mpn": "FTSH-105-01-F-DV-K",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 60
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C220JB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0727RL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Omron",
+     "mpn": "B3U-1000P",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KSKT",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "slug": "isolated-i2c-bus-isolator",
+   "title": "Isolated I2C Bus Isolator",
+   "bomName": "Isolated I2C Bus Isolator rev A (8-board build)",
+   "category": "Tools",
+   "description": "Breaks ground loops between a PC-side controller and noisy hardware: an ISO1540 bidirectional isolator carries I2C across a 2.5 kV barrier and an NME0505SC module powers the isolated side. Qwiic connectors on both sides. Quantities cover eight isolators.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "ISO1540DR",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Murata",
+     "mpn": "NME0505SC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 16
+    }
+   ]
+  },
+  {
+   "slug": "nixie-clock-driver",
+   "title": "Nixie Clock Driver",
+   "bomName": "Nixie Clock Driver rev A (2-board build)",
+   "category": "Other",
+   "description": "Six-digit Nixie clock driver for IN-14 tubes: a MAX1771 boost with an IRFR220N and MURS160 makes 170 V, two HV5622 shift-register drivers sink the 60 cathodes and a DS3231 keeps time. An ATmega328P runs the clock, powered from 12 V through a TPS563200 buck. Quantities cover two clocks.",
+   "lines": [
+    {
+     "manufacturer": "Microchip",
+     "mpn": "HV5622PG-G",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "MAX1771ESA+T",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Infineon",
+     "mpn": "IRFR220NTRPBF",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "MURS160T3G",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRR1260-101M",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "ECA-2EM100",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "DS3231SN#T&R",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Microchip",
+     "mpn": "ATMEGA328P-AU",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABM8-16.000MHZ-B2-T",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS563200DDCR",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN4018-4R7M",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "MMBTA42LT1G",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Keystone Electronics",
+     "mpn": "3034",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Phoenix Contact",
+     "mpn": "1935161",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1C101P",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C220JB8NNNC",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071ML",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0756KL",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "slug": "led-matrix-driver-16x8",
+   "title": "16x8 LED Matrix Driver",
+   "bomName": "16x8 LED Matrix Driver rev A (4-board build)",
+   "category": "Other",
+   "description": "Driver board for a 16x8 LED matrix: a TLC5940 sinks the sixteen columns with 12-bit brightness, a SN74HC595 selects rows through eight DMG2305 P-channel MOSFETs and an ATmega328P scans the display from serial commands. Quantities cover four drivers.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TLC5940PWP",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC595PWR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "DMG2305UX-7",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Microchip",
+     "mpn": "ATMEGA328P-AU",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABM8-16.000MHZ-B2-T",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-072K2L",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C220JB8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1C101P",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "61300621121",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "61300611121",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Phoenix Contact",
+     "mpn": "1935161",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "hot-swap-keyboard-pcb",
+   "title": "Hot-Swap 65% Keyboard PCB",
+   "bomName": "Hot-Swap 65% Keyboard PCB rev A (2-board build)",
+   "category": "Other",
+   "description": "68-key hot-swap mechanical keyboard PCB with an RP2040, 16 Mbit QSPI flash and 12 MHz crystal running QMK. Every key has a Kailh socket and a 1N4148W anti-ghosting diode, plus WS2812B underglow and an ESD-protected USB-C port. Quantities cover two keyboards.",
+   "lines": [
+    {
+     "manufacturer": "Raspberry Pi",
+     "mpn": "RP2040",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Winbond",
+     "mpn": "W25Q16JVSSIQ",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABM8-12.000MHZ-B2-T",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Kailh",
+     "mpn": "CPG151101S11",
+     "quantity": 136
+    },
+    {
+     "manufacturer": "Nexperia",
+     "mpn": "1N4148W,115",
+     "quantity": 136
+    },
+    {
+     "manufacturer": "Worldsemi",
+     "mpn": "WS2812B",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 28
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C220JB8NNNC",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0727RL",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07330RL",
+     "quantity": 2
+    },
+    {
+     "manufacturer": "Omron",
+     "mpn": "B3U-1000P",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "usb-game-controller",
+   "title": "USB Game Controller",
+   "bomName": "USB Game Controller rev A (3-board build)",
+   "category": "Other",
+   "description": "Twin-stick USB gamepad built on the RP2040 with two Alps analog thumbsticks, twelve Omron tactile buttons and a USB-C port with ESD protection. Appears as a standard HID gamepad. Quantities cover three controllers.",
+   "lines": [
+    {
+     "manufacturer": "Raspberry Pi",
+     "mpn": "RP2040",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Winbond",
+     "mpn": "W25Q16JVSSIQ",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABM8-12.000MHZ-B2-T",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Alps Alpine",
+     "mpn": "RKJXV1224005",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Omron",
+     "mpn": "B3F-1000",
+     "quantity": 36
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 9
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C220JB8NNNC",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0727RL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191TBKT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Omron",
+     "mpn": "B3U-1000P",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "slug": "high-power-led-driver",
+   "title": "High-Power LED Driver",
+   "bomName": "High-Power LED Driver rev A (6-board build)",
+   "category": "Other",
+   "description": "Constant-current buck driver for 1 A power LEDs and COB arrays from 12-24 V using the AL8860, with a 47 uH inductor, B340A catch diode and a 0.1 ohm sense resistor. An ATtiny1616 reads a dimmer pot and generates PWM dimming. Quantities cover six drivers.",
+   "lines": [
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AL8860WT-7",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Microchip",
+     "mpn": "ATTINY1616-SNR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN6045TA-470M",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "B340A-13-F",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "WSL1206R1000FEA",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PTV09A-4020U-B103",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Microchip",
+     "mpn": "MCP1700T-3302E/TT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1E470P",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Phoenix Contact",
+     "mpn": "1935161",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "slug": "electronic-dice-badge",
+   "title": "Electronic Dice Badge",
+   "bomName": "Electronic Dice Badge rev A (20-board build)",
+   "category": "Other",
+   "description": "Coin-cell electronic dice badge: an ATtiny1616 shows a random roll on seven red LEDs in the pip pattern when the button is pressed, then sleeps at sub-microamp current. A slide switch disconnects the CR2032. Quantities cover twenty badges.",
+   "lines": [
+    {
+     "manufacturer": "Microchip",
+     "mpn": "ATTINY1616-SNR",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 140
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07330RL",
+     "quantity": 140
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Keystone Electronics",
+     "mpn": "3034",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "JS102011SAQN",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 20
+    }
+   ]
+  },
+  {
+   "slug": "rotary-macro-pad",
+   "title": "Rotary Macro Pad",
+   "bomName": "Rotary Macro Pad rev A (5-board build)",
+   "category": "Other",
+   "description": "Nine-key USB macro pad built on an ATmega32U4 running QMK, with Kailh hot-swap sockets, two clickable rotary encoders for volume and scrolling and per-key WS2812B lighting. Quantities cover five pads.",
+   "lines": [
+    {
+     "manufacturer": "Microchip",
+     "mpn": "ATMEGA32U4-AU",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABM8-16.000MHZ-B2-T",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Kailh",
+     "mpn": "CPG151101S11",
+     "quantity": 45
+    },
+    {
+     "manufacturer": "Nexperia",
+     "mpn": "1N4148W,115",
+     "quantity": 45
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PEC11R-4215F-S0024",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Worldsemi",
+     "mpn": "WS2812B",
+     "quantity": 45
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 60
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C220JB8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0722RL",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07330RL",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Omron",
+     "mpn": "B3U-1000P",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "61300621121",
+     "quantity": 5
+    }
+   ]
+  },
+  {
+   "slug": "binary-desk-clock",
+   "title": "Binary Desk Clock",
+   "bomName": "Binary Desk Clock rev A (3-board build)",
+   "category": "Other",
+   "description": "Desk clock that shows hours, minutes and seconds as twenty blue LEDs driven by three SN74HC595 shift registers. An ATmega328P keeps time from a DS3231 RTC with coin-cell backup and two buttons set the time. USB-C powered. Quantities cover three clocks.",
+   "lines": [
+    {
+     "manufacturer": "Microchip",
+     "mpn": "ATMEGA328P-AU",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "DS3231SN#T&R",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC595PWR",
+     "quantity": 9
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191TBKT",
+     "quantity": 60
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 60
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABM8-16.000MHZ-B2-T",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Keystone Electronics",
+     "mpn": "3034",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C220JB8NNNC",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 9
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "61300621121",
+     "quantity": 3
+    }
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "manufacturer": "Nexperia",
+   "mpn": "1N4148W,115",
+   "name": "1N4148W 100 V high-speed switching diode, SOD-123",
+   "category": "Diodes",
+   "description": "100 V 300 mA high-speed switching diode, 4 ns reverse recovery, SOD-123. Standard key-matrix diode.",
+   "datasheetUrl": "https://www.nexperia.com/products/diodes/switching-diodes/1N4148W.html",
+   "package": "SOD-123",
+   "price": 0.15,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Microchip",
+   "mpn": "24LC256T-I/SN",
+   "name": "24LC256 256 Kbit I2C EEPROM, SOIC-8",
+   "category": "Memory",
+   "description": "256 Kbit serial EEPROM with 400 kHz I2C interface, 64-byte page writes and 2.5-5.5 V operation in SOIC-8.",
+   "datasheetUrl": "https://www.microchip.com/en-us/product/24LC256",
+   "package": "SOIC-8",
+   "price": 0.95,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Nexperia",
+   "mpn": "2N7002,215",
+   "name": "2N7002 60 V 300 mA N-channel MOSFET, SOT-23",
+   "category": "Transistors",
+   "description": "Small-signal 60 V N-channel MOSFET for level shifting and logic switching, 300 mA, SOT-23.",
+   "datasheetUrl": "https://www.nexperia.com/products/mosfets/small-signal-mosfets/2N7002.html",
+   "package": "SOT-23",
+   "price": 0.2,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Abracon",
+   "mpn": "ABM8-12.000MHZ-B2-T",
+   "name": "12 MHz SMD crystal, 18 pF, 3.2x2.5 mm",
+   "category": "Crystals",
+   "description": "12.000 MHz fundamental quartz crystal, 18 pF load, +/-20 ppm, 3.2x2.5 mm SMD. Reference clock for the RP2040.",
+   "datasheetUrl": "https://abracon.com/Resonators/abm8.pdf",
+   "package": "SMD 3.2x2.5mm",
+   "price": 0.75,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Abracon",
+   "mpn": "ABM8-16.000MHZ-B2-T",
+   "name": "16 MHz SMD crystal, 18 pF, 3.2x2.5 mm",
+   "category": "Crystals",
+   "description": "16.000 MHz fundamental quartz crystal, 18 pF load, +/-20 ppm, 3.2x2.5 mm SMD.",
+   "datasheetUrl": "https://abracon.com/Resonators/abm8.pdf",
+   "package": "SMD 3.2x2.5mm",
+   "price": 0.75,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Abracon",
+   "mpn": "ABM8-24.000MHZ-B2-T",
+   "name": "24 MHz SMD crystal, 18 pF, 3.2x2.5 mm",
+   "category": "Crystals",
+   "description": "24.000 MHz fundamental quartz crystal, 18 pF load, +/-20 ppm, 3.2x2.5 mm SMD.",
+   "datasheetUrl": "https://abracon.com/Resonators/abm8.pdf",
+   "package": "SMD 3.2x2.5mm",
+   "price": 0.75,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Abracon",
+   "mpn": "ABMM-8.000MHZ-B2-T",
+   "name": "8 MHz SMD crystal, 18 pF, 5x3.2 mm",
+   "category": "Crystals",
+   "description": "8.000 MHz fundamental quartz crystal, 18 pF load, +/-20 ppm, 5.0x3.2 mm SMD.",
+   "datasheetUrl": "https://abracon.com/Resonators/ABMM.pdf",
+   "package": "SMD 5x3.2mm",
+   "price": 0.85,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Abracon",
+   "mpn": "ABS07-32.768KHZ-T",
+   "name": "32.768 kHz tuning-fork crystal, 12.5 pF, 3.2x1.5 mm",
+   "category": "Crystals",
+   "description": "32.768 kHz watch crystal, 12.5 pF load, +/-20 ppm, 3.2x1.5 mm SMD, for RTC and low-power timers.",
+   "datasheetUrl": "https://abracon.com/Resonators/ABS07.pdf",
+   "package": "SMD 3.2x1.5mm",
+   "price": 0.7,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Analog Devices",
+   "mpn": "AD9833BRMZ-REEL7",
+   "name": "AD9833 25 MHz programmable waveform generator, MSOP-10",
+   "category": "Data Converters",
+   "description": "Low-power DDS waveform generator producing sine, triangle and square outputs up to 12.5 MHz from a 25 MHz clock, SPI, MSOP-10.",
+   "datasheetUrl": "https://www.analog.com/en/products/ad9833.html",
+   "package": "MSOP-10",
+   "price": 11.5,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Diodes Inc",
+   "mpn": "AL8860WT-7",
+   "name": "AL8860 40 V 1.5 A buck LED driver, TSOT-25",
+   "category": "Power Management",
+   "description": "Hysteretic buck LED driver, 4.5-40 V input, 1.5 A, PWM and analog dimming, TSOT-25.",
+   "datasheetUrl": "https://www.diodes.com/part/view/AL8860",
+   "package": "TSOT-25",
+   "price": 1.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Diodes Inc",
+   "mpn": "AP2112K-3.3TRG1",
+   "name": "AP2112 3.3 V 600 mA LDO regulator, SOT-25",
+   "category": "Voltage Regulators",
+   "description": "Fixed 3.3 V low-dropout linear regulator, 600 mA output, enable pin, SOT-25 package.",
+   "datasheetUrl": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
+   "package": "SOT-25",
+   "price": 0.55,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "ams OSRAM",
+   "mpn": "AS5600-ASOM",
+   "name": "AS5600 12-bit contactless magnetic rotary encoder, SOIC-8",
+   "category": "Sensors",
+   "description": "12-bit on-axis magnetic angle sensor with I2C, analog and PWM outputs for diametric magnets, SOIC-8.",
+   "datasheetUrl": "https://ams-osram.com/products/sensors/position-sensors/ams-as5600-position-sensor",
+   "package": "SOIC-8",
+   "price": 2.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Microchip",
+   "mpn": "ATMEGA328P-AU",
+   "name": "ATmega328P 8-bit AVR MCU, 32 KB flash, TQFP-32",
+   "category": "Microcontrollers",
+   "description": "20 MHz 8-bit AVR microcontroller with 32 KB flash, 2 KB SRAM, 1 KB EEPROM, 10-bit ADC, USART, SPI and I2C in TQFP-32.",
+   "datasheetUrl": "https://www.microchip.com/en-us/product/ATmega328P",
+   "package": "TQFP-32",
+   "price": 3.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Microchip",
+   "mpn": "ATMEGA32U4-AU",
+   "name": "ATmega32U4 8-bit AVR MCU with USB, TQFP-44",
+   "category": "Microcontrollers",
+   "description": "16 MHz 8-bit AVR microcontroller with full-speed USB device, 32 KB flash, 2.5 KB SRAM and 12-channel 10-bit ADC in TQFP-44.",
+   "datasheetUrl": "https://www.microchip.com/en-us/product/ATmega32U4",
+   "package": "TQFP-44",
+   "price": 6.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Microchip",
+   "mpn": "ATTINY1616-SNR",
+   "name": "ATtiny1616 8-bit AVR MCU, 16 KB flash, SOIC-20",
+   "category": "Microcontrollers",
+   "description": "20 MHz tinyAVR 1-series microcontroller with 16 KB flash, 2 KB SRAM, 10-bit ADC, DAC, UPDI programming and event system in SOIC-20.",
+   "datasheetUrl": "https://www.microchip.com/en-us/product/ATTINY1616",
+   "package": "SOIC-20",
+   "price": 1.55,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Diodes Inc",
+   "mpn": "B340A-13-F",
+   "name": "B340A 40 V 3 A Schottky rectifier, SMA",
+   "category": "Diodes",
+   "description": "40 V 3 A surface-mount Schottky barrier rectifier, SMA (DO-214AC). Freewheel diode for buck converters and reverse protection.",
+   "datasheetUrl": "https://www.diodes.com/part/view/B340A",
+   "package": "SMA",
+   "price": 0.55,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Omron",
+   "mpn": "B3F-1000",
+   "name": "B3F 6x6 mm through-hole tactile switch",
+   "category": "Switches",
+   "description": "6x6 mm through-hole tactile switch, 0.98 N operating force, long life, for front-panel and game buttons.",
+   "datasheetUrl": "https://components.omron.com/",
+   "package": "THT",
+   "price": 0.4,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "Omron",
+   "mpn": "B3U-1000P",
+   "name": "B3U ultra-small SMT tactile switch",
+   "category": "Switches",
+   "description": "3.0x2.5 mm top-actuated surface-mount tactile switch, 1.2 N, for reset and boot buttons.",
+   "datasheetUrl": "https://components.omron.com/",
+   "package": "SMD",
+   "price": 0.7,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "Diodes Inc",
+   "mpn": "B560C-13-F",
+   "name": "B560C 60 V 5 A Schottky rectifier, SMC",
+   "category": "Diodes",
+   "description": "60 V 5 A surface-mount Schottky barrier rectifier, SMC (DO-214AB), for solar input blocking and high-current OR-ing.",
+   "datasheetUrl": "https://www.diodes.com/part/view/B560C",
+   "package": "SMC",
+   "price": 0.85,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Nexperia",
+   "mpn": "BAT54S,215",
+   "name": "BAT54S dual series Schottky diode, SOT-23",
+   "category": "Diodes",
+   "description": "Dual 30 V 200 mA Schottky diodes in series configuration, SOT-23, for input clamping and signal protection.",
+   "datasheetUrl": "https://www.nexperia.com/products/diodes/schottky-diodes-and-rectifiers/BAT54S.html",
+   "package": "SOT-23",
+   "price": 0.25,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Keystone Electronics",
+   "mpn": "3557-2",
+   "name": "ATO/ATC blade fuse holder, PCB mount",
+   "category": "Circuit Protection",
+   "description": "PCB-mount clip set for standard ATO/ATC automotive blade fuses up to 30 A.",
+   "datasheetUrl": "https://www.keyelco.com/",
+   "package": "THT",
+   "price": 0.8,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "Amphenol",
+   "mpn": "031-5431",
+   "name": "BNC 50 ohm right-angle PCB jack",
+   "category": "Connectors",
+   "description": "50 ohm BNC female jack, right-angle through-hole PCB mount, for scope and generator outputs.",
+   "datasheetUrl": "https://www.amphenolrf.com/",
+   "package": "THT",
+   "price": 4.5,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "BQ24074RGTR",
+   "name": "BQ24074 1.5 A single-cell Li-ion charger with power path, VQFN-16",
+   "category": "Power Management",
+   "description": "Standalone 1.5 A linear Li-ion charger with dynamic power-path management, 28 V input tolerance and NTC input, 3x3 mm VQFN-16.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/bq24074",
+   "package": "VQFN-16",
+   "price": 4.1,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "BQ24650RVAR",
+   "name": "BQ24650 synchronous solar MPPT charge controller, VQFN-16",
+   "category": "Power Management",
+   "description": "Standalone synchronous buck battery charge controller with input-voltage regulation for solar MPPT, 5-28 V input, Li-ion, LiFePO4 and lead-acid, VQFN-16.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/bq24650",
+   "package": "VQFN-16",
+   "price": 5.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "BQ25895RTWR",
+   "name": "BQ25895 5 A I2C buck charger with boost OTG, WQFN-24",
+   "category": "Power Management",
+   "description": "I2C-controlled 5 A switch-mode single-cell charger with power path, 5.1 V 3.1 A boost OTG output and integrated ADC, WQFN-24.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/bq25895",
+   "package": "WQFN-24",
+   "price": 5.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "BQ27441DRZR-G1A",
+   "name": "BQ27441-G1 single-cell fuel gauge, SON-12",
+   "category": "Power Management",
+   "description": "System-side Impedance Track fuel gauge for single-cell Li-ion packs, reports state of charge over I2C, SON-12 2.5x4 mm.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/bq27441-g1",
+   "package": "SON-12",
+   "price": 2.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "BQ29700DSER",
+   "name": "BQ29700 single-cell Li-ion protector, WSON-6",
+   "category": "Power Management",
+   "description": "Single-cell Li-ion battery protector with over/undervoltage, overcurrent and short-circuit detection driving external back-to-back N-channel FETs, WSON-6.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/bq29700",
+   "package": "WSON-6",
+   "price": 0.85,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "BQ76920PWR",
+   "name": "BQ76920 3-5 series cell battery monitor AFE, TSSOP-20",
+   "category": "Power Management",
+   "description": "Analog front end for 3-5 series Li-ion cells with cell voltage ADC, coulomb counter, passive balancing drivers, protection and CHG/DSG FET drivers, TSSOP-20.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/bq76920",
+   "package": "TSSOP-20",
+   "price": 4.5,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Infineon",
+   "mpn": "BSC093N04LSGATMA1",
+   "name": "BSC093N04LS 40 V 9.3 mohm N-channel MOSFET, TDSON-8",
+   "category": "Transistors",
+   "description": "OptiMOS 40 V logic-level N-channel MOSFET, 9.3 mohm at 10 V, 49 A, in a 5x6 mm SuperSO8 package for motor bridges and synchronous converters.",
+   "datasheetUrl": "https://www.infineon.com/cms/en/product/power/mosfet/n-channel/",
+   "package": "TDSON-8",
+   "price": 1.4,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Keystone Electronics",
+   "mpn": "3034",
+   "name": "CR2032 20 mm coin cell holder, SMT",
+   "category": "Connectors",
+   "description": "Surface-mount retainer for 20 mm coin cells such as CR2032, tin-plated phosphor bronze.",
+   "datasheetUrl": "https://www.keyelco.com/",
+   "package": "SMD",
+   "price": 1.2,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "Silicon Labs",
+   "mpn": "CP2102N-A02-GQFN28R",
+   "name": "CP2102N USB to UART bridge, QFN-28",
+   "category": "Interface ICs",
+   "description": "USB 2.0 full-speed to UART bridge up to 3 Mbaud with integrated oscillator, regulator and handshaking, QFN-28 5x5 mm.",
+   "datasheetUrl": "https://www.silabs.com/interface/usb-bridges/usbxpress/device.cp2102n-gqfn28",
+   "package": "QFN-28",
+   "price": 3.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Bourns",
+   "mpn": "CRA2512-FZ-R005ELF",
+   "name": "CRA2512 5 mohm 1% current-sense resistor, 2512",
+   "category": "Resistors",
+   "description": "5 mohm 1% thick-film current-sense resistor, 3 W, 2512, for motor phase and battery shunts.",
+   "datasheetUrl": "https://www.bourns.com/products/fixed-resistors/current-sense-resistors",
+   "package": "2512",
+   "price": 1.4,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Infineon",
+   "mpn": "CY7C68013A-56LTXC",
+   "name": "EZ-USB FX2LP USB 2.0 high-speed controller, QFN-56",
+   "category": "Microcontrollers",
+   "description": "8051-based USB 2.0 high-speed peripheral controller with 16 KB RAM and a GPIF parallel interface, widely used in USB logic analyzers. QFN-56 package.",
+   "datasheetUrl": "https://www.infineon.com/cms/en/product/universal-serial-bus/usb-2.0-peripheral-controllers/ez-usb-fx2lp-fx2g2-usb-2.0-peripheral-controller/",
+   "package": "QFN-56",
+   "price": 16.5,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Infineon",
+   "mpn": "CYPD3177-24LQXQT",
+   "name": "EZ-PD BCR USB-C PD sink controller, QFN-24",
+   "category": "Power Management",
+   "description": "USB Type-C Power Delivery sink controller that negotiates 5-20 V contracts set by resistors and drives an external VBUS FET, QFN-24.",
+   "datasheetUrl": "https://www.infineon.com/cms/en/product/universal-serial-bus/usb-c-high-voltage-microcontrollers/ez-pd-bcr-usb-c-barrel-connector-replacement/",
+   "package": "QFN-24",
+   "price": 2.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Diodes Inc",
+   "mpn": "DMG2305UX-7",
+   "name": "DMG2305UX -20 V P-channel MOSFET, SOT-23",
+   "category": "Transistors",
+   "description": "20 V P-channel enhancement MOSFET, 52 mohm at 4.5 V, 4.2 A, SOT-23. Common for reverse-polarity protection and high-side switching.",
+   "datasheetUrl": "https://www.diodes.com/part/view/DMG2305UX",
+   "package": "SOT-23",
+   "price": 0.45,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Diodes Inc",
+   "mpn": "DMP3056L-7",
+   "name": "DMP3056L -30 V P-channel MOSFET, SOT-23",
+   "category": "Transistors",
+   "description": "30 V P-channel enhancement MOSFET, 45 mohm at 10 V gate drive, 4.3 A, SOT-23 for power path and VBUS switching.",
+   "datasheetUrl": "https://www.diodes.com/part/view/DMP3056L",
+   "package": "SOT-23",
+   "price": 0.5,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "DRV8313PWPR",
+   "name": "DRV8313 2.5 A three-phase BLDC motor driver, HTSSOP-28",
+   "category": "Motor Drivers",
+   "description": "Triple half-bridge driver for three-phase brushless motors, 8-60 V supply, 2.5 A peak per output, with 3.3 V 10 mA LDO, HTSSOP-28 PowerPAD.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/drv8313",
+   "package": "HTSSOP-28",
+   "price": 5.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "DRV8323RSRGZR",
+   "name": "DRV8323RS three-phase gate driver with buck and current sense, VQFN-48",
+   "category": "Motor Drivers",
+   "description": "65 V three-phase smart gate driver with three current-sense amplifiers, integrated 600 mA buck regulator and SPI configuration in a 7x7 mm VQFN-48.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/drv8323r",
+   "package": "VQFN-48",
+   "price": 9.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "DRV8825PWPR",
+   "name": "DRV8825 2.5 A bipolar stepper driver with indexer, HTSSOP-28",
+   "category": "Motor Drivers",
+   "description": "Bipolar stepper motor driver with STEP/DIR indexer, up to 1/32 microstepping, 8.2-45 V supply and 2.5 A peak per phase in HTSSOP-28 PowerPAD.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/drv8825",
+   "package": "HTSSOP-28",
+   "price": 6.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "DRV8833PWPR",
+   "name": "DRV8833 dual 1.5 A H-bridge motor driver, HTSSOP-16",
+   "category": "Motor Drivers",
+   "description": "Dual H-bridge driver for two brushed DC motors or one stepper, 2.7-10.8 V supply, 1.5 A RMS per bridge, HTSSOP-16 PowerPAD.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/drv8833",
+   "package": "HTSSOP-16",
+   "price": 3.1,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "DRV8871DDAR",
+   "name": "DRV8871 3.6 A brushed DC motor driver, SO-8 PowerPAD",
+   "category": "Motor Drivers",
+   "description": "Single H-bridge brushed DC motor driver, 6.5-45 V supply, 3.6 A peak, integrated current regulation set by one resistor, SO-8 PowerPAD.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/drv8871",
+   "package": "SO-8 PowerPAD",
+   "price": 3.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Analog Devices",
+   "mpn": "DS3231SN#T&R",
+   "name": "DS3231 extremely accurate I2C RTC with TCXO, SOIC-16",
+   "category": "Timing ICs",
+   "description": "I2C real-time clock with integrated temperature-compensated crystal oscillator, +/-2 ppm accuracy, battery backup input, SOIC-16 wide.",
+   "datasheetUrl": "https://www.analog.com/en/products/ds3231.html",
+   "package": "SOIC-16",
+   "price": 9.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Panasonic",
+   "mpn": "ECA-2EM100",
+   "name": "10 uF 250 V radial aluminium electrolytic",
+   "category": "Capacitors",
+   "description": "10 uF 20% 250 V general-purpose radial electrolytic capacitor, 10x16 mm, 2000 h at 85 C.",
+   "datasheetUrl": "https://industrial.panasonic.com/ww/products/capacitors/polymer-capacitors/aluminum-electrolytic-capacitors",
+   "package": "Radial 10x16mm",
+   "price": 0.9,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Bourns",
+   "mpn": "PEC11R-4215F-S0024",
+   "name": "PEC11R 24-detent rotary encoder with push switch",
+   "category": "Switches",
+   "description": "12 mm incremental rotary encoder, 24 detents, 24 pulses per revolution, integrated push switch, 15 mm flatted shaft.",
+   "datasheetUrl": "https://www.bourns.com/products/encoders/contacting-encoders",
+   "package": "THT",
+   "price": 2.5,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "Espressif",
+   "mpn": "ESP32-C3-MINI-1-N4",
+   "name": "ESP32-C3-MINI-1 Wi-Fi and Bluetooth LE module, 4 MB flash",
+   "category": "Wireless Modules",
+   "description": "RISC-V single-core Wi-Fi 4 and Bluetooth 5 LE module with 4 MB flash and PCB antenna, 13.2x16.6 mm SMD footprint.",
+   "datasheetUrl": "https://www.espressif.com/sites/default/files/documentation/esp32-c3-mini-1_datasheet_en.pdf",
+   "package": "Module",
+   "price": 3.7,
+   "kind": "module"
+  },
+  {
+   "manufacturer": "Espressif",
+   "mpn": "ESP32-S3-WROOM-1-N8R8",
+   "name": "ESP32-S3-WROOM-1 Wi-Fi and Bluetooth LE module, 8 MB flash, 8 MB PSRAM",
+   "category": "Wireless Modules",
+   "description": "Dual-core Xtensa LX7 Wi-Fi and Bluetooth 5 LE module with 8 MB flash, 8 MB octal PSRAM, native USB and PCB antenna.",
+   "datasheetUrl": "https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+   "package": "Module",
+   "price": 6.4,
+   "kind": "module"
+  },
+  {
+   "manufacturer": "FTDI",
+   "mpn": "FT231XS-R",
+   "name": "FT231X USB to full-handshake UART, SSOP-20",
+   "category": "Interface ICs",
+   "description": "USB 2.0 full-speed to UART bridge with full modem handshake lines, internal EEPROM and clock, SSOP-20.",
+   "datasheetUrl": "https://ftdichip.com/products/ft231xs/",
+   "package": "SSOP-20",
+   "price": 3.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Murata",
+   "mpn": "GRM31CR71H475KA12L",
+   "name": "4.7 uF 50 V X7R MLCC, 1206",
+   "category": "Capacitors",
+   "description": "4.7 uF 10% 50 V X7R multilayer ceramic capacitor, 1206, for 24-36 V input bypassing.",
+   "datasheetUrl": "https://www.murata.com/en-us/products/capacitor/ceramiccapacitor",
+   "package": "1206",
+   "price": 0.55,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Keystone Electronics",
+   "mpn": "1042",
+   "name": "18650 single-cell battery holder, through-hole",
+   "category": "Connectors",
+   "description": "Single 18650 lithium cell holder with through-hole PC pins, nickel-plated contacts.",
+   "datasheetUrl": "https://www.keyelco.com/product.cfm/product_id/918",
+   "package": "THT",
+   "price": 3.5,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "Nexperia",
+   "mpn": "74HC4051PW,118",
+   "name": "74HC4051 8-channel analog multiplexer, TSSOP-16",
+   "category": "Logic ICs",
+   "description": "Single 8-channel analog multiplexer/demultiplexer, 2-10 V supply, TSSOP-16.",
+   "datasheetUrl": "https://www.nexperia.com/products/analog-logic-ics/analog-switches-multiplexers/74HC4051PW.html",
+   "package": "TSSOP-16",
+   "price": 0.55,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "SN74HC595PWR",
+   "name": "SN74HC595 8-bit shift register with output latch, TSSOP-16",
+   "category": "Logic ICs",
+   "description": "8-bit serial-in parallel-out shift register with storage register and 3-state outputs, 2-6 V, TSSOP-16.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/sn74hc595",
+   "package": "TSSOP-16",
+   "price": 0.55,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Wurth Elektronik",
+   "mpn": "61301011121",
+   "name": "WR-PHD 10-pin 2.54 mm straight pin header",
+   "category": "Connectors",
+   "description": "1x10 male pin header, 2.54 mm pitch, through-hole.",
+   "datasheetUrl": "https://www.we-online.com/en/components/products/PIN_HEADERS_2_54_MM",
+   "package": "THT",
+   "price": 0.5,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Wurth Elektronik",
+   "mpn": "61300621121",
+   "name": "WR-PHD 2x3 2.54 mm straight pin header",
+   "category": "Connectors",
+   "description": "2x3 male pin header, 2.54 mm pitch, through-hole. Standard AVR ISP footprint.",
+   "datasheetUrl": "https://www.we-online.com/en/components/products/PIN_HEADERS_2_54_MM",
+   "package": "THT",
+   "price": 0.45,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Wurth Elektronik",
+   "mpn": "61300311121",
+   "name": "WR-PHD 3-pin 2.54 mm straight pin header",
+   "category": "Connectors",
+   "description": "1x3 male pin header, 2.54 mm pitch, through-hole. Standard hobby servo connector footprint.",
+   "datasheetUrl": "https://www.we-online.com/en/components/products/PIN_HEADERS_2_54_MM",
+   "package": "THT",
+   "price": 0.25,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Sullins Connector Solutions",
+   "mpn": "PRPC040SAAN-RC",
+   "name": "40-pin 2.54 mm single-row breakaway male header",
+   "category": "Connectors",
+   "description": "1x40 male pin header, 2.54 mm pitch, gold flash, breakaway through-hole strip.",
+   "datasheetUrl": "https://www.sullinscorp.com/",
+   "package": "THT",
+   "price": 0.95,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Wurth Elektronik",
+   "mpn": "61300611121",
+   "name": "WR-PHD 6-pin 2.54 mm straight pin header",
+   "category": "Connectors",
+   "description": "1x6 male pin header, 2.54 mm pitch, through-hole.",
+   "datasheetUrl": "https://www.we-online.com/en/components/products/PIN_HEADERS_2_54_MM",
+   "package": "THT",
+   "price": 0.35,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Microchip",
+   "mpn": "HV5622PG-G",
+   "name": "HV5622 32-channel 220 V serial-to-parallel driver, PQFP-44",
+   "category": "Power Management",
+   "description": "32-channel high-voltage serial-to-parallel converter with open-drain outputs rated 220 V, 5 V logic, PQFP-44. Common Nixie cathode driver.",
+   "datasheetUrl": "https://www.microchip.com/en-us/product/HV5622",
+   "package": "PQFP-44",
+   "price": 9.5,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "TDK",
+   "mpn": "ICM-42688-P",
+   "name": "ICM-42688-P 6-axis MEMS IMU, LGA-14",
+   "category": "Sensors",
+   "description": "Six-axis accelerometer and gyroscope with low noise, 32 kHz ODR, SPI and I2C interfaces, 2.5x3x0.91 mm LGA-14.",
+   "datasheetUrl": "https://invensense.tdk.com/products/motion-tracking/6-axis/icm-42688-p/",
+   "package": "LGA-14",
+   "price": 6.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "INA180A1IDBVR",
+   "name": "INA180A1 20 V/V current-sense amplifier, SOT-23-5",
+   "category": "Amplifiers",
+   "description": "Low- or high-side current-sense amplifier, -0.2 to 26 V common mode, 20 V/V gain, analog output, SOT-23-5.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/ina180",
+   "package": "SOT-23-5",
+   "price": 0.95,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "INA219AIDCNR",
+   "name": "INA219 26 V I2C current and power monitor, SOT-23-8",
+   "category": "Power Management",
+   "description": "Zero-drift bidirectional current, voltage and power monitor with 12-bit ADC and I2C interface, 0-26 V bus, SOT-23-8.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/ina219",
+   "package": "SOT-23-8",
+   "price": 2.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "INA226AIDGSR",
+   "name": "INA226 36 V 16-bit I2C current and power monitor, VSSOP-10",
+   "category": "Power Management",
+   "description": "High-accuracy current, voltage and power monitor with 16-bit ADC, alert pin and I2C interface, 0-36 V bus, VSSOP-10.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/ina226",
+   "package": "VSSOP-10",
+   "price": 3.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Infineon",
+   "mpn": "IRFP250NPBF",
+   "name": "IRFP250N 200 V 30 A N-channel MOSFET, TO-247",
+   "category": "Transistors",
+   "description": "200 V N-channel HEXFET with 75 mohm on-resistance, 30 A and 214 W dissipation in a TO-247 package for linear loads on a heatsink.",
+   "datasheetUrl": "https://www.infineon.com/cms/en/product/power/mosfet/n-channel/",
+   "package": "TO-247",
+   "price": 4.2,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Infineon",
+   "mpn": "IRFR220NTRPBF",
+   "name": "IRFR220N 200 V 5 A N-channel MOSFET, DPAK",
+   "category": "Transistors",
+   "description": "200 V N-channel HEXFET, 0.6 ohm on-resistance, 5 A continuous, DPAK. Suited to high-voltage boost converters.",
+   "datasheetUrl": "https://www.infineon.com/cms/en/product/power/mosfet/n-channel/",
+   "package": "DPAK",
+   "price": 1.3,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Infineon",
+   "mpn": "IRLML6344TRPBF",
+   "name": "IRLML6344 30 V 5 A N-channel MOSFET, SOT-23",
+   "category": "Transistors",
+   "description": "Logic-level 30 V N-channel MOSFET, 29 mohm at 4.5 V gate drive, 5 A continuous, SOT-23.",
+   "datasheetUrl": "https://www.infineon.com/cms/en/product/power/mosfet/n-channel/irlml6344/",
+   "package": "SOT-23",
+   "price": 0.55,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Infineon",
+   "mpn": "IRLR7843TRPBF",
+   "name": "IRLR7843 30 V N-channel power MOSFET, DPAK",
+   "category": "Transistors",
+   "description": "30 V N-channel HEXFET with 3.3 mohm on-resistance and logic-level gate in a DPAK (TO-252) package for load switching and heaters.",
+   "datasheetUrl": "https://www.infineon.com/cms/en/product/power/mosfet/n-channel/irlr7843/",
+   "package": "DPAK",
+   "price": 1.9,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "ISO1540DR",
+   "name": "ISO1540 bidirectional isolated I2C, SOIC-8",
+   "category": "Interface ICs",
+   "description": "2.5 kVrms isolated bidirectional I2C interface with clock and data channels, 1 MHz, 3-5.5 V, SOIC-8.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/iso1540",
+   "package": "SOIC-8",
+   "price": 4.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Kailh",
+   "mpn": "CPG151101S11",
+   "name": "Kailh MX-style hot-swap switch socket",
+   "category": "Connectors",
+   "description": "Surface-mount hot-swap socket for MX-compatible keyboard switches, rated for 100 insertion cycles.",
+   "datasheetUrl": "https://www.kailh.com/",
+   "package": "SMD",
+   "price": 0.25,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Lite-On",
+   "mpn": "LTST-C191TBKT",
+   "name": "Blue 0603 chip LED, 470 nm",
+   "category": "LEDs",
+   "description": "Blue InGaN chip LED, 470 nm, 0603 low-profile package, 20 mA.",
+   "datasheetUrl": "https://optoelectronics.liteon.com/",
+   "package": "0603",
+   "price": 0.45,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Lite-On",
+   "mpn": "LTST-C191KGKT",
+   "name": "Green 0603 chip LED, 571 nm",
+   "category": "LEDs",
+   "description": "Green AlInGaP chip LED, 571 nm, 0603 low-profile package, 20 mA.",
+   "datasheetUrl": "https://optoelectronics.liteon.com/",
+   "package": "0603",
+   "price": 0.4,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Lite-On",
+   "mpn": "LTST-C191KRKT",
+   "name": "Red 0603 chip LED, 631 nm",
+   "category": "LEDs",
+   "description": "Red AlInGaP chip LED, 631 nm, 0603 low-profile package, 20 mA.",
+   "datasheetUrl": "https://optoelectronics.liteon.com/",
+   "package": "0603",
+   "price": 0.4,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Lite-On",
+   "mpn": "LTST-C191KSKT",
+   "name": "Yellow 0603 chip LED, 591 nm",
+   "category": "LEDs",
+   "description": "Yellow AlInGaP chip LED, 591 nm, 0603 low-profile package, 20 mA.",
+   "datasheetUrl": "https://optoelectronics.liteon.com/",
+   "package": "0603",
+   "price": 0.4,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "LM66100DCKR",
+   "name": "LM66100 5.5 V 1.5 A ideal diode, SC-70-6",
+   "category": "Power Management",
+   "description": "1.5-5.5 V 1.5 A ideal diode with 79 mohm on-resistance and reverse-current blocking for power OR-ing, SC-70-6.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/lm66100",
+   "package": "SC-70-6",
+   "price": 0.75,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "LMR33630ADDAR",
+   "name": "LMR33630 36 V 3 A synchronous buck converter, SO-8 PowerPAD",
+   "category": "Voltage Regulators",
+   "description": "3.8-36 V input, 3 A synchronous step-down converter, 400 kHz, 25 uA quiescent current, SO-8 PowerPAD.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/lmr33630",
+   "package": "SO-8 PowerPAD",
+   "price": 3.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "LSM6DSOXTR",
+   "name": "LSM6DSOX 6-axis IMU with machine learning core, LGA-14",
+   "category": "Sensors",
+   "description": "Six-axis accelerometer and gyroscope with machine learning core, FIFO, SPI and I2C, 2.5x3 mm LGA-14.",
+   "datasheetUrl": "https://www.st.com/resource/en/datasheet/lsm6dsox.pdf",
+   "package": "LGA-14",
+   "price": 4.5,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Analog Devices",
+   "mpn": "LT3080EST#PBF",
+   "name": "LT3080 1.1 A adjustable single-resistor LDO, SOT-223",
+   "category": "Voltage Regulators",
+   "description": "1.1 A low-dropout linear regulator set by a single resistor from a 10 uA reference current, adjustable to 0 V, parallelable, SOT-223.",
+   "datasheetUrl": "https://www.analog.com/en/products/lt3080.html",
+   "package": "SOT-223",
+   "price": 7.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "SN74LVC1G14DBVR",
+   "name": "SN74LVC1G14 single Schmitt-trigger inverter, SOT-23-5",
+   "category": "Logic ICs",
+   "description": "Single Schmitt-trigger inverter, 1.65-5.5 V, 24 mA output drive, SOT-23-5.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/sn74lvc1g14",
+   "package": "SOT-23-5",
+   "price": 0.35,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "SN74LVC1T45DBVR",
+   "name": "SN74LVC1T45 single-bit dual-supply bus transceiver, SOT-23-6",
+   "category": "Logic ICs",
+   "description": "One-bit direction-controlled level translator, 1.65-5.5 V on each port, SOT-23-6.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/sn74lvc1t45",
+   "package": "SOT-23-6",
+   "price": 0.45,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "SN74LVC245APWR",
+   "name": "SN74LVC245A octal bus transceiver, 5 V tolerant, TSSOP-20",
+   "category": "Logic ICs",
+   "description": "Octal 3-state bus transceiver with 5 V tolerant inputs, 1.65-3.6 V supply, TSSOP-20.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/sn74lvc245a",
+   "package": "TSSOP-20",
+   "price": 0.7,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Analog Devices",
+   "mpn": "MAX1771ESA+T",
+   "name": "MAX1771 high-efficiency step-up DC-DC controller, SOIC-8",
+   "category": "Voltage Regulators",
+   "description": "PFM step-up controller driving an external N-channel MOSFET, 2-16.5 V input, adjustable output, SOIC-8. Classic Nixie high-voltage supply controller.",
+   "datasheetUrl": "https://www.analog.com/en/products/max1771.html",
+   "package": "SOIC-8",
+   "price": 10.5,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "onsemi",
+   "mpn": "MBR0520LT1G",
+   "name": "MBR0520 20 V 0.5 A Schottky diode, SOD-123",
+   "category": "Diodes",
+   "description": "20 V 500 mA Schottky barrier rectifier with low forward voltage, SOD-123.",
+   "datasheetUrl": "https://www.onsemi.com/products/discrete-power-modules/schottky-diodes-schottky-barrier-diodes/mbr0520l",
+   "package": "SOD-123",
+   "price": 0.4,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Microchip",
+   "mpn": "MCP1700T-3302E/TT",
+   "name": "MCP1700 3.3 V 250 mA low-Iq LDO, SOT-23",
+   "category": "Voltage Regulators",
+   "description": "Fixed 3.3 V 250 mA LDO with 1.6 uA quiescent current, 6 V max input, SOT-23-3. For coin-cell and battery devices.",
+   "datasheetUrl": "https://www.microchip.com/en-us/product/MCP1700",
+   "package": "SOT-23",
+   "price": 0.55,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Microchip",
+   "mpn": "MCP2221A-I/SL",
+   "name": "MCP2221A USB to I2C/UART protocol converter, SOIC-14",
+   "category": "Interface ICs",
+   "description": "USB 2.0 full-speed to I2C and UART converter with four GPIO, 10-bit ADC and DAC, no firmware required, SOIC-14.",
+   "datasheetUrl": "https://www.microchip.com/en-us/product/MCP2221A",
+   "package": "SOIC-14",
+   "price": 2.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Microchip",
+   "mpn": "MCP4131-103E/SN",
+   "name": "MCP4131 10 kohm 7-bit SPI digital potentiometer, SOIC-8",
+   "category": "Data Converters",
+   "description": "Single 129-step 10 kohm volatile digital potentiometer with SPI interface, 1.8-5.5 V, SOIC-8.",
+   "datasheetUrl": "https://www.microchip.com/en-us/product/MCP4131",
+   "package": "SOIC-8",
+   "price": 0.95,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Microchip",
+   "mpn": "MCP4725A0T-E/CH",
+   "name": "MCP4725 12-bit I2C DAC with EEPROM, SOT-23-6",
+   "category": "Data Converters",
+   "description": "Single-channel 12-bit voltage-output DAC with on-board EEPROM and I2C interface, 2.7-5.5 V, SOT-23-6.",
+   "datasheetUrl": "https://www.microchip.com/en-us/product/MCP4725",
+   "package": "SOT-23-6",
+   "price": 1.3,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "onsemi",
+   "mpn": "MMBT3904LT1G",
+   "name": "MMBT3904 40 V 200 mA NPN transistor, SOT-23",
+   "category": "Transistors",
+   "description": "General-purpose 40 V NPN bipolar transistor, 200 mA, SOT-23.",
+   "datasheetUrl": "https://www.onsemi.com/products/discrete-power-modules/general-purpose-and-low-vcesat-transistors/mmbt3904l",
+   "package": "SOT-23",
+   "price": 0.2,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "onsemi",
+   "mpn": "MMBTA42LT1G",
+   "name": "MMBTA42 300 V NPN high-voltage transistor, SOT-23",
+   "category": "Transistors",
+   "description": "300 V NPN high-voltage transistor, 500 mA, SOT-23. Used for Nixie and neon lamp switching.",
+   "datasheetUrl": "https://www.onsemi.com/products/discrete-power-modules/general-purpose-and-low-vcesat-transistors/mmbta42l",
+   "package": "SOT-23",
+   "price": 0.25,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "onsemi",
+   "mpn": "MURS160T3G",
+   "name": "MURS160 600 V 1 A ultrafast rectifier, SMB",
+   "category": "Diodes",
+   "description": "600 V 1 A ultrafast recovery rectifier, 75 ns, SMB package. Output diode for high-voltage boost converters.",
+   "datasheetUrl": "https://www.onsemi.com/products/discrete-power-modules/rectifiers/murs160",
+   "package": "SMB",
+   "price": 0.6,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Murata",
+   "mpn": "NME0505SC",
+   "name": "NME0505SC 1 W isolated 5 V to 5 V DC-DC module, SIP",
+   "category": "Voltage Regulators",
+   "description": "1 W unregulated isolated DC-DC converter, 5 V in to 5 V out, 1 kVDC isolation, SIP-4 package.",
+   "datasheetUrl": "https://www.murata.com/products/power",
+   "package": "SIP-4",
+   "price": 6.2,
+   "kind": "module"
+  },
+  {
+   "manufacturer": "Murata",
+   "mpn": "NCP18XH103F03RB",
+   "name": "NCP18 10 kohm NTC thermistor, 0603",
+   "category": "Sensors",
+   "description": "10 kohm 1% NTC thermistor, B25/50 3380 K, 0603, for battery and cold-junction temperature sensing.",
+   "datasheetUrl": "https://www.murata.com/en-us/products/thermistor/ntc",
+   "package": "0603",
+   "price": 0.2,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "OPA2333AIDR",
+   "name": "OPA2333 dual zero-drift precision op amp, SOIC-8",
+   "category": "Amplifiers",
+   "description": "Dual micropower zero-drift op amp with 10 uV max offset and 0.05 uV/C drift, rail-to-rail, 1.8-5.5 V, SOIC-8. Thermocouple and shunt amplifier.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/opa2333",
+   "package": "SOIC-8",
+   "price": 5.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "OPA2365AIDR",
+   "name": "OPA2365 dual 50 MHz rail-to-rail CMOS op amp, SOIC-8",
+   "category": "Amplifiers",
+   "description": "Dual 50 MHz rail-to-rail input/output CMOS operational amplifier, 25 V/us, 2.2-5.5 V supply, SOIC-8.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/opa2365",
+   "package": "SOIC-8",
+   "price": 4.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "PCA9306DCUR",
+   "name": "PCA9306 dual bidirectional I2C level translator, VSSOP-8",
+   "category": "Interface ICs",
+   "description": "Two-channel bidirectional I2C and SMBus voltage-level translator, 1.2-5.5 V, VSSOP-8.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/pca9306",
+   "package": "VSSOP-8",
+   "price": 1.1,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "NXP",
+   "mpn": "PCA9685PW,118",
+   "name": "PCA9685 16-channel 12-bit PWM controller, I2C, TSSOP-28",
+   "category": "Interface ICs",
+   "description": "16-channel 12-bit PWM controller with I2C interface and adjustable 24-1526 Hz frequency, used to drive LEDs and hobby servos. TSSOP-28.",
+   "datasheetUrl": "https://www.nxp.com/products/PCA9685",
+   "package": "TSSOP-28",
+   "price": 3.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "JST",
+   "mpn": "S2B-PH-SM4-TB(LF)(SN)",
+   "name": "JST PH 2-pin 2.0 mm right-angle SMT header",
+   "category": "Connectors",
+   "description": "2-position 2.00 mm pitch PH series side-entry SMT header, 2 A. Standard single-cell LiPo connector.",
+   "datasheetUrl": "https://www.jst-mfg.com/product/detail_e.php?series=199",
+   "package": "SMD",
+   "price": 0.45,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Bourns",
+   "mpn": "PTV09A-4020U-B103",
+   "name": "PTV09 10 kohm linear panel potentiometer, 9 mm",
+   "category": "Resistors",
+   "description": "9 mm carbon panel potentiometer, 10 kohm linear taper, 20 mm shaft, through-hole.",
+   "datasheetUrl": "https://www.bourns.com/products/potentiometers",
+   "package": "THT",
+   "price": 1.2,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Bourns",
+   "mpn": "3590S-2-103L",
+   "name": "3590S 10 kohm 10-turn precision potentiometer",
+   "category": "Resistors",
+   "description": "10 kohm wirewound precision potentiometer, 10 turns, 0.25% linearity, panel mount.",
+   "datasheetUrl": "https://www.bourns.com/products/potentiometers",
+   "package": "Panel",
+   "price": 22.0,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Bourns",
+   "mpn": "MF-MSMF050-2",
+   "name": "MF-MSMF050 0.5 A resettable PTC fuse, 1812",
+   "category": "Circuit Protection",
+   "description": "Polymer PTC resettable fuse, 0.5 A hold, 1 A trip, 15 V, 1812 package. USB port overcurrent protection.",
+   "datasheetUrl": "https://www.bourns.com/products/circuit-protection/resettable-fuses-multifuse-pptc",
+   "package": "1812",
+   "price": 0.45,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Raspberry Pi",
+   "mpn": "RP2040",
+   "name": "RP2040 dual Cortex-M0+ MCU with PIO, QFN-56",
+   "category": "Microcontrollers",
+   "description": "133 MHz dual-core Arm Cortex-M0+ microcontroller with 264 KB SRAM, external QSPI flash, USB 1.1 and programmable I/O state machines in a 7x7 mm QFN-56.",
+   "datasheetUrl": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf",
+   "package": "QFN-56",
+   "price": 1.1,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "JST",
+   "mpn": "SM04B-SRSS-TB(LF)(SN)",
+   "name": "JST SH 4-pin 1.0 mm right-angle SMT header",
+   "category": "Connectors",
+   "description": "4-position 1.00 mm pitch SH series side-entry SMT header, the Qwiic/STEMMA QT I2C connector.",
+   "datasheetUrl": "https://www.jst-mfg.com/product/detail_e.php?series=231",
+   "package": "SMD",
+   "price": 0.55,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "C&K",
+   "mpn": "JS102011SAQN",
+   "name": "JS series SPDT slide switch, SMT",
+   "category": "Switches",
+   "description": "Subminiature SPDT slide switch, 300 mA 6 V, surface-mount, for power and mode selection.",
+   "datasheetUrl": "https://www.ckswitches.com/",
+   "package": "SMD",
+   "price": 0.6,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "Littelfuse",
+   "mpn": "SM712-02HTG",
+   "name": "SM712 asymmetric TVS array for RS-485, SOT-23",
+   "category": "Circuit Protection",
+   "description": "Two-line asymmetric TVS array (-7 V/+12 V) sized for RS-485 common-mode range, 600 W, SOT-23.",
+   "datasheetUrl": "https://www.littelfuse.com/products/tvs-diode-arrays.aspx",
+   "package": "SOT-23",
+   "price": 0.75,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Littelfuse",
+   "mpn": "SMAJ15A",
+   "name": "SMAJ15A 15 V 400 W unidirectional TVS diode, SMA",
+   "category": "Circuit Protection",
+   "description": "400 W transient voltage suppressor, 15 V standoff, SMA (DO-214AC), for 12 V input protection.",
+   "datasheetUrl": "https://www.littelfuse.com/products/tvs-diodes/surface-mount/smaj.aspx",
+   "package": "SMA",
+   "price": 0.55,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Littelfuse",
+   "mpn": "SMBJ24A",
+   "name": "SMBJ24A 24 V 600 W unidirectional TVS diode, SMB",
+   "category": "Circuit Protection",
+   "description": "600 W transient voltage suppressor, 24 V standoff, 38.9 V clamping, SMB (DO-214AA). Input surge protection for 12-24 V rails.",
+   "datasheetUrl": "https://www.littelfuse.com/products/tvs-diodes/surface-mount/smbj.aspx",
+   "package": "SMB",
+   "price": 0.7,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "SN65HVD230DR",
+   "name": "SN65HVD230 3.3 V CAN transceiver, SOIC-8",
+   "category": "Interface ICs",
+   "description": "3.3 V CAN bus transceiver, 1 Mbps, standby mode, ISO 11898-2 compatible, SOIC-8.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/sn65hvd230",
+   "package": "SOIC-8",
+   "price": 2.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "SPV1040TTR",
+   "name": "SPV1040 solar boost converter with MPPT, TSSOP-8",
+   "category": "Power Management",
+   "description": "0.3-5.5 V input high-efficiency synchronous boost with built-in MPPT for small photovoltaic panels, 1.8 A switch, TSSOP-8.",
+   "datasheetUrl": "https://www.st.com/resource/en/datasheet/spv1040.pdf",
+   "package": "TSSOP-8",
+   "price": 2.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Bourns",
+   "mpn": "SRP1265A-100M",
+   "name": "SRP1265A 10 uH 15 A shielded power inductor",
+   "category": "Inductors",
+   "description": "10 uH shielded composite power inductor, 15 A saturation, 13.5x12.5x6.5 mm, for high-current buck converters.",
+   "datasheetUrl": "https://www.bourns.com/products/magnetic-products/power-inductors-smd-shielded",
+   "package": "SMD 13.5x12.5mm",
+   "price": 2.6,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Bourns",
+   "mpn": "SRR1260-101M",
+   "name": "SRR1260 100 uH shielded power inductor",
+   "category": "Inductors",
+   "description": "100 uH shielded SMD power inductor, 1.4 A rated, 12.5x12.5x6 mm, for high-voltage boost converters.",
+   "datasheetUrl": "https://www.bourns.com/products/magnetic-products/power-inductors-smd-shielded",
+   "package": "SMD 12.5x12.5mm",
+   "price": 1.7,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Alps Alpine",
+   "mpn": "RKJXV1224005",
+   "name": "RKJXV 2-axis analog joystick with push switch",
+   "category": "Switches",
+   "description": "Two-axis thumbstick with 10 kohm potentiometers per axis and centre push switch, through-hole.",
+   "datasheetUrl": "https://tech.alpsalpine.com/e/products/",
+   "package": "THT",
+   "price": 4.8,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "STM32F042F6P6",
+   "name": "STM32F042 Cortex-M0 MCU with crystal-less USB and CAN, TSSOP-20",
+   "category": "Microcontrollers",
+   "description": "48 MHz Arm Cortex-M0 microcontroller with 32 KB flash, crystal-less USB 2.0 FS, bxCAN and I2C in a TSSOP-20 package. Popular for USB-CAN adapters.",
+   "datasheetUrl": "https://www.st.com/resource/en/datasheet/stm32f042f6.pdf",
+   "package": "TSSOP-20",
+   "price": 3.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "STM32G030F6P6",
+   "name": "STM32G030 Arm Cortex-M0+ MCU, 32 KB flash, TSSOP-20",
+   "category": "Microcontrollers",
+   "description": "64 MHz Arm Cortex-M0+ microcontroller with 32 KB flash, 8 KB SRAM, 12-bit ADC, I2C, SPI and two USARTs in TSSOP-20.",
+   "datasheetUrl": "https://www.st.com/resource/en/datasheet/stm32g030f6.pdf",
+   "package": "TSSOP-20",
+   "price": 1.65,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "STM32G431CBT6",
+   "name": "STM32G431 Arm Cortex-M4 MCU, 128 KB flash, LQFP-48",
+   "category": "Microcontrollers",
+   "description": "170 MHz Arm Cortex-M4F microcontroller with FPU, 128 KB flash, 32 KB SRAM, FDCAN, USB FS and advanced motor-control timers in a 7x7 mm LQFP-48 package.",
+   "datasheetUrl": "https://www.st.com/resource/en/datasheet/stm32g431cb.pdf",
+   "package": "LQFP-48",
+   "price": 9.87,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "STUSB4500QTR",
+   "name": "STUSB4500 standalone USB-C PD sink controller, QFN-24",
+   "category": "Power Management",
+   "description": "Autonomous USB PD sink controller with three NVM-stored power profiles up to 100 W, I2C configuration and VBUS discharge, 4x4 mm QFN-24.",
+   "datasheetUrl": "https://www.st.com/resource/en/datasheet/stusb4500.pdf",
+   "package": "QFN-24",
+   "price": 2.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Samtec",
+   "mpn": "FTSH-105-01-F-DV-K",
+   "name": "FTSH 2x5 1.27 mm SWD/JTAG header, SMT",
+   "category": "Connectors",
+   "description": "2x5 1.27 mm pitch shrouded micro header with polarizing key, the standard Arm Cortex debug connector, SMT.",
+   "datasheetUrl": "https://www.samtec.com/products/ftsh",
+   "package": "SMD",
+   "price": 2.8,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "C&K",
+   "mpn": "PTS645SM43SMTR92 LFS",
+   "name": "PTS645 6x6 mm SMT tactile switch, 4.3 mm",
+   "category": "Switches",
+   "description": "6x6 mm surface-mount tactile switch, 160 gf, 4.3 mm actuator height, 50 mA 12 V.",
+   "datasheetUrl": "https://www.ckswitches.com/products/switches/product-details/Tactile/PTS645/",
+   "package": "SMD",
+   "price": 0.3,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "Phoenix Contact",
+   "mpn": "1935161",
+   "name": "MKDS 1,5/2 2-position 5.08 mm PCB terminal block",
+   "category": "Connectors",
+   "description": "2-position screw terminal block, 5.08 mm pitch, 13.5 A, 24-16 AWG, through-hole.",
+   "datasheetUrl": "https://www.phoenixcontact.com/en-ca/products/pcb-terminal-block-mkds-1-5-2-508-1935161",
+   "package": "THT",
+   "price": 0.95,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Phoenix Contact",
+   "mpn": "1935174",
+   "name": "MKDS 1,5/3 3-position 5.08 mm PCB terminal block",
+   "category": "Connectors",
+   "description": "3-position screw terminal block, 5.08 mm pitch, 13.5 A, 24-16 AWG, through-hole.",
+   "datasheetUrl": "https://www.phoenixcontact.com/en-ca/products/pcb-terminal-block-mkds-1-5-3-508-1935174",
+   "package": "THT",
+   "price": 1.3,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Toshiba",
+   "mpn": "TB6612FNG,C,8,EL",
+   "name": "TB6612FNG dual 1.2 A H-bridge motor driver, SSOP-24",
+   "category": "Motor Drivers",
+   "description": "Dual MOSFET H-bridge driver for two brushed DC motors, up to 15 V motor supply, 1.2 A continuous per channel, standby mode, SSOP-24.",
+   "datasheetUrl": "https://toshiba.semicon-storage.com/us/semiconductor/product/motor-driver-ics/brushed-dc-motor-driver-ics/detail.TB6612FNG.html",
+   "package": "SSOP-24",
+   "price": 3.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TCA9548APWR",
+   "name": "TCA9548A 8-channel I2C switch with reset, TSSOP-24",
+   "category": "Interface ICs",
+   "description": "Eight-channel bidirectional I2C multiplexer with reset input, 1.65-5.5 V, used to fan out identical-address devices, TSSOP-24.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/tca9548a",
+   "package": "TSSOP-24",
+   "price": 2.1,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Vishay",
+   "mpn": "TCRT5000",
+   "name": "TCRT5000 reflective IR sensor with phototransistor",
+   "category": "Optoelectronics",
+   "description": "Reflective optical sensor with 950 nm IR emitter and phototransistor, 2.5 mm peak operating distance, leaded package.",
+   "datasheetUrl": "https://www.vishay.com/en/product/83760/",
+   "package": "THT",
+   "price": 1.2,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "THVD1450DR",
+   "name": "THVD1450 3.3-5 V half-duplex RS-485 transceiver, SOIC-8",
+   "category": "Interface ICs",
+   "description": "Half-duplex RS-485 transceiver, 50 Mbps, 18 kV IEC ESD on bus pins, 3-5.5 V supply, SOIC-8.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/thvd1450",
+   "package": "SOIC-8",
+   "price": 2.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TL431AIDBZR",
+   "name": "TL431A adjustable precision shunt reference, SOT-23",
+   "category": "Voltage Regulators",
+   "description": "2.495-36 V adjustable shunt voltage reference, 1% tolerance, 100 mA, SOT-23-3.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/tl431",
+   "package": "SOT-23",
+   "price": 0.35,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TLC5940PWP",
+   "name": "TLC5940 16-channel 12-bit PWM LED driver, HTSSOP-28",
+   "category": "Power Management",
+   "description": "16-channel constant-current sink LED driver, 120 mA per channel, 12-bit grayscale PWM and 6-bit dot correction, HTSSOP-28 PowerPAD.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/tlc5940",
+   "package": "HTSSOP-28",
+   "price": 5.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TLV75533PDBVR",
+   "name": "TLV755P 3.3 V 500 mA LDO regulator, SOT-23-5",
+   "category": "Voltage Regulators",
+   "description": "Fixed 3.3 V 500 mA low-dropout regulator with 25 uA quiescent current, active discharge and enable, SOT-23-5.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/tlv755p",
+   "package": "SOT-23-5",
+   "price": 0.45,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TLV9062IDR",
+   "name": "TLV9062 dual 10 MHz rail-to-rail op amp, SOIC-8",
+   "category": "Amplifiers",
+   "description": "Dual 10 MHz rail-to-rail input/output op amp, 6.5 V/us, 1.8-5.5 V supply, SOIC-8.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/tlv9062",
+   "package": "SOIC-8",
+   "price": 0.95,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Analog Devices",
+   "mpn": "TMC2209-LA-T",
+   "name": "TMC2209 2 A silent stepper driver with UART, QFN-28",
+   "category": "Motor Drivers",
+   "description": "Two-phase stepper driver with StealthChop2 silent operation, StallGuard4 sensorless homing, 256 microstep interpolation, 4.75-29 V supply and 2 A RMS in QFN-28.",
+   "datasheetUrl": "https://www.analog.com/en/products/tmc2209.html",
+   "package": "QFN-28",
+   "price": 5.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Keystone Electronics",
+   "mpn": "5000",
+   "name": "Red miniature PC test point",
+   "category": "Connectors",
+   "description": "Miniature through-hole test point loop, red, for scope probe and DMM clip access.",
+   "datasheetUrl": "https://www.keyelco.com/",
+   "package": "THT",
+   "price": 0.45,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TPS54331DR",
+   "name": "TPS54331 28 V 3 A step-down converter, SOIC-8",
+   "category": "Voltage Regulators",
+   "description": "3.5-28 V input, 3 A non-synchronous buck converter with Eco-mode, 570 kHz, SOIC-8.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/tps54331",
+   "package": "SOIC-8",
+   "price": 2.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TPS563200DDCR",
+   "name": "TPS563200 17 V 3 A synchronous buck converter, SOT-23-6",
+   "category": "Voltage Regulators",
+   "description": "4.5-17 V input, 3 A synchronous step-down converter with D-CAP2 control, 650 kHz, SOT-23-6.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/tps563200",
+   "package": "SOT-23-6",
+   "price": 1.3,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TPS61023DRLR",
+   "name": "TPS61023 3.7 A boost converter, SOT-563",
+   "category": "Voltage Regulators",
+   "description": "0.5-5.5 V input synchronous boost converter with 3.7 A switch, up to 5.5 V output, 1 MHz, SOT-563.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/tps61023",
+   "package": "SOT-563",
+   "price": 1.3,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TPS61088RHLR",
+   "name": "TPS61088 10 A fully integrated synchronous boost, VQFN-20",
+   "category": "Voltage Regulators",
+   "description": "2.7-12 V input synchronous boost converter with 10 A switches, up to 12.6 V output, adjustable frequency, VQFN-20. 5 V 3 A from one Li-ion cell.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/tps61088",
+   "package": "VQFN-20",
+   "price": 4.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TPS65131RGER",
+   "name": "TPS65131 positive and negative output DC-DC converter, VQFN-24",
+   "category": "Voltage Regulators",
+   "description": "Dual-output converter generating up to +15 V and -15 V from a 2.7-5.5 V input, 1.95 A switches, VQFN-24.",
+   "datasheetUrl": "https://www.ti.com/lit/gpn/tps65131",
+   "package": "VQFN-24",
+   "price": 5.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Bourns",
+   "mpn": "3296W-1-103LF",
+   "name": "3296W 10 kohm 25-turn trimmer potentiometer",
+   "category": "Resistors",
+   "description": "10 kohm multiturn cermet trimmer, 25 turns, top adjust, 0.5 W.",
+   "datasheetUrl": "https://www.bourns.com/products/trimpots",
+   "package": "THT",
+   "price": 2.8,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "GCT",
+   "mpn": "USB4105-GF-A",
+   "name": "USB Type-C 2.0 receptacle, 16-pin, SMT/through-hole",
+   "category": "Connectors",
+   "description": "USB Type-C receptacle for USB 2.0 and power, 16 contacts, 3 A rated, mid-mount shell with through-hole stakes.",
+   "datasheetUrl": "https://gct.co/connector/usb4105",
+   "package": "SMD",
+   "price": 1.2,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "USBLC6-2SC6",
+   "name": "USBLC6-2 USB ESD protection array, SOT-23-6",
+   "category": "Circuit Protection",
+   "description": "Very low capacitance two-line ESD protection with VBUS clamp for USB 2.0 data lines, IEC 61000-4-2 level 4, SOT-23-6.",
+   "datasheetUrl": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
+   "package": "SOT-23-6",
+   "price": 0.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "VL53L1CXV0FY/1",
+   "name": "VL53L1X time-of-flight ranging sensor, 4 m, LGA-12",
+   "category": "Sensors",
+   "description": "Laser time-of-flight distance sensor with up to 4 m range, programmable region of interest and I2C interface, optical LGA-12.",
+   "datasheetUrl": "https://www.st.com/resource/en/datasheet/vl53l1x.pdf",
+   "package": "LGA-12",
+   "price": 6.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Winbond",
+   "mpn": "W25Q16JVSSIQ",
+   "name": "W25Q16JV 16 Mbit SPI/QSPI NOR flash, SOIC-8",
+   "category": "Memory",
+   "description": "16 Mbit serial NOR flash with standard, dual and quad SPI up to 133 MHz, 2.7-3.6 V supply, SOIC-8 208 mil. Common boot flash for the RP2040.",
+   "datasheetUrl": "https://www.winbond.com/hq/product/code-storage-flash-memory/serial-nor-flash/",
+   "package": "SOIC-8",
+   "price": 0.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Worldsemi",
+   "mpn": "WS2812B",
+   "name": "WS2812B addressable RGB LED, 5050",
+   "category": "LEDs",
+   "description": "RGB LED with integrated constant-current driver and single-wire 800 kHz serial interface, 5.0x5.0 mm package.",
+   "datasheetUrl": "https://www.world-semi.com/",
+   "package": "5050",
+   "price": 0.45,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Vishay",
+   "mpn": "WSL1206R1000FEA",
+   "name": "WSL1206 0.1 ohm 1% current-sense resistor, 1206",
+   "category": "Resistors",
+   "description": "0.1 ohm 1% metal-strip current-sense resistor, 0.25 W, 1206.",
+   "datasheetUrl": "https://www.vishay.com/en/product/30100/",
+   "package": "1206",
+   "price": 0.95,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Vishay",
+   "mpn": "WSL2512R0100FEA",
+   "name": "WSL2512 10 mohm 1% current-sense resistor, 2512",
+   "category": "Resistors",
+   "description": "10 mohm 1% metal-strip current-sense resistor, 1 W, low TCR, 2512.",
+   "datasheetUrl": "https://www.vishay.com/en/product/30100/",
+   "package": "2512",
+   "price": 1.5,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "JST",
+   "mpn": "B2B-XH-A(LF)(SN)",
+   "name": "JST XH 2-pin 2.5 mm vertical header",
+   "category": "Connectors",
+   "description": "2-position 2.50 mm pitch XH series shrouded through-hole header, 3 A, for battery and motor leads.",
+   "datasheetUrl": "https://www.jst-mfg.com/product/detail_e.php?series=277",
+   "package": "THT",
+   "price": 0.2,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "JST",
+   "mpn": "B3B-XH-A(LF)(SN)",
+   "name": "JST XH 3-pin 2.5 mm vertical header",
+   "category": "Connectors",
+   "description": "3-position 2.50 mm pitch XH series shrouded through-hole header, 3 A.",
+   "datasheetUrl": "https://www.jst-mfg.com/product/detail_e.php?series=277",
+   "package": "THT",
+   "price": 0.22,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "JST",
+   "mpn": "B4B-XH-A(LF)(SN)",
+   "name": "JST XH 4-pin 2.5 mm vertical header",
+   "category": "Connectors",
+   "description": "4-position 2.50 mm pitch XH series shrouded through-hole header, 3 A. Common stepper motor connector.",
+   "datasheetUrl": "https://www.jst-mfg.com/product/detail_e.php?series=277",
+   "package": "THT",
+   "price": 0.25,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "JST",
+   "mpn": "B6B-XH-A(LF)(SN)",
+   "name": "JST XH 6-pin 2.5 mm vertical header",
+   "category": "Connectors",
+   "description": "6-position 2.50 mm pitch XH series shrouded through-hole header, standard balance lead connector for 5S packs.",
+   "datasheetUrl": "https://www.jst-mfg.com/product/detail_e.php?series=277",
+   "package": "THT",
+   "price": 0.32,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Amass",
+   "mpn": "XT30PW-M",
+   "name": "XT30 male PCB power connector, right-angle",
+   "category": "Connectors",
+   "description": "XT30 right-angle male PCB connector rated 15 A continuous, for small LiPo packs.",
+   "datasheetUrl": "https://www.amass.com.cn/",
+   "package": "THT",
+   "price": 1.2,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Amass",
+   "mpn": "XT60PW-M",
+   "name": "XT60 male PCB power connector, right-angle",
+   "category": "Connectors",
+   "description": "XT60 right-angle male PCB connector rated 30 A continuous, standard for 2-6S LiPo packs.",
+   "datasheetUrl": "https://www.amass.com.cn/",
+   "package": "THT",
+   "price": 1.6,
+   "kind": "connector"
+  }
+ ]
+}

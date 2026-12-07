@@ -1,0 +1,6489 @@
+{
+ "projects": [
+  {
+   "slug": "desktop-co2-and-particulate-monitor",
+   "title": "Desktop CO2 and Particulate Monitor",
+   "bomName": "Desktop CO2 and Particulate Monitor rev A (4-board build)",
+   "category": "Sensors",
+   "description": "USB-C powered indoor air-quality monitor pairing a Sensirion SCD41 photoacoustic CO2 sensor with an SPS30 particulate counter and an SHT40 for temperature and humidity. An ESP32-C3 reads all three over I2C and drives a red/green status LED pair. Quantities cover a four-board build.",
+   "lines": [
+    {
+     "manufacturer": "Sensirion",
+     "mpn": "SCD41-D-R2",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Sensirion",
+     "mpn": "SPS30",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Sensirion",
+     "mpn": "SHT40-AD1B-R2",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-C3-MINI-1-N4",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "B4B-PH-K-S(LF)(SN)",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "voc-and-nox-air-sniffer",
+   "title": "VOC and NOx Air Sniffer",
+   "bomName": "VOC and NOx Air Sniffer rev A (6-board build)",
+   "category": "Sensors",
+   "description": "Compact Qwiic breakout that combines a Sensirion SGP41 VOC/NOx gas sensor with a BME688 four-in-one environmental sensor for indoor air scoring. A TLV755P LDO and level-agnostic I2C pull-ups let it sit on 3.3 V or 5 V hosts. Quantities cover a six-board build.",
+   "lines": [
+    {
+     "manufacturer": "Sensirion",
+     "mpn": "SGP41-D-R4",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Bosch",
+     "mpn": "BME688",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TLV75533PDBVR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Sullins Connector Solutions",
+     "mpn": "PRPC040SAAN-RC",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "slug": "k-type-thermocouple-reader",
+   "title": "K-Type Thermocouple Reader",
+   "bomName": "K-Type Thermocouple Reader rev A (5-board build)",
+   "category": "Sensors",
+   "description": "Four-channel thermocouple interface built on MAX31856 converters behind a shared SPI bus, controlled by an STM32G031 that streams readings over a CP2102N USB-UART bridge. Screw terminals take bare K, J or T probes and each channel has RC input filtering. Quantities cover a five-board build.",
+   "lines": [
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "MAX31856MUD+T",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32G031K8T6",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Silicon Labs",
+     "mpn": "CP2102N-A02-GQFN28R",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710002",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B103KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 60
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 5
+    }
+   ]
+  },
+  {
+   "slug": "hx711-load-cell-scale-board",
+   "title": "HX711 Load Cell Scale Board",
+   "bomName": "HX711 Load Cell Scale Board rev A (8-board build)",
+   "category": "Sensors",
+   "description": "Weigh-scale front end that reads a four-wire bridge load cell through an HX711 24-bit ADC with an ATtiny1616 handling tare and calibration. A ferrite-filtered analog supply and screw terminal for the cell keep readings stable on long cables. Quantities cover a eight-board build.",
+   "lines": [
+    {
+     "manufacturer": "Avia Semiconductor",
+     "mpn": "HX711",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Microchip",
+     "mpn": "ATTINY1616-MNR",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TLV75533PDBVR",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710002",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Murata",
+     "mpn": "BLM18PG221SN1D",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100RL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "E-Switch",
+     "mpn": "TL3342F160QG",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Sullins Connector Solutions",
+     "mpn": "PRPC040SAAN-RC",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "slug": "precision-bridge-sensor-adc",
+   "title": "Precision Bridge Sensor ADC",
+   "bomName": "Precision Bridge Sensor ADC rev A (4-board build)",
+   "category": "Sensors",
+   "description": "Low-noise 24-bit acquisition board for strain gauges and pressure bridges based on the ADS1232 with ratiometric excitation and an STM32L432 host. Includes an INA219 to monitor excitation current and a JST PH sensor connector. Quantities cover a four-board build.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "ADS1232IPWR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32L432KCU6",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "INA219AIDCNR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "LP5907MFX-3.3/NOPB",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "B4B-PH-K-S(LF)(SN)",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Murata",
+     "mpn": "BLM18PG221SN1D",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100RL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B103KB8NNNC",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Sullins Connector Solutions",
+     "mpn": "PRPC040SAAN-RC",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "isolated-current-monitor",
+   "title": "Isolated Current Monitor",
+   "bomName": "Isolated Current Monitor rev A (6-board build)",
+   "category": "Sensors",
+   "description": "Hall-effect current measurement board using an ACS723 for galvanically isolated sensing up to 20 A, digitised by an ADS1115 16-bit ADC on I2C. Screw terminals carry the measured current and an MCP6002 buffers the sensor output. Quantities cover a six-board build.",
+   "lines": [
+    {
+     "manufacturer": "Allegro MicroSystems",
+     "mpn": "ACS723LLCTR-20AB-T",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "ADS1115IDGSR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Microchip",
+     "mpn": "MCP6002T-I/SN",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710002",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B102KB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "slug": "battery-power-profiler",
+   "title": "Battery Power Profiler",
+   "bomName": "Battery Power Profiler rev A (5-board build)",
+   "category": "Sensors",
+   "description": "Inline power profiler that measures voltage, current, energy and charge with an INA228 across a 10 mOhm shunt, logging to an RP2040 over USB-C. A second INA226 channel watches an auxiliary rail, and samples can be stored in QSPI flash. Quantities cover a five-board build.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "INA228AIDGSR",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "INA226AIDGSR",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "WSL2512R0100FEA",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Raspberry Pi",
+     "mpn": "RP2040",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Winbond",
+     "mpn": "W25Q16JVSSIQ",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABM8-12.000MHZ-B2-T",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710002",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0727RL",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C220JB8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 60
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 5
+    }
+   ]
+  },
+  {
+   "slug": "tilt-compensated-compass",
+   "title": "Tilt-Compensated Compass",
+   "bomName": "Tilt-Compensated Compass rev A (6-board build)",
+   "category": "Sensors",
+   "description": "Digital compass module combining an MMC5983MA AMR magnetometer with an LSM6DSOX accelerometer and gyroscope for tilt-compensated headings. An ATtiny1616 fuses the data and reports heading over I2C via Qwiic connectors. Quantities cover a six-board build.",
+   "lines": [
+    {
+     "manufacturer": "Memsic",
+     "mpn": "MMC5983MA",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "LSM6DSOXTR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Microchip",
+     "mpn": "ATTINY1616-MNR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TLV75533PDBVR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Sullins Connector Solutions",
+     "mpn": "PRPC040SAAN-RC",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "slug": "spectral-colour-sensor-board",
+   "title": "Spectral Colour Sensor Board",
+   "bomName": "Spectral Colour Sensor Board rev A (6-board build)",
+   "category": "Sensors",
+   "description": "Colour and spectral measurement board with an AS7341 eleven-channel spectral sensor alongside a TCS34725 RGB sensor for quick colour matching. Two IRLML6344 MOSFETs switch illumination LEDs for reflective measurements. Quantities cover a six-board build.",
+   "lines": [
+    {
+     "manufacturer": "ams OSRAM",
+     "mpn": "AS7341-DLGT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "ams OSRAM",
+     "mpn": "TCS34725FN",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TLV75533PDBVR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Infineon",
+     "mpn": "IRLML6344TRPBF",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100RL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Sullins Connector Solutions",
+     "mpn": "PRPC040SAAN-RC",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "slug": "ultrasonic-tank-level-sensor",
+   "title": "Ultrasonic Tank Level Sensor",
+   "bomName": "Ultrasonic Tank Level Sensor rev A (4-board build)",
+   "category": "Sensors",
+   "description": "Outdoor water-tank level sensor driving a sealed Murata MA58MF14-7N 58 kHz transducer through a PGA460 ultrasonic front end. An STM32G031 converts echo time to depth and reports over an SN65HVD72 RS-485 link with screw terminals. Quantities cover a four-board build.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "PGA460TPWR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Murata",
+     "mpn": "MA58MF14-7N",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32G031K8T6",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN65HVD72DR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS54331DR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN6045TA-220M",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "SS14",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "SMBJ15A",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710003",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07120RL",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "time-of-flight-distance-breakout",
+   "title": "Time-of-Flight Distance Breakout",
+   "bomName": "Time-of-Flight Distance Breakout rev A (10-board build)",
+   "category": "Sensors",
+   "description": "Small Qwiic breakout around the ST VL53L1X laser time-of-flight sensor for 4 m ranging with a programmable region of interest. Includes a 2.8 V-compatible LDO, interrupt and shutdown pins on a header. Quantities cover a ten-board build.",
+   "lines": [
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "VL53L1CXV0FY/1",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TLV75533PDBVR",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A475KO8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Sullins Connector Solutions",
+     "mpn": "PRPC040SAAN-RC",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "slug": "thermal-camera-breakout",
+   "title": "Thermal Camera Breakout",
+   "bomName": "Thermal Camera Breakout rev A (3-board build)",
+   "category": "Sensors",
+   "description": "Thermal imaging board using a Melexis MLX90640 32x24 far-infrared array streamed by an ESP32-S3 over Wi-Fi or USB. A low-noise LP5907 rail powers the sensor and an extra MLX90614 spot thermometer provides a calibration reference. Quantities cover a three-board build.",
+   "lines": [
+    {
+     "manufacturer": "Melexis",
+     "mpn": "MLX90640ESF-BAA-000-TU",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Melexis",
+     "mpn": "MLX90614ESF-BAA-000-TU",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-S3-WROOM-1-N8R2",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "LP5907MFX-3.3/NOPB",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-072K2L",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 9
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "slug": "pt100-rtd-temperature-logger",
+   "title": "PT100 RTD Temperature Logger",
+   "bomName": "PT100 RTD Temperature Logger rev A (4-board build)",
+   "category": "Sensors",
+   "description": "Lab temperature logger reading two 3-wire PT100 probes through MAX31865 converters with 430 Ohm reference resistors, plus a TMP117 for board temperature. An STM32L432 logs to a microSD card with time stamps from a DS3231 RTC. Quantities cover a four-board build.",
+   "lines": [
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "MAX31865ATP+T",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TMP117AIDRVR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32L432KCU6",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "DS3231SN#",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Keystone Electronics",
+     "mpn": "3034",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Hirose",
+     "mpn": "DM3AT-SF-PEJM5",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710003",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07430RL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "lightning-and-uv-weather-add-on",
+   "title": "Lightning and UV Weather Add-on",
+   "bomName": "Lightning and UV Weather Add-on rev A (5-board build)",
+   "category": "Sensors",
+   "description": "Weather add-on board carrying an AS3935 lightning detector with its tuned antenna network, an LTR-390UV UV index sensor and a VEML7700 ambient light sensor. Connects to a host by Qwiic I2C and exposes the lightning interrupt. Quantities cover a five-board build.",
+   "lines": [
+    {
+     "manufacturer": "ams OSRAM",
+     "mpn": "AS3935",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTR-390UV-01",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "VEML7700-TT",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TLV75533PDBVR",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C101JB8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Sullins Connector Solutions",
+     "mpn": "PRPC040SAAN-RC",
+     "quantity": 5
+    }
+   ]
+  },
+  {
+   "slug": "vibration-analysis-node",
+   "title": "Vibration Analysis Node",
+   "bomName": "Vibration Analysis Node rev A (4-board build)",
+   "category": "Sensors",
+   "description": "Machine-condition sensor that captures wideband vibration with an IIS3DWB accelerometer at 26.7 kHz and runs FFTs on an STM32L432. An ADXL345 provides low-power wake-on-motion, and data is cached in a 256 Kbit FRAM. Quantities cover a four-board build.",
+   "lines": [
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "IIS3DWBTR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "ADXL345BCCZ-RL7",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32L432KCU6",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Fujitsu",
+     "mpn": "MB85RC256VPF-G-JNERE2",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN65HVD72DR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710003",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "pulse-oximeter-and-ecg-board",
+   "title": "Pulse Oximeter and ECG Board",
+   "bomName": "Pulse Oximeter and ECG Board rev A (5-board build)",
+   "category": "Sensors",
+   "description": "Biosignal board combining a MAX30102 optical heart-rate and SpO2 sensor with an AD8232 single-lead ECG front end. An nRF52840-based MDBT50Q module streams data over Bluetooth LE and a MCP73831 charges a small LiPo. Quantities cover a five-board build.",
+   "lines": [
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "MAX30102EFD+T",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "AD8232ACPZ-R7",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Raytac",
+     "mpn": "MDBT50Q-1MV2",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Microchip",
+     "mpn": "MCP73831T-2ACI/OT",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TLV75533PDBVR",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "S2B-PH-K-S(LF)(SN)",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "CUI Devices",
+     "mpn": "SJ-3523-SMT-TR",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071ML",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 5
+    }
+   ]
+  },
+  {
+   "slug": "pir-occupancy-sensor",
+   "title": "PIR Occupancy Sensor",
+   "bomName": "PIR Occupancy Sensor rev A (8-board build)",
+   "category": "Sensors",
+   "description": "Ceiling occupancy sensor using a Panasonic EKMC PIR detector and a VEML7700 lux sensor so lighting only triggers in dark rooms. An ESP32-C3 reports events over Wi-Fi and a 2N7002 drives an external relay or LED strip input. Quantities cover a eight-board build.",
+   "lines": [
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EKMC1601111",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "VEML7700-TT",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-C3-MINI-1-N4",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Nexperia",
+     "mpn": "2N7002,215",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710002",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "slug": "differential-pressure-airflow-meter",
+   "title": "Differential Pressure Airflow Meter",
+   "bomName": "Differential Pressure Airflow Meter rev A (4-board build)",
+   "category": "Sensors",
+   "description": "HVAC filter and duct airflow meter built around a Sensirion SDP810 differential pressure sensor and a BMP390 for absolute pressure compensation. An STM32G031 converts readings to flow and drives a piezo alarm when the filter loads up. Quantities cover a four-board build.",
+   "lines": [
+    {
+     "manufacturer": "Sensirion",
+     "mpn": "SDP810-500PA",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Bosch",
+     "mpn": "BMP390",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32G031K8T6",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "TDK",
+     "mpn": "PS1240P02BT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "MMBT3904LT1G",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "solar-soil-moisture-node",
+   "title": "Solar Soil Moisture Node",
+   "bomName": "Solar Soil Moisture Node rev A (10-board build)",
+   "category": "IoT",
+   "description": "Garden soil sensor that measures capacitive moisture with an FDC1004 plus an NTC probe, reporting over Wi-Fi from an ESP32-C3 in deep sleep. A BQ24074 charges a LiPo from a small solar panel and an MAX17048 tracks the battery. Quantities cover a ten-board build.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "FDC1004DGSR",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Murata",
+     "mpn": "NCP18XH103F03RB",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-C3-MINI-1-N4",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "BQ24074RGTR",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "MAX17048G+T10",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Microchip",
+     "mpn": "MCP1700T-3302E/TT",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "S2B-PH-K-S(LF)(SN)",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710002",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 50
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071K5L",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 50
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "slug": "lora-gps-asset-tracker",
+   "title": "LoRa GPS Asset Tracker",
+   "bomName": "LoRa GPS Asset Tracker rev A (5-board build)",
+   "category": "IoT",
+   "description": "Battery-powered asset tracker that reports position from a u-blox MAX-M10S GNSS module over a 915 MHz RFM95W LoRa link. An STM32L072 handles LoRaWAN duty cycling, a BMI270 wakes the board on movement and a MCP73831 charges the LiPo. Quantities cover a five-board build.",
+   "lines": [
+    {
+     "manufacturer": "u-blox",
+     "mpn": "MAX-M10S-00B",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "HopeRF",
+     "mpn": "RFM95W-915S2",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32L072CZT6",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Bosch",
+     "mpn": "BMI270",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Microchip",
+     "mpn": "MCP73831T-2ACI/OT",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "MAX17048G+T10",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TLV75533PDBVR",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Hirose",
+     "mpn": "U.FL-R-SMT-1(10)",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "S2B-PH-K-S(LF)(SN)",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABS07-32.768KHZ-T",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C100JB8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 25
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-072K2L",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 50
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 5
+    }
+   ]
+  },
+  {
+   "slug": "coin-cell-ble-beacon",
+   "title": "Coin Cell BLE Beacon",
+   "bomName": "Coin Cell BLE Beacon rev A (12-board build)",
+   "category": "IoT",
+   "description": "Pocket Bluetooth LE beacon built on a Raytac MDBT42Q nRF52832 module running from a single CR2032 cell. An SHT40 adds temperature and humidity to the advertising payload and a DRV5032 Hall switch lets a magnet wake or pair it. Quantities cover a twelve-board build.",
+   "lines": [
+    {
+     "manufacturer": "Raytac",
+     "mpn": "MDBT42Q-512KV2",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Sensirion",
+     "mpn": "SHT40-AD1B-R2",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "DRV5032FADBZR",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Keystone Electronics",
+     "mpn": "3034",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 36
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A475KO8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "E-Switch",
+     "mpn": "TL3342F160QG",
+     "quantity": 12
+    }
+   ]
+  },
+  {
+   "slug": "esp32-smart-plug-controller",
+   "title": "ESP32 Smart Plug Controller",
+   "bomName": "ESP32 Smart Plug Controller rev A (4-board build)",
+   "category": "IoT",
+   "description": "Mains-powered smart plug controller with an ESP32-C3, an Omron G5LE 10 A relay and an ADE7953 energy metering front end measuring voltage and current through a shunt. A Mean Well IRM-03-5 module, fuse and varistor supply the low-voltage side. Quantities cover a four-board build.",
+   "lines": [
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-C3-MINI-1-N4",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Omron",
+     "mpn": "G5LE-1 DC5",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "ADE7953ACPZ",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "WSL2512R0100FEA",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Mean Well",
+     "mpn": "IRM-03-5",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "0215002.MXP",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "V275LA20AP",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710003",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "MMBT3904LT1G",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Nexperia",
+     "mpn": "1N4148W,115",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC1206FR-07330KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B103KB8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "thread-environmental-sensor",
+   "title": "Thread Environmental Sensor",
+   "bomName": "Thread Environmental Sensor rev A (6-board build)",
+   "category": "IoT",
+   "description": "Battery-operated Matter-over-Thread sensor using an ESP32-H2 module with an SHT45 for reference-grade humidity and a BMP390 barometer. Runs from two AA cells through a TPS63020 buck-boost and wakes on a TMP117 alert. Quantities cover a six-board build.",
+   "lines": [
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-H2-MINI-1-N4",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Sensirion",
+     "mpn": "SHT45-AD1B-R2",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Bosch",
+     "mpn": "BMP390",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TMP117AIDRVR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS63020DSJR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN4018-1R0M",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "S2B-PH-K-S(LF)(SN)",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071ML",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07180KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 36
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "slug": "zigbee-door-and-window-sensor",
+   "title": "Zigbee Door and Window Sensor",
+   "bomName": "Zigbee Door and Window Sensor rev A (10-board build)",
+   "category": "IoT",
+   "description": "Low-power Zigbee contact sensor with an ESP32-H2 module that reports open and close events from a DRV5032 Hall switch. Runs for months on a CR2032 holder and adds an HDC2080 for room temperature and humidity. Quantities cover a ten-board build.",
+   "lines": [
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-H2-MINI-1-N4",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "DRV5032FADBZR",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "HDC2080DMBR",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Keystone Electronics",
+     "mpn": "3034",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "E-Switch",
+     "mpn": "TL3342F160QG",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "slug": "sd-card-environmental-logger",
+   "title": "SD Card Environmental Logger",
+   "bomName": "SD Card Environmental Logger rev A (6-board build)",
+   "category": "IoT",
+   "description": "Stand-alone data logger that records temperature, humidity and pressure from a BME280 and light from a VEML7700 to a microSD card. An STM32L432 keeps time with a DS3231 TCXO RTC and runs from a LiPo charged by a MCP73831 over USB-C. Quantities cover a six-board build.",
+   "lines": [
+    {
+     "manufacturer": "Bosch",
+     "mpn": "BME280",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "VEML7700-TT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32L432KCU6",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "DS3231SN#",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Hirose",
+     "mpn": "DM3AT-SF-PEJM5",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Keystone Electronics",
+     "mpn": "3034",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Microchip",
+     "mpn": "MCP73831T-2ACI/OT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TLV75533PDBVR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "S2B-PH-K-S(LF)(SN)",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 36
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-072K2L",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 48
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KFKT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "slug": "wi-fi-relay-controller",
+   "title": "Wi-Fi Relay Controller",
+   "bomName": "Wi-Fi Relay Controller rev A (5-board build)",
+   "category": "IoT",
+   "description": "Four-channel low-voltage relay controller for irrigation valves and lighting, driven by an ESP32-S3 module from a 12-24 V supply via a TPS54331 buck. Each Omron G5LE relay has an MMBT3904 driver, flyback diode and status LED. Quantities cover a five-board build.",
+   "lines": [
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-S3-WROOM-1-N8R2",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Omron",
+     "mpn": "G5LE-1 DC5",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "MMBT3904LT1G",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Nexperia",
+     "mpn": "1N4148W,115",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS54331DR",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN6045TA-220M",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "SS14",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "SMBJ15A",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "MF-MSMF050-2",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710002",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710003",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 5
+    }
+   ]
+  },
+  {
+   "slug": "modbus-rs-485-sensor-gateway",
+   "title": "Modbus RS-485 Sensor Gateway",
+   "bomName": "Modbus RS-485 Sensor Gateway rev A (4-board build)",
+   "category": "IoT",
+   "description": "Gateway that polls Modbus RTU sensors over an isolated-ground SN65HVD72 RS-485 port and forwards readings to MQTT from an ESP32-WROOM-32E. Powered from 24 V through a TPS54331, with TVS and PTC protection on the field side. Quantities cover a four-board build.",
+   "lines": [
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-WROOM-32E-N4",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN65HVD72DR",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS54331DR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN6045TA-220M",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "SS14",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "SMBJ15A",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "MF-MSMF050-2",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Nexperia",
+     "mpn": "BAT54S,215",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710003",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07120RL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KFKT",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "slug": "lora-weather-mast-node",
+   "title": "LoRa Weather Mast Node",
+   "bomName": "LoRa Weather Mast Node rev A (4-board build)",
+   "category": "IoT",
+   "description": "Remote weather mast node with a Semtech SX1262 LoRa transceiver on an SMA antenna, a BME280 for climate and an AS3935 lightning detector. An STM32L072 sleeps between readings while a BQ24074 manages solar charging. Quantities cover a four-board build.",
+   "lines": [
+    {
+     "manufacturer": "Semtech",
+     "mpn": "SX1262IMLTRT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32L072CZT6",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Bosch",
+     "mpn": "BME280",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "ams OSRAM",
+     "mpn": "AS3935",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "BQ24074RGTR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TLV75533PDBVR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Molex",
+     "mpn": "0732511150",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABS07-32.768KHZ-T",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "S2B-PH-K-S(LF)(SN)",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710002",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C100JB8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C101JB8NNNC",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "wi-fi-energy-meter-clamp",
+   "title": "Wi-Fi Energy Meter Clamp",
+   "bomName": "Wi-Fi Energy Meter Clamp rev A (4-board build)",
+   "category": "IoT",
+   "description": "Whole-panel energy monitor that reads two clamp-on current transformers and mains voltage through an ADE7953 metering IC. An ESP32-C6 posts readings over Wi-Fi 6 and the board is powered by an isolated Mean Well IRM-03-5 module. Quantities cover a four-board build.",
+   "lines": [
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "ADE7953ACPZ",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-C6-MINI-1-N4",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Mean Well",
+     "mpn": "IRM-03-5",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "0215002.MXP",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "V275LA20AP",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "CUI Devices",
+     "mpn": "SJ-3523-SMT-TR",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710002",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0722RL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC1206FR-07330KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B103KB8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "ble-plant-care-tag",
+   "title": "BLE Plant Care Tag",
+   "bomName": "BLE Plant Care Tag rev A (10-board build)",
+   "category": "IoT",
+   "description": "Stick-in-the-pot plant tag that measures soil capacitance with an FDC1004, light with a VEML7700 and air climate with an SHT40, advertising over Bluetooth LE from an MDBT42Q module on a CR2032. Quantities cover a ten-board build.",
+   "lines": [
+    {
+     "manufacturer": "Raytac",
+     "mpn": "MDBT42Q-512KV2",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "FDC1004DGSR",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "VEML7700-TT",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Sensirion",
+     "mpn": "SHT40-AD1B-R2",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Keystone Electronics",
+     "mpn": "3034",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 50
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A475KO8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "slug": "wi-fi-thermostat-controller",
+   "title": "Wi-Fi Thermostat Controller",
+   "bomName": "Wi-Fi Thermostat Controller rev A (4-board build)",
+   "category": "IoT",
+   "description": "24 VAC HVAC thermostat controller with an ESP32-C3, an SHT45 room sensor and three LTV-817S isolated outputs for heat, cool and fan. A TPS54331 buck runs it from the furnace 24 V supply after a bridge and TVS. Quantities cover a four-board build.",
+   "lines": [
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-C3-MINI-1-N4",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Sensirion",
+     "mpn": "SHT45-AD1B-R2",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTV-817S",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS54331DR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN6045TA-220M",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "SS14",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "SMBJ15A",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710003",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A106KAYNNNE",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1H221P",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "slug": "ir-remote-wi-fi-bridge",
+   "title": "IR Remote Wi-Fi Bridge",
+   "bomName": "IR Remote Wi-Fi Bridge rev A (8-board build)",
+   "category": "IoT",
+   "description": "Wi-Fi to infrared bridge that learns remote codes through a TSOP38238 receiver and replays them through two IR LED channels driven by IRLML6344 MOSFETs. An ESP32-C3 exposes the codes to home automation over MQTT. Quantities cover a eight-board build.",
+   "lines": [
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-C3-MINI-1-N4",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Vishay",
+     "mpn": "TSOP38238",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Infineon",
+     "mpn": "IRLML6344TRPBF",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0805FR-0710RL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1C101P",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "slug": "thread-border-router-board",
+   "title": "Thread Border Router Board",
+   "bomName": "Thread Border Router Board rev A (3-board build)",
+   "category": "IoT",
+   "description": "Thread border router pairing an ESP32-S3 Wi-Fi host with an ESP32-H2 802.15.4 co-processor over UART, matching the Espressif reference design. USB-C power, a W25Q128 flash for OTA images and status LEDs for both radios. Quantities cover a three-board build.",
+   "lines": [
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-S3-WROOM-1-N8R2",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-H2-MINI-1-N4",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Winbond",
+     "mpn": "W25Q128JVSIQ",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 9
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KFKT",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 9
+    }
+   ]
+  },
+  {
+   "slug": "freezer-temperature-alarm",
+   "title": "Freezer Temperature Alarm",
+   "bomName": "Freezer Temperature Alarm rev A (6-board build)",
+   "category": "IoT",
+   "description": "Wi-Fi freezer and fridge alarm reading a waterproof thermocouple probe through a MAX31855 and an on-board SHT40, with a TDK piezo buzzer for local alerts. An ESP32-C3 sends notifications and the board runs from USB-C with a LiPo backup. Quantities cover a six-board build.",
+   "lines": [
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "MAX31855KASA+T",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Sensirion",
+     "mpn": "SHT40-AD1B-R2",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-C3-MINI-1-N4",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "TDK",
+     "mpn": "PS1240P02BT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "MMBT3904LT1G",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Microchip",
+     "mpn": "MCP73831T-2ACI/OT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "S2B-PH-K-S(LF)(SN)",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710002",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-072K2L",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B103KB8NNNC",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 36
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "slug": "lora-water-meter-pulse-reader",
+   "title": "LoRa Water Meter Pulse Reader",
+   "bomName": "LoRa Water Meter Pulse Reader rev A (5-board build)",
+   "category": "IoT",
+   "description": "Pulse-counting water meter reader that detects the meter magnet with a DRV5032 Hall switch and sends totals over a RFM95W LoRa module. An STM32L072 counts pulses in stop mode, running for years on a lithium cell via an MCP1700 LDO. Quantities cover a five-board build.",
+   "lines": [
+    {
+     "manufacturer": "HopeRF",
+     "mpn": "RFM95W-915S2",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32L072CZT6",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "DRV5032FADBZR",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Microchip",
+     "mpn": "MCP1700T-3302E/TT",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Hirose",
+     "mpn": "U.FL-R-SMT-1(10)",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "S2B-PH-K-S(LF)(SN)",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABS07-32.768KHZ-T",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C100JB8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071ML",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 5
+    }
+   ]
+  },
+  {
+   "slug": "multi-sensor-qwiic-hub",
+   "title": "Multi-Sensor Qwiic Hub",
+   "bomName": "Multi-Sensor Qwiic Hub rev A (6-board build)",
+   "category": "IoT",
+   "description": "ESP32-C6 hub with a TCA9548A I2C switch fanning out to eight Qwiic ports so several identical sensors can share one bus. Includes a BSS138 level shifter for 5 V sensors and Wi-Fi, Thread or Zigbee uplink. Quantities cover a six-board build.",
+   "lines": [
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-C6-MINI-1-N4",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TCA9548APWR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "BSS138LT1G",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "SM04B-SRSS-TB(LF)(SN)",
+     "quantity": 48
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 108
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 30
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 36
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 12
+    }
+   ]
+  },
+  {
+   "slug": "i2s-dac-headphone-amplifier",
+   "title": "I2S DAC Headphone Amplifier",
+   "bomName": "I2S DAC Headphone Amplifier rev A (5-board build)",
+   "category": "Audio",
+   "description": "Desktop headphone amplifier that takes I2S from an ESP32-S3 over Bluetooth or USB into a PCM5102A DAC, followed by an OPA1656 discrete-gain headphone stage on a charge-pump bipolar rail. Low-noise LP5907 regulators feed the analog side. Quantities cover a five-board build.",
+   "lines": [
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-S3-WROOM-1-N8R2",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "PCM5102APWR",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "OPA1656IDR",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS60403DBVR",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "LP5907MFX-3.3/NOPB",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "CUI Devices",
+     "mpn": "SJ-3523-SMT-TR",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PTV09A-4020F-A104",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Murata",
+     "mpn": "BLM18PG221SN1D",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-072K2L",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0747RL",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 50
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B103KB8NNNC",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1C101P",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 5
+    }
+   ]
+  },
+  {
+   "slug": "stereo-class-d-speaker-amplifier",
+   "title": "Stereo Class-D Speaker Amplifier",
+   "bomName": "Stereo Class-D Speaker Amplifier rev A (4-board build)",
+   "category": "Audio",
+   "description": "2 x 50 W stereo amplifier built around a TPA3116D2 class-D stage with Wurth 10 uH output filter inductors, running from a 12-24 V supply. A dual-gang volume pot, NE5532 input buffer and screw terminals for speakers complete the board. Quantities cover a four-board build.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPA3116D2DADR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "7447709100",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "NE5532DR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "L7805CV",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Littelfuse",
+     "mpn": "SMBJ15A",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "CUI Devices",
+     "mpn": "PJ-102AH",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710002",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "CUI Devices",
+     "mpn": "SJ-3523-SMT-TR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PTV09A-4020F-A104",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1H221P",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1E470P",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21B105KBFNNNE",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B224KO8NNNC",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100KL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0722KL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "guitar-overdrive-pedal",
+   "title": "Guitar Overdrive Pedal",
+   "bomName": "Guitar Overdrive Pedal rev A (8-board build)",
+   "category": "Audio",
+   "description": "Classic soft-clipping overdrive pedal using a TL072 dual op-amp gain stage with 1N4148W diodes in the feedback loop and a passive tone control. Relay true bypass via a Panasonic TQ2, 9 V barrel input with reverse-polarity protection and quarter-inch Neutrik jacks. Quantities cover a eight-board build.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TL072CP",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Nexperia",
+     "mpn": "1N4148W,115",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "TQ2-5V",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Neutrik",
+     "mpn": "NMJ6HCD2",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "CUI Devices",
+     "mpn": "PJ-102AH",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "MBR0520LT1G",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PTV09A-4020F-A104",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PTV09A-4020F-B103",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PTV09A-4020F-B104",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "ECQ-E1104KF",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Kingbright",
+     "mpn": "WP7113ID",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "MMBT3904LT1G",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071ML",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 48
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21B105KBFNNNE",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C101JB8NNNC",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1C101P",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1E470P",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "slug": "usb-midi-fader-controller",
+   "title": "USB MIDI Fader Controller",
+   "bomName": "USB MIDI Fader Controller rev A (4-board build)",
+   "category": "Audio",
+   "description": "Eight-fader, eight-knob USB MIDI controller built on an RP2040 that scans all controls through two CD74HC4067 analog multiplexers. Bourns 45 mm slide pots, a rotary encoder and SN74HC595-driven indicator LEDs make it class-compliant over USB-C. Quantities cover a four-board build.",
+   "lines": [
+    {
+     "manufacturer": "Raspberry Pi",
+     "mpn": "RP2040",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Winbond",
+     "mpn": "W25Q16JVSSIQ",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABM8-12.000MHZ-B2-T",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "CD74HC4067M96",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "SN74HC595PWR",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PTA4543-2015DPB103",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PTV09A-4020F-B103",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PEC11R-4215F-S0024",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0727RL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 68
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C220JB8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 56
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 64
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "slug": "din-midi-to-usb-interface",
+   "title": "DIN MIDI to USB Interface",
+   "bomName": "DIN MIDI to USB Interface rev A (8-board build)",
+   "category": "Audio",
+   "description": "Bidirectional MIDI interface bridging 5-pin DIN ports to USB with an ATmega32U4. The input is isolated with a 6N138 optocoupler per the MIDI spec and the output uses the standard 220 Ohm current loop. Quantities cover a eight-board build.",
+   "lines": [
+    {
+     "manufacturer": "Microchip",
+     "mpn": "ATMEGA32U4-AU",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABM8-16.000MHZ-B2-T",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Broadcom",
+     "mpn": "6N138-000E",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "CUI Devices",
+     "mpn": "SDS-50J",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Nexperia",
+     "mpn": "1N4148W,115",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07220RL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0722RL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C220JB8NNNC",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 48
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KFKT",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "slug": "two-channel-usb-audio-interface",
+   "title": "Two-Channel USB Audio Interface",
+   "bomName": "Two-Channel USB Audio Interface rev A (3-board build)",
+   "category": "Audio",
+   "description": "Two-input USB audio interface with combo XLR/quarter-inch jacks feeding THAT1512 mic preamps into a PCM2902C class-compliant USB codec. A TPA6132A2 drives the headphone output and an OPA1678 buffers line levels. Quantities cover a three-board build.",
+   "lines": [
+    {
+     "manufacturer": "THAT Corporation",
+     "mpn": "THAT1512S08-U",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "PCM2902CDBR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPA6132A2RTER",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "OPA1678IDR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Neutrik",
+     "mpn": "NCJ6FA-H",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "CUI Devices",
+     "mpn": "SJ-3523-SMT-TR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABM8-12.000MHZ-B2-T",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS60403DBVR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "LP5907MFX-3.3/NOPB",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PTV09A-4020F-A104",
+     "quantity": 9
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 36
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-072K2L",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 36
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 48
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C220JB8NNNC",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1C101P",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "slug": "polyphonic-mini-synth",
+   "title": "Polyphonic Mini Synth",
+   "bomName": "Polyphonic Mini Synth rev A (4-board build)",
+   "category": "Audio",
+   "description": "Eight-voice wavetable synthesizer running on an STM32F405 with a CS4344 stereo DAC and NE5532 output filter. Five potentiometers, a rotary encoder and a DIN MIDI input with H11L1 optocoupler make it playable from any keyboard. Quantities cover a four-board build.",
+   "lines": [
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32F405RGT6",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Cirrus Logic",
+     "mpn": "CS4344-CZZR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "NE5532DR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "H11L1M",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "CUI Devices",
+     "mpn": "SDS-50J",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABM8-8.000MHZ-B2-T",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ASDMB-12.288MHZ-LC-T",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PTV09A-4020F-B103",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PEC11R-4215F-S0024",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "CUI Devices",
+     "mpn": "SJ-3523-SMT-TR",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "LP5907MFX-3.3/NOPB",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07220RL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 56
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C220JB8NNNC",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1C101P",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "balanced-microphone-preamp",
+   "title": "Balanced Microphone Preamp",
+   "bomName": "Balanced Microphone Preamp rev A (4-board build)",
+   "category": "Audio",
+   "description": "Single-channel balanced microphone preamplifier using an SSM2019 with a 60 dB gain range set by a reverse-log pot, line output through an OPA2134 driver and a Neutrik XLR input. Runs on a +/-15 V supply with electrolytic decoupling. Quantities cover a four-board build.",
+   "lines": [
+    {
+     "manufacturer": "Analog Devices",
+     "mpn": "SSM2019BRNZ",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "OPA2134UA",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Neutrik",
+     "mpn": "NC3FAH2",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Neutrik",
+     "mpn": "NMJ6HCD2",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PTV09A-4020F-B103",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710003",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Nexperia",
+     "mpn": "BAT54S,215",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-076K8L",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0747RL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C101JB8NNNC",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21B105KBFNNNE",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1E470P",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1V100R",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-074K7L",
+     "quantity": 4
+    }
+   ]
+  },
+  {
+   "slug": "bluetooth-speaker-driver",
+   "title": "Bluetooth Speaker Driver",
+   "bomName": "Bluetooth Speaker Driver rev A (6-board build)",
+   "category": "Audio",
+   "description": "Portable Bluetooth speaker board with an ESP32-WROOM-32E receiving A2DP audio and streaming I2S into a TAS5805M digital-input class-D amplifier. A TPS61023 boosts a LiPo to 5 V and a BQ24074 charges it from USB-C. Quantities cover a six-board build.",
+   "lines": [
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-WROOM-32E-N4",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TAS5805MPWPR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TPS61023DRLR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "BQ24074RGTR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "SRN4018-1R0M",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "7447709100",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "JST",
+     "mpn": "S2B-PH-K-S(LF)(SN)",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710002",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 36
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07732KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100KL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21B105KBFNNNE",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B224KO8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 60
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 6
+    }
+   ]
+  },
+  {
+   "slug": "i2s-mems-microphone-array",
+   "title": "I2S MEMS Microphone Array",
+   "bomName": "I2S MEMS Microphone Array rev A (5-board build)",
+   "category": "Audio",
+   "description": "Four-microphone beamforming array using ICS-43434 I2S MEMS microphones paired on two data lines, captured by an ESP32-S3 for voice detection and direction finding. LP5907 low-noise supply for the microphones and status LEDs. Quantities cover a five-board build.",
+   "lines": [
+    {
+     "manufacturer": "TDK",
+     "mpn": "ICS-43434",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Espressif",
+     "mpn": "ESP32-S3-WROOM-1-N8R2",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "LP5907MFX-3.3/NOPB",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 5
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100KL",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 15
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 50
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "slug": "portable-audio-codec-board",
+   "title": "Portable Audio Codec Board",
+   "bomName": "Portable Audio Codec Board rev A (4-board build)",
+   "category": "Audio",
+   "description": "Teensy-style audio shield built on an SGTL5000 codec with line in, line out and a headphone driver, plus an SPH0645 digital microphone. A 12.288 MHz MEMS oscillator clocks the codec and an LP5907 feeds its analog supply. Quantities cover a four-board build.",
+   "lines": [
+    {
+     "manufacturer": "NXP",
+     "mpn": "SGTL5000XNAA3R2",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Knowles",
+     "mpn": "SPH0645LM4H-B",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ASDMB-12.288MHZ-LC-T",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "LP5907MFX-3.3/NOPB",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "CUI Devices",
+     "mpn": "SJ-3523-SMT-TR",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Sullins Connector Solutions",
+     "mpn": "PRPC040SAAN-RC",
+     "quantity": 4
+    },
+    {
+     "manufacturer": "Murata",
+     "mpn": "BLM18PG221SN1D",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-072K2L",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-07100RL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 8
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 32
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 16
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21A226MQQNNNE",
+     "quantity": 8
+    }
+   ]
+  },
+  {
+   "slug": "mono-class-d-desk-speaker",
+   "title": "Mono Class-D Desk Speaker",
+   "bomName": "Mono Class-D Desk Speaker rev A (10-board build)",
+   "category": "Audio",
+   "description": "Simple desk speaker amplifier with a PAM8302A filterless mono class-D chip delivering 2.5 W into 4 Ohm. Takes line input on a 3.5 mm jack with a volume pot, powered over USB-C with ferrite-filtered supply. Quantities cover a ten-board build.",
+   "lines": [
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "PAM8302AASCR",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "CUI Devices",
+     "mpn": "SJ-3523-SMT-TR",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PTV09A-4020F-B103",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710002",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Murata",
+     "mpn": "BLM18AG601SN1D",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 40
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A105KB8NNNC",
+     "quantity": 20
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1C101P",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 10
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 10
+    }
+   ]
+  },
+  {
+   "slug": "stereo-line-recorder",
+   "title": "Stereo Line Recorder",
+   "bomName": "Stereo Line Recorder rev A (3-board build)",
+   "category": "Audio",
+   "description": "Stand-alone stereo line recorder capturing 24-bit 96 kHz audio from a PCM1808 ADC and playing back through a PCM5102A DAC, with an STM32F405 writing WAV files to microSD. TLV9062 input buffers and OPA1678 output drivers on low-noise rails. Quantities cover a three-board build.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "PCM1808PWR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "PCM5102APWR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "STM32F405RGT6",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TLV9062IDR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "OPA1678IDR",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ASDMB-12.288MHZ-LC-T",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Abracon",
+     "mpn": "ABM8-8.000MHZ-B2-T",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Hirose",
+     "mpn": "DM3AT-SF-PEJM5",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "CUI Devices",
+     "mpn": "SJ-3523-SMT-TR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "LP5907MFX-3.3/NOPB",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Diodes Inc",
+     "mpn": "AP2112K-3.3TRG1",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "GCT",
+     "mpn": "USB4105-GF-A",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "STMicroelectronics",
+     "mpn": "USBLC6-2SC6",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-075K1L",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071KL",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10A106KP8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 42
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10C220JB8NNNC",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "C&K",
+     "mpn": "PTS645SM43SMTR92 LFS",
+     "quantity": 9
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KGKT",
+     "quantity": 3
+    },
+    {
+     "manufacturer": "Lite-On",
+     "mpn": "LTST-C191KRKT",
+     "quantity": 3
+    }
+   ]
+  },
+  {
+   "slug": "low-voltage-practice-amp",
+   "title": "Low-Voltage Practice Amp",
+   "bomName": "Low-Voltage Practice Amp rev A (6-board build)",
+   "category": "Audio",
+   "description": "Battery-friendly headphone and small speaker practice amp for guitar using an LM386 power stage behind a TL072 preamp with gain and tone controls. Quarter-inch Neutrik input, 3.5 mm headphone jack and 9 V barrel or battery input with a reverse-polarity Schottky. Quantities cover a six-board build.",
+   "lines": [
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "LM386MX-1/NOPB",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Texas Instruments",
+     "mpn": "TL072CDR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Neutrik",
+     "mpn": "NMJ6HCD2",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "CUI Devices",
+     "mpn": "SJ-3523-SMT-TR",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "CUI Devices",
+     "mpn": "PJ-102AH",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "onsemi",
+     "mpn": "MBR0520LT1G",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Wurth Elektronik",
+     "mpn": "691137710002",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PTV09A-4020F-A104",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PTV09A-4020F-B103",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Bourns",
+     "mpn": "PTV09A-4020F-B104",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "ECQ-E1104KF",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-071ML",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710KL",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-0710RL",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL21B105KBFNNNE",
+     "quantity": 18
+    },
+    {
+     "manufacturer": "Samsung",
+     "mpn": "CL10B104KB8NNNC",
+     "quantity": 24
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1H221P",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1V100R",
+     "quantity": 12
+    },
+    {
+     "manufacturer": "Panasonic",
+     "mpn": "EEE-FK1E470P",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Kingbright",
+     "mpn": "WP7113ID",
+     "quantity": 6
+    },
+    {
+     "manufacturer": "Yageo",
+     "mpn": "RC0603FR-072K2L",
+     "quantity": 6
+    }
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "manufacturer": "Espressif",
+   "mpn": "ESP32-C3-MINI-1-N4",
+   "name": "ESP32-C3-MINI-1 Wi-Fi + BLE 5 module, 4 MB flash",
+   "category": "Wireless Modules",
+   "description": "RISC-V single-core 160 MHz module with 2.4 GHz Wi-Fi, Bluetooth LE 5, 4 MB flash and PCB antenna. Small low-cost module for IoT nodes.",
+   "datasheetUrl": "https://www.espressif.com/en/products/modules/esp32-c3",
+   "package": "SMD module 13.2x16.6 mm",
+   "price": 3.6,
+   "kind": "module"
+  },
+  {
+   "manufacturer": "Espressif",
+   "mpn": "ESP32-S3-WROOM-1-N8R2",
+   "name": "ESP32-S3-WROOM-1 Wi-Fi + BLE module, 8 MB flash, 2 MB PSRAM",
+   "category": "Wireless Modules",
+   "description": "Dual-core Xtensa LX7 240 MHz module with Wi-Fi, Bluetooth LE 5, native USB, 8 MB quad flash and 2 MB PSRAM, PCB antenna.",
+   "datasheetUrl": "https://www.espressif.com/en/products/modules/esp32-s3",
+   "package": "SMD module 18x25.5 mm",
+   "price": 5.4,
+   "kind": "module"
+  },
+  {
+   "manufacturer": "Espressif",
+   "mpn": "ESP32-C6-MINI-1-N4",
+   "name": "ESP32-C6-MINI-1 Wi-Fi 6 + BLE + 802.15.4 module, 4 MB flash",
+   "category": "Wireless Modules",
+   "description": "RISC-V module with 2.4 GHz Wi-Fi 6, Bluetooth LE 5 and IEEE 802.15.4 radio for Thread and Zigbee, 4 MB flash, PCB antenna.",
+   "datasheetUrl": "https://www.espressif.com/en/products/modules/esp32-c6",
+   "package": "SMD module 13.2x16.6 mm",
+   "price": 4.2,
+   "kind": "module"
+  },
+  {
+   "manufacturer": "Espressif",
+   "mpn": "ESP32-H2-MINI-1-N4",
+   "name": "ESP32-H2-MINI-1 802.15.4 + BLE module, 4 MB flash",
+   "category": "Wireless Modules",
+   "description": "RISC-V 96 MHz module with IEEE 802.15.4 (Thread, Zigbee) and Bluetooth LE 5.3 radios, 4 MB flash, PCB antenna. No Wi-Fi.",
+   "datasheetUrl": "https://www.espressif.com/en/products/modules/esp32-h2",
+   "package": "SMD module 13.2x16.6 mm",
+   "price": 3.9,
+   "kind": "module"
+  },
+  {
+   "manufacturer": "Espressif",
+   "mpn": "ESP32-WROOM-32E-N4",
+   "name": "ESP32-WROOM-32E Wi-Fi + Bluetooth module, 4 MB flash",
+   "category": "Wireless Modules",
+   "description": "Dual-core Xtensa LX6 240 MHz module with Wi-Fi, Bluetooth Classic and BLE, 4 MB flash, PCB antenna. Includes I2S peripherals for audio.",
+   "datasheetUrl": "https://www.espressif.com/en/products/modules/esp32",
+   "package": "SMD module 18x25.5 mm",
+   "price": 4.6,
+   "kind": "module"
+  },
+  {
+   "manufacturer": "Nordic Semiconductor",
+   "mpn": "nRF52840-QIAA-R",
+   "name": "nRF52840 Bluetooth LE / 802.15.4 SoC, 1 MB flash, aQFN-73",
+   "category": "Microcontrollers",
+   "description": "64 MHz Arm Cortex-M4F SoC with multiprotocol 2.4 GHz radio (BLE 5, Thread, Zigbee), 1 MB flash, 256 KB RAM and full-speed USB.",
+   "datasheetUrl": "https://www.nordicsemi.com/Products/nRF52840",
+   "package": "aQFN-73",
+   "price": 8.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Raytac",
+   "mpn": "MDBT42Q-512KV2",
+   "name": "MDBT42Q nRF52832 Bluetooth LE module, 512 KB flash",
+   "category": "Wireless Modules",
+   "description": "Certified Bluetooth LE 5 module built on the Nordic nRF52832 with chip antenna, 512 KB flash and 64 KB RAM. Ready-made radio for beacons and sensor tags.",
+   "datasheetUrl": "https://www.raytac.com/product/ins.php?index_id=31",
+   "package": "SMD module 16x10 mm",
+   "price": 9.5,
+   "kind": "module"
+  },
+  {
+   "manufacturer": "Raytac",
+   "mpn": "MDBT50Q-1MV2",
+   "name": "MDBT50Q nRF52840 BLE / Thread / Zigbee module, 1 MB flash",
+   "category": "Wireless Modules",
+   "description": "Certified module built on the Nordic nRF52840 with chip antenna, 1 MB flash, USB and 802.15.4 support for Thread and Zigbee networks.",
+   "datasheetUrl": "https://www.raytac.com/product/ins.php?index_id=81",
+   "package": "SMD module 10x15.5 mm",
+   "price": 13.2,
+   "kind": "module"
+  },
+  {
+   "manufacturer": "Raspberry Pi",
+   "mpn": "RP2040",
+   "name": "RP2040 dual Cortex-M0+ microcontroller, 264 KB SRAM, QFN-56",
+   "category": "Microcontrollers",
+   "description": "Dual-core Arm Cortex-M0+ up to 133 MHz with 264 KB SRAM, external QSPI flash, USB 1.1 device/host and programmable I/O state machines.",
+   "datasheetUrl": "https://www.raspberrypi.com/products/rp2040/",
+   "package": "QFN-56",
+   "price": 1.1,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "STM32L072CZT6",
+   "name": "STM32L072 ultra-low-power Cortex-M0+ MCU, 192 KB flash, LQFP-48",
+   "category": "Microcontrollers",
+   "description": "32 MHz Arm Cortex-M0+ with 192 KB flash, 20 KB RAM, 6 KB EEPROM, USB FS and sub-microamp stop modes. Common host for LoRa trackers.",
+   "datasheetUrl": "https://www.st.com/en/microcontrollers-microprocessors/stm32l072cz.html",
+   "package": "LQFP-48",
+   "price": 7.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "STM32G031K8T6",
+   "name": "STM32G031 Arm Cortex-M0+ MCU, 64 KB flash, LQFP-32",
+   "category": "Microcontrollers",
+   "description": "64 MHz Arm Cortex-M0+ microcontroller with 64 KB flash, 8 KB RAM, 12-bit ADC, I2C, SPI and two USARTs in a LQFP-32 package.",
+   "datasheetUrl": "https://www.st.com/en/microcontrollers-microprocessors/stm32g031k8.html",
+   "package": "LQFP-32",
+   "price": 2.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "STM32F405RGT6",
+   "name": "STM32F405 Arm Cortex-M4F MCU, 1 MB flash, LQFP-64",
+   "category": "Microcontrollers",
+   "description": "168 MHz Arm Cortex-M4 with FPU and DSP instructions, 1 MB flash, 192 KB RAM, two I2S ports, USB OTG and 12-bit DACs.",
+   "datasheetUrl": "https://www.st.com/en/microcontrollers-microprocessors/stm32f405rg.html",
+   "package": "LQFP-64",
+   "price": 17.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "STM32L432KCU6",
+   "name": "STM32L432 ultra-low-power Cortex-M4F MCU, 256 KB flash, UFQFPN-32",
+   "category": "Microcontrollers",
+   "description": "80 MHz Arm Cortex-M4F with 256 KB flash, 64 KB RAM, 12-bit ADC, USB FS and low-power modes suited to battery data loggers.",
+   "datasheetUrl": "https://www.st.com/en/microcontrollers-microprocessors/stm32l432kc.html",
+   "package": "UFQFPN-32",
+   "price": 7.1,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Microchip",
+   "mpn": "ATSAMD21G18A-AUT",
+   "name": "ATSAMD21G18 Arm Cortex-M0+ MCU, 256 KB flash, TQFP-48",
+   "category": "Microcontrollers",
+   "description": "48 MHz Arm Cortex-M0+ with 256 KB flash, 32 KB SRAM, native USB, 12-bit ADC and 10-bit DAC.",
+   "datasheetUrl": "https://www.microchip.com/en-us/product/ATSAMD21G18",
+   "package": "TQFP-48",
+   "price": 5.3,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Microchip",
+   "mpn": "ATMEGA32U4-AU",
+   "name": "ATmega32U4 8-bit AVR MCU with USB, 32 KB flash, TQFP-44",
+   "category": "Microcontrollers",
+   "description": "16 MHz 8-bit AVR with 32 KB flash, 2.5 KB SRAM, full-speed USB device and 12-channel 10-bit ADC. Widely used in USB MIDI and HID devices.",
+   "datasheetUrl": "https://www.microchip.com/en-us/product/ATmega32U4",
+   "package": "TQFP-44",
+   "price": 7.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Microchip",
+   "mpn": "ATTINY1616-MNR",
+   "name": "ATtiny1616 tinyAVR 1-series MCU, 16 KB flash, VQFN-20",
+   "category": "Microcontrollers",
+   "description": "20 MHz AVR with 16 KB flash, 2 KB SRAM, 10-bit ADC, peripheral touch controller and UPDI programming in a 3x3 mm VQFN.",
+   "datasheetUrl": "https://www.microchip.com/en-us/product/ATtiny1616",
+   "package": "VQFN-20",
+   "price": 1.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Winbond",
+   "mpn": "W25Q128JVSIQ",
+   "name": "W25Q128JV 128 Mbit SPI NOR flash, SOIC-8",
+   "category": "Memory",
+   "description": "3 V 128 Mbit serial NOR flash with dual and quad SPI up to 133 MHz, 4 KB sectors. Common code and data store for RP2040 and loggers.",
+   "datasheetUrl": "https://www.winbond.com/hq/product/code-storage-flash-memory/serial-nor-flash/",
+   "package": "SOIC-8 208mil",
+   "price": 2.3,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Winbond",
+   "mpn": "W25Q16JVSSIQ",
+   "name": "W25Q16JV 16 Mbit SPI NOR flash, SOIC-8",
+   "category": "Memory",
+   "description": "3 V 16 Mbit serial NOR flash with dual and quad SPI up to 133 MHz in a narrow SOIC-8 package.",
+   "datasheetUrl": "https://www.winbond.com/hq/product/code-storage-flash-memory/serial-nor-flash/",
+   "package": "SOIC-8 150mil",
+   "price": 0.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Fujitsu",
+   "mpn": "MB85RC256VPF-G-JNERE2",
+   "name": "MB85RC256V 256 Kbit I2C FRAM, SOP-8",
+   "category": "Memory",
+   "description": "32K x 8 ferroelectric RAM with 1 MHz I2C, 10^12 write cycles and no write delay. Suited to frequent sample logging.",
+   "datasheetUrl": "https://www.fujitsu.com/uk/products/devices/semiconductor/memory/fram/",
+   "package": "SOP-8",
+   "price": 5.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Analog Devices",
+   "mpn": "DS3231SN#",
+   "name": "DS3231 extremely accurate I2C RTC with TCXO, SOIC-16",
+   "category": "Timing ICs",
+   "description": "Real-time clock with integrated temperature-compensated crystal oscillator, +/-2 ppm accuracy, two alarms and battery backup input.",
+   "datasheetUrl": "https://www.analog.com/en/products/ds3231.html",
+   "package": "SOIC-16 300mil",
+   "price": 11.5,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "NXP",
+   "mpn": "PCF8563T/5,518",
+   "name": "PCF8563 low-power I2C real-time clock, SO-8",
+   "category": "Timing ICs",
+   "description": "Real-time clock/calendar with alarm, timer and clock output, 250 nA typical current with an external 32.768 kHz crystal.",
+   "datasheetUrl": "https://www.nxp.com/products/PCF8563",
+   "package": "SO-8",
+   "price": 1.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Abracon",
+   "mpn": "ABM8-12.000MHZ-B2-T",
+   "name": "12 MHz crystal, 18 pF, 3.2 x 2.5 mm",
+   "category": "Crystals",
+   "description": "Fundamental-mode 12.000 MHz quartz crystal, +/-20 ppm, 18 pF load. Standard USB clock for RP2040 and ATmega32U4 boards.",
+   "datasheetUrl": "https://abracon.com/Resonators/ABM8.pdf",
+   "package": "SMD 3.2x2.5 mm",
+   "price": 1.1,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Abracon",
+   "mpn": "ABM8-16.000MHZ-B2-T",
+   "name": "16 MHz crystal, 18 pF, 3.2 x 2.5 mm",
+   "category": "Crystals",
+   "description": "Fundamental-mode 16.000 MHz quartz crystal, +/-20 ppm, 18 pF load, 3.2 x 2.5 mm ceramic package.",
+   "datasheetUrl": "https://abracon.com/Resonators/ABM8.pdf",
+   "package": "SMD 3.2x2.5 mm",
+   "price": 1.1,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Abracon",
+   "mpn": "ABM8-8.000MHZ-B2-T",
+   "name": "8 MHz crystal, 18 pF, 3.2 x 2.5 mm",
+   "category": "Crystals",
+   "description": "Fundamental-mode 8.000 MHz quartz crystal, +/-20 ppm, 18 pF load. HSE clock source for STM32 boards.",
+   "datasheetUrl": "https://abracon.com/Resonators/ABM8.pdf",
+   "package": "SMD 3.2x2.5 mm",
+   "price": 1.1,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Abracon",
+   "mpn": "ABS07-32.768KHZ-T",
+   "name": "32.768 kHz tuning-fork crystal, 12.5 pF, 3.2 x 1.5 mm",
+   "category": "Crystals",
+   "description": "Low-frequency watch crystal for RTC and low-power timers, +/-20 ppm, 12.5 pF load.",
+   "datasheetUrl": "https://abracon.com/Resonators/abs07.pdf",
+   "package": "SMD 3.2x1.5 mm",
+   "price": 1.0,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Abracon",
+   "mpn": "ASDMB-12.288MHZ-LC-T",
+   "name": "12.288 MHz MEMS oscillator, 1.8-3.3 V, 2.5 x 2.0 mm",
+   "category": "Crystals",
+   "description": "CMOS MEMS clock oscillator at 12.288 MHz for 48 kHz-family audio master clocks, +/-50 ppm.",
+   "datasheetUrl": "https://abracon.com/Oscillators/ASDMB.pdf",
+   "package": "SMD 2.5x2.0 mm",
+   "price": 2.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Diodes Inc",
+   "mpn": "AP2112K-3.3TRG1",
+   "name": "AP2112 3.3 V 600 mA LDO regulator, SOT-25",
+   "category": "Voltage Regulators",
+   "description": "Fixed 3.3 V low-dropout linear regulator, 600 mA output, enable pin, SOT-25 package. Common 3.3 V rail for USB-powered boards.",
+   "datasheetUrl": "https://www.diodes.com/assets/Datasheets/AP2112.pdf",
+   "package": "SOT-25",
+   "price": 0.7,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TLV75533PDBVR",
+   "name": "TLV755P 3.3 V 500 mA LDO regulator, SOT-23-5",
+   "category": "Voltage Regulators",
+   "description": "Fixed 3.3 V 500 mA low-dropout regulator with 25 uA quiescent current, active discharge and foldback current limit.",
+   "datasheetUrl": "https://www.ti.com/product/TLV755P",
+   "package": "SOT-23-5",
+   "price": 0.55,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Microchip",
+   "mpn": "MCP1700T-3302E/TT",
+   "name": "MCP1700 3.3 V 250 mA LDO regulator, 1.6 uA Iq, SOT-23",
+   "category": "Voltage Regulators",
+   "description": "Fixed 3.3 V low-dropout regulator with 1.6 uA quiescent current, 250 mA output. Suited to battery sensor nodes.",
+   "datasheetUrl": "https://www.microchip.com/en-us/product/MCP1700",
+   "package": "SOT-23-3",
+   "price": 0.55,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "LP5907MFX-3.3/NOPB",
+   "name": "LP5907 3.3 V 250 mA ultra-low-noise LDO, SOT-23-5",
+   "category": "Voltage Regulators",
+   "description": "Low-noise 6.5 uVrms 250 mA LDO with high PSRR, used to power audio converters, microphones and RF sections.",
+   "datasheetUrl": "https://www.ti.com/product/LP5907",
+   "package": "SOT-23-5",
+   "price": 0.75,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TPS63020DSJR",
+   "name": "TPS63020 buck-boost converter, 4 A switch, VSON-14",
+   "category": "Voltage Regulators",
+   "description": "High-efficiency buck-boost converter, 1.8-5.5 V input, adjustable output, keeps a 3.3 V rail regulated across a full Li-ion discharge.",
+   "datasheetUrl": "https://www.ti.com/product/TPS63020",
+   "package": "VSON-14",
+   "price": 4.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TPS61023DRLR",
+   "name": "TPS61023 3.7 A synchronous boost converter, SOT-563",
+   "category": "Voltage Regulators",
+   "description": "Boost converter from 0.5-5.5 V input with up to 3.7 A switch current, adjustable output. Generates 5 V from a single Li-ion cell.",
+   "datasheetUrl": "https://www.ti.com/product/TPS61023",
+   "package": "SOT-563",
+   "price": 0.95,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TPS54331DR",
+   "name": "TPS54331 28 V 3 A step-down converter, SOIC-8",
+   "category": "Voltage Regulators",
+   "description": "3.5-28 V input, 3 A non-synchronous buck converter with Eco-mode light-load efficiency. Steps a 12-24 V supply down to logic rails.",
+   "datasheetUrl": "https://www.ti.com/product/TPS54331",
+   "package": "SOIC-8",
+   "price": 3.1,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TPS563200DDCR",
+   "name": "TPS563200 17 V 3 A synchronous buck converter, SOT-23-6",
+   "category": "Voltage Regulators",
+   "description": "4.5-17 V input, 3 A synchronous step-down converter with D-CAP2 control in a SOT-23-6 package.",
+   "datasheetUrl": "https://www.ti.com/product/TPS563200",
+   "package": "SOT-23-6",
+   "price": 1.3,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TPS60403DBVR",
+   "name": "TPS60403 charge-pump voltage inverter, 60 mA, SOT-23-5",
+   "category": "Power Management",
+   "description": "Unregulated charge-pump inverter producing a negative rail from 1.6-5.5 V input, 60 mA output. Bipolar supply for op-amp audio stages.",
+   "datasheetUrl": "https://www.ti.com/product/TPS60403",
+   "package": "SOT-23-5",
+   "price": 1.7,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "L7805CV",
+   "name": "L7805 5 V 1.5 A linear regulator, TO-220",
+   "category": "Voltage Regulators",
+   "description": "Fixed 5 V positive linear regulator with thermal shutdown and current limiting, up to 35 V input.",
+   "datasheetUrl": "https://www.st.com/en/power-management/l78.html",
+   "package": "TO-220",
+   "price": 0.85,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Microchip",
+   "mpn": "MCP73831T-2ACI/OT",
+   "name": "MCP73831 single-cell Li-ion/LiPo charger, 500 mA, SOT-23-5",
+   "category": "Power Management",
+   "description": "Linear charge-management controller for one Li-ion or LiPo cell, 4.2 V regulation, programmable charge current up to 500 mA, status output.",
+   "datasheetUrl": "https://www.microchip.com/en-us/product/MCP73831",
+   "package": "SOT-23-5",
+   "price": 0.95,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "BQ24074RGTR",
+   "name": "BQ24074 1.5 A Li-ion charger with power-path, VQFN-16",
+   "category": "Power Management",
+   "description": "Single-cell linear charger with dynamic power-path management so the system runs from USB or solar input while the battery charges.",
+   "datasheetUrl": "https://www.ti.com/product/BQ24074",
+   "package": "VQFN-16",
+   "price": 4.3,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Analog Devices",
+   "mpn": "MAX17048G+T10",
+   "name": "MAX17048 single-cell Li-ion fuel gauge, ModelGauge, TDFN-8",
+   "category": "Power Management",
+   "description": "I2C fuel gauge reporting state of charge and voltage for one Li-ion cell without a sense resistor, 23 uA operating current.",
+   "datasheetUrl": "https://www.analog.com/en/products/max17048.html",
+   "package": "TDFN-8",
+   "price": 3.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Mean Well",
+   "mpn": "IRM-03-5",
+   "name": "IRM-03-5 3 W 5 V AC-DC encapsulated power module",
+   "category": "Power Management",
+   "description": "Board-mount 85-264 VAC input, 5 V 600 mA output AC-DC converter with class II isolation. Low-voltage supply for mains-powered controllers.",
+   "datasheetUrl": "https://www.meanwell.com/productPdf.aspx?i=345",
+   "package": "PCB mount encapsulated",
+   "price": 11.5,
+   "kind": "module"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "USBLC6-2SC6",
+   "name": "USBLC6-2 USB ESD protection array, SOT-23-6",
+   "category": "Circuit Protection",
+   "description": "Low-capacitance TVS array protecting two USB data lines and VBUS against ESD to IEC 61000-4-2 level 4.",
+   "datasheetUrl": "https://www.st.com/en/protections-and-emi-filters/usblc6-2.html",
+   "package": "SOT-23-6",
+   "price": 0.75,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Bourns",
+   "mpn": "MF-MSMF050-2",
+   "name": "MF-MSMF050 0.5 A resettable PTC fuse, 1812",
+   "category": "Circuit Protection",
+   "description": "Polymer PTC resettable fuse, 0.5 A hold, 15 V max, surface mount 1812. Input overcurrent protection.",
+   "datasheetUrl": "https://www.bourns.com/products/circuit-protection/resettable-fuses-pptc",
+   "package": "1812",
+   "price": 0.6,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Littelfuse",
+   "mpn": "SMBJ15A",
+   "name": "SMBJ15A 15 V 600 W unidirectional TVS diode, SMB",
+   "category": "Circuit Protection",
+   "description": "600 W peak transient voltage suppressor, 15 V standoff, for 12 V supply input protection.",
+   "datasheetUrl": "https://www.littelfuse.com/products/tvs-diodes/surface-mount/smbj.aspx",
+   "package": "DO-214AA (SMB)",
+   "price": 0.65,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Littelfuse",
+   "mpn": "0215002.MXP",
+   "name": "2 A 250 V slow-blow 5x20 mm cartridge fuse",
+   "category": "Circuit Protection",
+   "description": "Time-lag glass cartridge fuse, 2 A, 250 VAC, 5 x 20 mm. Mains input fusing.",
+   "datasheetUrl": "https://www.littelfuse.com/products/fuses/axial-radial-thru-hole-fuses/cartridge-fuses/5x20mm-fuses/215.aspx",
+   "package": "5x20 mm cartridge",
+   "price": 0.9,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Littelfuse",
+   "mpn": "V275LA20AP",
+   "name": "V275LA20AP 275 VAC metal-oxide varistor, 14 mm disc",
+   "category": "Circuit Protection",
+   "description": "Radial MOV rated 275 VAC continuous, 6.5 kA surge, for line-to-neutral surge suppression.",
+   "datasheetUrl": "https://www.littelfuse.com/products/varistors/radial-leaded-varistors/la-varistor-series.aspx",
+   "package": "Radial disc 14 mm",
+   "price": 0.85,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TPD4E05U06DQAR",
+   "name": "TPD4E05U06 4-channel ESD protection array, USON-10",
+   "category": "Circuit Protection",
+   "description": "Ultra-low capacitance 4-channel TVS array for high-speed data lines, +/-12 kV contact ESD.",
+   "datasheetUrl": "https://www.ti.com/product/TPD4E05U06",
+   "package": "USON-10",
+   "price": 0.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "onsemi",
+   "mpn": "MBR0520LT1G",
+   "name": "MBR0520L 20 V 0.5 A Schottky diode, SOD-123",
+   "category": "Diodes",
+   "description": "Low forward voltage Schottky rectifier for reverse-polarity protection and power ORing.",
+   "datasheetUrl": "https://www.onsemi.com/products/discrete-power-modules/schottky-diodes-schottky-barrier-diodes/mbr0520l",
+   "package": "SOD-123",
+   "price": 0.45,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "onsemi",
+   "mpn": "SS14",
+   "name": "SS14 40 V 1 A Schottky rectifier, SMA",
+   "category": "Diodes",
+   "description": "1 A, 40 V surface mount Schottky barrier rectifier for supply input and freewheel paths.",
+   "datasheetUrl": "https://www.onsemi.com/products/discrete-power-modules/schottky-diodes-schottky-barrier-diodes/ss14",
+   "package": "DO-214AC (SMA)",
+   "price": 0.45,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Nexperia",
+   "mpn": "1N4148W,115",
+   "name": "1N4148W 100 V 300 mA switching diode, SOD-123",
+   "category": "Diodes",
+   "description": "High-speed small-signal switching diode, 4 ns recovery. Used for clipping, flyback and logic steering.",
+   "datasheetUrl": "https://www.nexperia.com/products/diodes/switching-diodes/1N4148W.html",
+   "package": "SOD-123",
+   "price": 0.15,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Nexperia",
+   "mpn": "BAT54S,215",
+   "name": "BAT54S dual series Schottky diode, 30 V, SOT-23",
+   "category": "Diodes",
+   "description": "Dual series-connected Schottky diodes for input clamping and signal protection.",
+   "datasheetUrl": "https://www.nexperia.com/products/diodes/schottky-diodes-and-rectifiers/BAT54S.html",
+   "package": "SOT-23",
+   "price": 0.2,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Infineon",
+   "mpn": "IRLML6344TRPBF",
+   "name": "IRLML6344 30 V 5 A N-channel logic-level MOSFET, SOT-23",
+   "category": "Transistors",
+   "description": "Logic-level N-channel MOSFET, 29 mOhm at 4.5 V gate drive. Low-side switch for loads, heaters and relays.",
+   "datasheetUrl": "https://www.infineon.com/cms/en/product/power/mosfet/n-channel/irlml6344/",
+   "package": "SOT-23",
+   "price": 0.55,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Nexperia",
+   "mpn": "2N7002,215",
+   "name": "2N7002 60 V 300 mA N-channel MOSFET, SOT-23",
+   "category": "Transistors",
+   "description": "Small-signal N-channel MOSFET for level shifting and low-current switching.",
+   "datasheetUrl": "https://www.nexperia.com/products/mosfets/small-signal-mosfets/2N7002.html",
+   "package": "SOT-23",
+   "price": 0.2,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "onsemi",
+   "mpn": "MMBT3904LT1G",
+   "name": "MMBT3904 40 V 200 mA NPN transistor, SOT-23",
+   "category": "Transistors",
+   "description": "General-purpose small-signal NPN bipolar transistor for relay drivers and signal stages.",
+   "datasheetUrl": "https://www.onsemi.com/products/discrete-power-modules/general-purpose-and-low-vcesat-transistors/mmbt3904l",
+   "package": "SOT-23",
+   "price": 0.15,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "onsemi",
+   "mpn": "BSS138LT1G",
+   "name": "BSS138 50 V 200 mA N-channel MOSFET, SOT-23",
+   "category": "Transistors",
+   "description": "Logic-level small-signal MOSFET, commonly used for bidirectional I2C level shifting.",
+   "datasheetUrl": "https://www.onsemi.com/products/discrete-power-modules/mosfets/bss138l",
+   "package": "SOT-23",
+   "price": 0.25,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Lite-On",
+   "mpn": "LTV-817S",
+   "name": "LTV-817S phototransistor optocoupler, 5 kV, SMD-4",
+   "category": "Optoelectronics",
+   "description": "Single-channel phototransistor optocoupler with 5000 Vrms isolation, for isolated signal and zero-cross detection.",
+   "datasheetUrl": "https://optoelectronics.liteon.com/en-global/led/LED-Component/Detail/948",
+   "package": "SMD-4",
+   "price": 0.45,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "onsemi",
+   "mpn": "H11L1M",
+   "name": "H11L1M Schmitt-trigger output optocoupler, DIP-6",
+   "category": "Optoelectronics",
+   "description": "Optocoupler with Schmitt trigger logic output and 1 MHz switching, standard isolated input for MIDI DIN ports.",
+   "datasheetUrl": "https://www.onsemi.com/products/interfaces/optocouplers/high-speed-logic-output-optocouplers/h11l1m",
+   "package": "DIP-6",
+   "price": 1.3,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Broadcom",
+   "mpn": "6N138-000E",
+   "name": "6N138 high-gain Darlington optocoupler, DIP-8",
+   "category": "Optoelectronics",
+   "description": "Low-input-current split-Darlington optocoupler, 0.5 mA input, the classic receiver used in MIDI IN circuits.",
+   "datasheetUrl": "https://www.broadcom.com/products/optocouplers/industrial-plastic/digital-optocouplers/1mbd/6n138",
+   "package": "DIP-8",
+   "price": 2.1,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Vishay",
+   "mpn": "TSOP38238",
+   "name": "TSOP38238 38 kHz IR receiver module",
+   "category": "Optoelectronics",
+   "description": "Infrared remote-control receiver with integrated AGC and demodulator for 38 kHz carrier signals.",
+   "datasheetUrl": "https://www.vishay.com/en/product/82491/",
+   "package": "Through-hole 3-pin",
+   "price": 1.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Lite-On",
+   "mpn": "LTST-C191KGKT",
+   "name": "Green LED, 571 nm, 0603",
+   "category": "LEDs",
+   "description": "Green chip LED in a 0603 package for status indication, 20 mA max.",
+   "datasheetUrl": "https://optoelectronics.liteon.com/en-global/led/LED-Component/Detail/570",
+   "package": "0603",
+   "price": 0.3,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Lite-On",
+   "mpn": "LTST-C191KRKT",
+   "name": "Red LED, 631 nm, 0603",
+   "category": "LEDs",
+   "description": "Red chip LED in a 0603 package for power and fault indication, 20 mA max.",
+   "datasheetUrl": "https://optoelectronics.liteon.com/en-global/led/LED-Component/Detail/569",
+   "package": "0603",
+   "price": 0.3,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Lite-On",
+   "mpn": "LTST-C191KFKT",
+   "name": "Orange LED, 611 nm, 0603",
+   "category": "LEDs",
+   "description": "Orange chip LED in a 0603 package for activity indication, 20 mA max.",
+   "datasheetUrl": "https://optoelectronics.liteon.com/en-global/led/LED-Component/Detail/567",
+   "package": "0603",
+   "price": 0.3,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Kingbright",
+   "mpn": "WP7113ID",
+   "name": "5 mm red through-hole LED, 625 nm",
+   "category": "LEDs",
+   "description": "Standard 5 mm diffused red LED, used as a panel status indicator on pedals and enclosures.",
+   "datasheetUrl": "https://www.kingbrightusa.com/product.asp?catalog_name=LED&product=WP7113ID",
+   "package": "T-1 3/4 (5 mm)",
+   "price": 0.35,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "GCT",
+   "mpn": "USB4105-GF-A",
+   "name": "USB Type-C 2.0 receptacle, 16-pin, horizontal SMT",
+   "category": "Connectors",
+   "description": "USB-C receptacle supporting USB 2.0 data and up to 5 A, horizontal mount with through-hole shell stakes.",
+   "datasheetUrl": "https://gct.co/connector/usb4105",
+   "package": "SMD/THT receptacle",
+   "price": 1.2,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "JST",
+   "mpn": "S2B-PH-K-S(LF)(SN)",
+   "name": "JST PH 2-pin 2.0 mm right-angle header",
+   "category": "Connectors",
+   "description": "2-position 2.0 mm pitch PH series side-entry header, standard LiPo battery connector.",
+   "datasheetUrl": "https://www.jst-mfg.com/product/index.php?series=199",
+   "package": "THT right-angle",
+   "price": 0.25,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "JST",
+   "mpn": "B4B-PH-K-S(LF)(SN)",
+   "name": "JST PH 4-pin 2.0 mm vertical header",
+   "category": "Connectors",
+   "description": "4-position 2.0 mm pitch PH series top-entry header for sensor and probe cables.",
+   "datasheetUrl": "https://www.jst-mfg.com/product/index.php?series=199",
+   "package": "THT vertical",
+   "price": 0.25,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "JST",
+   "mpn": "SM04B-SRSS-TB(LF)(SN)",
+   "name": "JST SH 4-pin 1.0 mm right-angle header (Qwiic/STEMMA QT)",
+   "category": "Connectors",
+   "description": "4-position 1.0 mm pitch SH series side-entry header used for Qwiic and STEMMA QT I2C chains.",
+   "datasheetUrl": "https://www.jst-mfg.com/product/index.php?series=231",
+   "package": "SMD right-angle",
+   "price": 0.55,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Sullins Connector Solutions",
+   "mpn": "PRPC040SAAN-RC",
+   "name": "40-pin 2.54 mm breakaway male header, single row",
+   "category": "Connectors",
+   "description": "Single-row 0.1 inch pitch breakaway pin header, 40 positions, gold flash, for debug and expansion headers.",
+   "datasheetUrl": "https://www.sullinscorp.com/",
+   "package": "THT 2.54 mm",
+   "price": 1.1,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Hirose",
+   "mpn": "DM3AT-SF-PEJM5",
+   "name": "microSD card connector, push-push, SMT",
+   "category": "Connectors",
+   "description": "Hinge-free push-push microSD socket with card-detect switch, low profile surface mount.",
+   "datasheetUrl": "https://www.hirose.com/product/series/DM3",
+   "package": "SMD push-push",
+   "price": 2.6,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Hirose",
+   "mpn": "U.FL-R-SMT-1(10)",
+   "name": "U.FL coaxial receptacle, 50 Ohm, SMT",
+   "category": "Connectors",
+   "description": "Ultra-miniature 50 Ohm RF receptacle for external antenna pigtails up to 6 GHz.",
+   "datasheetUrl": "https://www.hirose.com/product/series/U.FL",
+   "package": "SMD",
+   "price": 0.75,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Molex",
+   "mpn": "0732511150",
+   "name": "SMA jack, 50 Ohm, PCB edge mount",
+   "category": "Connectors",
+   "description": "Straight SMA female jack for edge launch onto a 1.6 mm board, 50 Ohm, for sub-GHz and GNSS antennas.",
+   "datasheetUrl": "https://www.molex.com/en-us/products/part-detail/732511150",
+   "package": "Edge mount",
+   "price": 4.3,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Wurth Elektronik",
+   "mpn": "691137710002",
+   "name": "2-pole 5.08 mm screw terminal block",
+   "category": "Connectors",
+   "description": "WR-TBL 2-position PCB terminal block, 5.08 mm pitch, 16 A, rising cage clamp for power and probe wiring.",
+   "datasheetUrl": "https://www.we-online.com/en/components/products/WR-TBL",
+   "package": "THT 5.08 mm",
+   "price": 0.9,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Wurth Elektronik",
+   "mpn": "691137710003",
+   "name": "3-pole 5.08 mm screw terminal block",
+   "category": "Connectors",
+   "description": "WR-TBL 3-position PCB terminal block, 5.08 mm pitch, 16 A, for mains and load wiring.",
+   "datasheetUrl": "https://www.we-online.com/en/components/products/WR-TBL",
+   "package": "THT 5.08 mm",
+   "price": 1.2,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Keystone Electronics",
+   "mpn": "3034",
+   "name": "CR2032 coin cell holder, SMT",
+   "category": "Connectors",
+   "description": "Surface-mount retainer for 20 mm coin cells, nickel-plated contacts. RTC backup and beacon power.",
+   "datasheetUrl": "https://www.keyelco.com/product.cfm/product_id/798",
+   "package": "SMD",
+   "price": 0.95,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "CUI Devices",
+   "mpn": "SJ-3523-SMT-TR",
+   "name": "3.5 mm stereo audio jack, 3-conductor, SMT",
+   "category": "Connectors",
+   "description": "Surface-mount 3.5 mm TRS jack with switch contacts for headphones and line I/O.",
+   "datasheetUrl": "https://www.cuidevices.com/product/audio/connectors/audio-jacks/sj-352x-smt-series",
+   "package": "SMD",
+   "price": 1.3,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "CUI Devices",
+   "mpn": "PJ-102AH",
+   "name": "DC barrel power jack, 2.1 mm, 2.5 A",
+   "category": "Connectors",
+   "description": "Through-hole barrel jack for 2.1 mm center-pin plugs, 24 V 2.5 A, the standard 9 V pedal and audio supply input.",
+   "datasheetUrl": "https://www.cuidevices.com/product/interconnect/connectors/dc-power-connectors/jacks/pj-102ah",
+   "package": "THT",
+   "price": 0.95,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "CUI Devices",
+   "mpn": "SDS-50J",
+   "name": "5-pin 180 degree DIN socket, PCB mount",
+   "category": "Connectors",
+   "description": "Right-angle 5-pin DIN socket with shield, standard MIDI IN/OUT connector.",
+   "datasheetUrl": "https://www.cuidevices.com/product/interconnect/connectors/circular-connectors/din-connectors/sds-50j",
+   "package": "THT right-angle",
+   "price": 1.7,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Neutrik",
+   "mpn": "NMJ6HCD2",
+   "name": "1/4 inch mono jack, switched, horizontal PCB",
+   "category": "Connectors",
+   "description": "6.35 mm 2-pole mono phone jack with normalling switch, horizontal PCB mount, for instrument inputs and outputs.",
+   "datasheetUrl": "https://www.neutrik.com/en/product/nmj6hcd2",
+   "package": "THT horizontal",
+   "price": 4.8,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Neutrik",
+   "mpn": "NCJ6FA-H",
+   "name": "combo XLR / 1/4 inch jack, horizontal PCB",
+   "category": "Connectors",
+   "description": "Combination female XLR and 6.35 mm stereo jack receptacle, horizontal PCB mount, for mic and line inputs.",
+   "datasheetUrl": "https://www.neutrik.com/en/product/ncj6fa-h",
+   "package": "THT horizontal",
+   "price": 7.9,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Neutrik",
+   "mpn": "NC3FAH2",
+   "name": "3-pole female XLR receptacle, horizontal PCB",
+   "category": "Connectors",
+   "description": "Female 3-pin XLR chassis receptacle with latch, horizontal PCB mount, for balanced microphone inputs.",
+   "datasheetUrl": "https://www.neutrik.com/en/product/nc3fah2",
+   "package": "THT horizontal",
+   "price": 5.6,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "Molex",
+   "mpn": "1050170001",
+   "name": "micro-USB Type-B receptacle, bottom mount SMT",
+   "category": "Connectors",
+   "description": "Micro-USB 2.0 receptacle with through-hole shell pegs for mechanical strength.",
+   "datasheetUrl": "https://www.molex.com/en-us/products/part-detail/1050170001",
+   "package": "SMD",
+   "price": 0.8,
+   "kind": "connector"
+  },
+  {
+   "manufacturer": "C&K",
+   "mpn": "PTS645SM43SMTR92 LFS",
+   "name": "6 x 6 mm tactile switch, 160 gf, SMT",
+   "category": "Switches",
+   "description": "Surface-mount momentary tactile switch, 4.3 mm height, 160 gf actuation, for reset and user buttons.",
+   "datasheetUrl": "https://www.ckswitches.com/products/switches/product-details/Tactile/PTS645/",
+   "package": "SMD 6x6 mm",
+   "price": 0.3,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "E-Switch",
+   "mpn": "TL3342F160QG",
+   "name": "5.2 x 5.2 mm tactile switch, 160 gf, SMT",
+   "category": "Switches",
+   "description": "Low-profile surface-mount tactile switch, 160 gf, for compact user interfaces.",
+   "datasheetUrl": "https://www.e-switch.com/product-catalog/tactile/product-lines/tl3342-series-low-profile-smt-tact-switch",
+   "package": "SMD 5.2x5.2 mm",
+   "price": 0.35,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "Bourns",
+   "mpn": "PEC11R-4215F-S0024",
+   "name": "PEC11R 12 mm rotary encoder, 24 pulses, push switch",
+   "category": "Switches",
+   "description": "Incremental rotary encoder with 24 detents, 24 pulses per revolution and integrated push switch, 15 mm flatted shaft.",
+   "datasheetUrl": "https://www.bourns.com/products/encoders/contacting-encoders/product/PEC11R",
+   "package": "THT",
+   "price": 2.4,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "Bourns",
+   "mpn": "PTV09A-4020F-B103",
+   "name": "10 kOhm linear 9 mm rotary potentiometer, PCB",
+   "category": "Resistors",
+   "description": "9 mm carbon potentiometer, 10 kOhm linear taper, 20 mm flatted shaft, vertical PCB mount for control knobs.",
+   "datasheetUrl": "https://www.bourns.com/products/potentiometers/rotary-potentiometers-panel-control/product/PTV09",
+   "package": "THT 9 mm",
+   "price": 1.2,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "Bourns",
+   "mpn": "PTV09A-4020F-A104",
+   "name": "100 kOhm audio-taper 9 mm rotary potentiometer, PCB",
+   "category": "Resistors",
+   "description": "9 mm carbon potentiometer, 100 kOhm logarithmic taper, 20 mm flatted shaft, for volume and gain controls.",
+   "datasheetUrl": "https://www.bourns.com/products/potentiometers/rotary-potentiometers-panel-control/product/PTV09",
+   "package": "THT 9 mm",
+   "price": 1.2,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "Bourns",
+   "mpn": "PTV09A-4020F-B104",
+   "name": "100 kOhm linear 9 mm rotary potentiometer, PCB",
+   "category": "Resistors",
+   "description": "9 mm carbon potentiometer, 100 kOhm linear taper, 20 mm flatted shaft, for tone and parameter controls.",
+   "datasheetUrl": "https://www.bourns.com/products/potentiometers/rotary-potentiometers-panel-control/product/PTV09",
+   "package": "THT 9 mm",
+   "price": 1.2,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "Bourns",
+   "mpn": "PTA4543-2015DPB103",
+   "name": "10 kOhm linear 45 mm slide potentiometer",
+   "category": "Resistors",
+   "description": "Single-gang slide potentiometer, 45 mm travel, 10 kOhm linear, dust cover, for faders and mixers.",
+   "datasheetUrl": "https://www.bourns.com/products/potentiometers/slide-potentiometers/product/PTA",
+   "package": "THT 45 mm travel",
+   "price": 3.6,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "Omron",
+   "mpn": "G5LE-1 DC5",
+   "name": "G5LE 5 V SPDT power relay, 10 A",
+   "category": "Relays",
+   "description": "Cubic PCB power relay, SPDT, 5 VDC coil, contacts rated 10 A at 250 VAC, for switching mains loads.",
+   "datasheetUrl": "https://components.omron.com/us-en/products/relays/G5LE",
+   "package": "THT",
+   "price": 2.3,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "Panasonic",
+   "mpn": "TQ2-5V",
+   "name": "TQ2 5 V DPDT signal relay, 2 A",
+   "category": "Relays",
+   "description": "Compact 2 Form C signal relay with 5 VDC coil and gold-clad contacts, used for silent audio true bypass switching.",
+   "datasheetUrl": "https://industrial.panasonic.com/ww/products/relays-contactors/mechanical-signal-relays/tq",
+   "package": "THT DIP",
+   "price": 4.8,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "TDK",
+   "mpn": "PS1240P02BT",
+   "name": "PS1240 piezoelectric buzzer, 4 kHz, 12 mm",
+   "category": "Audio ICs",
+   "description": "Externally driven piezo sounder, 4 kHz resonance, 3-30 V, for alarm and feedback tones.",
+   "datasheetUrl": "https://product.tdk.com/en/search/sw_piezo/sw_piezo/piezo-buzzer/info?part_no=PS1240P02BT",
+   "package": "THT 12 mm",
+   "price": 0.95,
+   "kind": "electromech"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "SN65HVD72DR",
+   "name": "SN65HVD72 3.3 V half-duplex RS-485 transceiver, SOIC-8",
+   "category": "Interface ICs",
+   "description": "3.3 V RS-485 transceiver, 250 kbps, 1/8 unit load, IEC ESD protection, for long sensor buses and Modbus.",
+   "datasheetUrl": "https://www.ti.com/product/SN65HVD72",
+   "package": "SOIC-8",
+   "price": 2.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TCA9548APWR",
+   "name": "TCA9548A 8-channel I2C switch with reset, TSSOP-24",
+   "category": "Interface ICs",
+   "description": "Eight-channel I2C multiplexer allowing several sensors with the same address on one bus, 1.65-5.5 V.",
+   "datasheetUrl": "https://www.ti.com/product/TCA9548A",
+   "package": "TSSOP-24",
+   "price": 2.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TXS0102DCUR",
+   "name": "TXS0102 2-bit bidirectional level translator, VSSOP-8",
+   "category": "Interface ICs",
+   "description": "Auto-direction voltage-level translator for open-drain and push-pull lines, 1.65-5.5 V.",
+   "datasheetUrl": "https://www.ti.com/product/TXS0102",
+   "package": "VSSOP-8",
+   "price": 0.95,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Silicon Labs",
+   "mpn": "CP2102N-A02-GQFN28R",
+   "name": "CP2102N USB to UART bridge, QFN-28",
+   "category": "Interface ICs",
+   "description": "USB 2.0 full-speed to UART bridge with integrated oscillator and EEPROM, up to 3 Mbps.",
+   "datasheetUrl": "https://www.silabs.com/interface/usb-bridges/usbxpress/device.cp2102n-gqfn28",
+   "package": "QFN-28",
+   "price": 4.7,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "SN74HC595PWR",
+   "name": "SN74HC595 8-bit shift register with output latches, TSSOP-16",
+   "category": "Logic ICs",
+   "description": "Serial-in parallel-out shift register with storage register and 3-state outputs, for driving LED rows.",
+   "datasheetUrl": "https://www.ti.com/product/SN74HC595",
+   "package": "TSSOP-16",
+   "price": 0.55,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "CD74HC4067M96",
+   "name": "CD74HC4067 16-channel analog multiplexer, SOIC-24",
+   "category": "Logic ICs",
+   "description": "High-speed CMOS 16:1 analog multiplexer/demultiplexer for scanning potentiometers and faders into one ADC pin.",
+   "datasheetUrl": "https://www.ti.com/product/CD74HC4067",
+   "package": "SOIC-24",
+   "price": 1.1,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Bosch",
+   "mpn": "BME280",
+   "name": "BME280 humidity, pressure and temperature sensor, LGA-8",
+   "category": "Sensors",
+   "description": "Combined digital humidity, barometric pressure and temperature sensor with I2C and SPI.",
+   "datasheetUrl": "https://www.bosch-sensortec.com/products/environmental-sensors/humidity-sensors-bme280/",
+   "package": "LGA-8 2.5x2.5 mm",
+   "price": 7.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Bosch",
+   "mpn": "BME688",
+   "name": "BME688 gas, humidity, pressure and temperature sensor with AI",
+   "category": "Sensors",
+   "description": "Four-in-one environmental sensor with a heated metal-oxide gas sensor for VOC and air-quality scanning, I2C/SPI.",
+   "datasheetUrl": "https://www.bosch-sensortec.com/products/environmental-sensors/gas-sensors/bme688/",
+   "package": "LGA-8 3x3 mm",
+   "price": 17.5,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Bosch",
+   "mpn": "BMP390",
+   "name": "BMP390 high-accuracy barometric pressure sensor, LGA-10",
+   "category": "Sensors",
+   "description": "Digital pressure sensor with +/-3 Pa relative accuracy and FIFO, for altitude and weather logging.",
+   "datasheetUrl": "https://www.bosch-sensortec.com/products/environmental-sensors/pressure-sensors/bmp390/",
+   "package": "LGA-10 2x2 mm",
+   "price": 5.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Bosch",
+   "mpn": "BMI270",
+   "name": "BMI270 6-axis IMU, accelerometer + gyroscope, LGA-14",
+   "category": "Sensors",
+   "description": "Ultra-low-power 6-axis inertial measurement unit with gesture and activity recognition, I2C/SPI.",
+   "datasheetUrl": "https://www.bosch-sensortec.com/products/motion-sensors/imus/bmi270/",
+   "package": "LGA-14 2.5x3 mm",
+   "price": 4.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "TDK",
+   "mpn": "ICM-42688-P",
+   "name": "ICM-42688-P 6-axis IMU, LGA-14",
+   "category": "Sensors",
+   "description": "High-precision 6-axis MEMS accelerometer and gyroscope with low noise and SPI/I2C interfaces.",
+   "datasheetUrl": "https://invensense.tdk.com/products/motion-tracking/6-axis/icm-42688-p/",
+   "package": "LGA-14 2.5x3 mm",
+   "price": 9.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Sensirion",
+   "mpn": "SCD41-D-R2",
+   "name": "SCD41 photoacoustic CO2 sensor, 400-5000 ppm, I2C",
+   "category": "Sensors",
+   "description": "Miniature photoacoustic NDIR CO2 sensor with on-board temperature and humidity compensation, I2C, 2.4-5.5 V.",
+   "datasheetUrl": "https://sensirion.com/products/catalog/SCD41",
+   "package": "SMD 10.1x10.1 mm",
+   "price": 62.0,
+   "kind": "module"
+  },
+  {
+   "manufacturer": "Sensirion",
+   "mpn": "SPS30",
+   "name": "SPS30 particulate matter sensor, PM1.0 to PM10",
+   "category": "Sensors",
+   "description": "Laser-scattering particulate matter sensor reporting PM1.0, PM2.5, PM4 and PM10 mass concentration over I2C or UART.",
+   "datasheetUrl": "https://sensirion.com/products/catalog/SPS30",
+   "package": "Module 41x41x12 mm",
+   "price": 58.0,
+   "kind": "module"
+  },
+  {
+   "manufacturer": "Sensirion",
+   "mpn": "SHT40-AD1B-R2",
+   "name": "SHT40 humidity and temperature sensor, +/-1.8% RH, DFN-4",
+   "category": "Sensors",
+   "description": "Fourth-generation digital humidity and temperature sensor, +/-0.2 C, I2C, 0.4 uA idle current.",
+   "datasheetUrl": "https://sensirion.com/products/catalog/SHT40",
+   "package": "DFN-4 1.5x1.5 mm",
+   "price": 3.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Sensirion",
+   "mpn": "SHT45-AD1B-R2",
+   "name": "SHT45 high-accuracy humidity and temperature sensor, DFN-4",
+   "category": "Sensors",
+   "description": "Digital humidity and temperature sensor, +/-1.0% RH and +/-0.1 C, I2C, for reference-grade climate logging.",
+   "datasheetUrl": "https://sensirion.com/products/catalog/SHT45",
+   "package": "DFN-4 1.5x1.5 mm",
+   "price": 7.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Sensirion",
+   "mpn": "SGP41-D-R4",
+   "name": "SGP41 VOC and NOx gas sensor, I2C, DFN-6",
+   "category": "Sensors",
+   "description": "Metal-oxide gas sensor delivering VOC and NOx index signals through Sensirion's gas index algorithm, I2C.",
+   "datasheetUrl": "https://sensirion.com/products/catalog/SGP41",
+   "package": "DFN-6 2.44x2.44 mm",
+   "price": 11.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Sensirion",
+   "mpn": "SDP810-500PA",
+   "name": "SDP810 differential pressure sensor, +/-500 Pa, I2C",
+   "category": "Sensors",
+   "description": "Thermal differential pressure sensor with tube ports, +/-500 Pa range, temperature compensated, for airflow and filter monitoring.",
+   "datasheetUrl": "https://sensirion.com/products/catalog/SDP810-500Pa",
+   "package": "Module with ports",
+   "price": 48.0,
+   "kind": "module"
+  },
+  {
+   "manufacturer": "Figaro",
+   "mpn": "TGS2600-B00",
+   "name": "TGS2600 air contaminant gas sensor",
+   "category": "Sensors",
+   "description": "Heated tin-oxide sensor responsive to hydrogen, carbon monoxide and cooking odours, 5 V heater, analog output.",
+   "datasheetUrl": "https://www.figaro.co.jp/en/product/entry/tgs2600.html",
+   "package": "TO-5 metal can",
+   "price": 17.0,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Amphenol SGX Sensortech",
+   "mpn": "MICS-6814",
+   "name": "MiCS-6814 three-channel MOS gas sensor, CO / NO2 / NH3",
+   "category": "Sensors",
+   "description": "Metal-oxide sensor with three independent elements for reducing gases, oxidizing gases and ammonia.",
+   "datasheetUrl": "https://www.sgxsensortech.com/",
+   "package": "SMD 5x7 mm",
+   "price": 22.0,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Analog Devices",
+   "mpn": "MAX31855KASA+T",
+   "name": "MAX31855 K-type thermocouple-to-digital converter, SOIC-8",
+   "category": "Sensors",
+   "description": "Cold-junction compensated K-type thermocouple converter, 14-bit 0.25 C resolution, SPI read-only output.",
+   "datasheetUrl": "https://www.analog.com/en/products/max31855.html",
+   "package": "SOIC-8",
+   "price": 8.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Analog Devices",
+   "mpn": "MAX31856MUD+T",
+   "name": "MAX31856 precision multi-type thermocouple converter, TSSOP-14",
+   "category": "Sensors",
+   "description": "19-bit thermocouple-to-digital converter supporting K, J, N, R, S, T, E and B types with fault detection and 50/60 Hz rejection.",
+   "datasheetUrl": "https://www.analog.com/en/products/max31856.html",
+   "package": "TSSOP-14",
+   "price": 11.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Analog Devices",
+   "mpn": "MAX31865ATP+T",
+   "name": "MAX31865 RTD-to-digital converter for PT100/PT1000, TQFN-20",
+   "category": "Sensors",
+   "description": "15-bit resistance-to-digital converter for 2, 3 or 4-wire platinum RTDs with fault detection, SPI.",
+   "datasheetUrl": "https://www.analog.com/en/products/max31865.html",
+   "package": "TQFN-20",
+   "price": 10.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Avia Semiconductor",
+   "mpn": "HX711",
+   "name": "HX711 24-bit ADC for weigh scales, SOP-16",
+   "category": "Data Converters",
+   "description": "24-bit sigma-delta ADC with programmable gain amplifier of 32-128 designed for bridge load cells, simple two-wire interface.",
+   "datasheetUrl": "https://www.aviaic.com/",
+   "package": "SOP-16",
+   "price": 1.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "ADS1232IPWR",
+   "name": "ADS1232 24-bit low-noise ADC for bridge sensors, TSSOP-24",
+   "category": "Data Converters",
+   "description": "24-bit delta-sigma ADC with PGA up to 128, onboard oscillator and 10/80 SPS rates for weigh scales.",
+   "datasheetUrl": "https://www.ti.com/product/ADS1232",
+   "package": "TSSOP-24",
+   "price": 10.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "ADS1115IDGSR",
+   "name": "ADS1115 16-bit 4-channel ADC with PGA, I2C, VSSOP-10",
+   "category": "Data Converters",
+   "description": "16-bit delta-sigma ADC, 860 SPS, internal reference, programmable gain and comparator, I2C.",
+   "datasheetUrl": "https://www.ti.com/product/ADS1115",
+   "package": "VSSOP-10",
+   "price": 6.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "ADS1220IPWR",
+   "name": "ADS1220 24-bit 4-channel low-power ADC, SPI, TSSOP-16",
+   "category": "Data Converters",
+   "description": "24-bit delta-sigma ADC with PGA, excitation current sources and 50/60 Hz rejection for RTD, thermocouple and bridge sensors.",
+   "datasheetUrl": "https://www.ti.com/product/ADS1220",
+   "package": "TSSOP-16",
+   "price": 7.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "INA219AIDCNR",
+   "name": "INA219 26 V current and power monitor, I2C, SOT-23-8",
+   "category": "Sensors",
+   "description": "High-side current shunt and power monitor with 12-bit ADC reporting bus voltage, current and power over I2C.",
+   "datasheetUrl": "https://www.ti.com/product/INA219",
+   "package": "SOT-23-8",
+   "price": 3.3,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "INA226AIDGSR",
+   "name": "INA226 36 V 16-bit current and power monitor, VSSOP-10",
+   "category": "Sensors",
+   "description": "High- or low-side current, voltage and power monitor with 16-bit ADC, alert pin and I2C interface.",
+   "datasheetUrl": "https://www.ti.com/product/INA226",
+   "package": "VSSOP-10",
+   "price": 4.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "INA228AIDGSR",
+   "name": "INA228 85 V 20-bit power and energy monitor, VSSOP-10",
+   "category": "Sensors",
+   "description": "Ultra-precise 20-bit current, voltage, power, energy and charge monitor with I2C, for battery and supply profiling.",
+   "datasheetUrl": "https://www.ti.com/product/INA228",
+   "package": "VSSOP-10",
+   "price": 8.3,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Allegro MicroSystems",
+   "mpn": "ACS723LLCTR-20AB-T",
+   "name": "ACS723 +/-20 A isolated Hall-effect current sensor, SOIC-8",
+   "category": "Sensors",
+   "description": "Galvanically isolated Hall current sensor with 0.65 mOhm conductor, 100 mV/A analog output and 80 kHz bandwidth.",
+   "datasheetUrl": "https://www.allegromicro.com/en/products/sense/current-sensor-ics/zero-to-fifty-amp-integrated-conductor-sensor-ics/acs723",
+   "package": "SOIC-8",
+   "price": 6.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Vishay",
+   "mpn": "WSL2512R0100FEA",
+   "name": "10 mOhm 1% 1 W current-sense resistor, 2512",
+   "category": "Resistors",
+   "description": "Metal-strip current-sensing resistor, 0.01 Ohm, 1%, 1 W, low TCR, for shunt-based current measurement.",
+   "datasheetUrl": "https://www.vishay.com/en/product/30100/",
+   "package": "2512",
+   "price": 1.3,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Analog Devices",
+   "mpn": "ADE7953ACPZ",
+   "name": "ADE7953 single-phase energy metering IC, LFCSP-28",
+   "category": "Data Converters",
+   "description": "Single-phase energy metering front end measuring active, reactive and apparent energy plus RMS voltage and current, SPI/I2C/UART.",
+   "datasheetUrl": "https://www.analog.com/en/products/ade7953.html",
+   "package": "LFCSP-28",
+   "price": 8.7,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "LIS2MDLTR",
+   "name": "LIS2MDL 3-axis digital magnetometer, LGA-12",
+   "category": "Sensors",
+   "description": "Ultra-low-power +/-50 gauss magnetometer with 16-bit output and I2C/SPI, for compass headings.",
+   "datasheetUrl": "https://www.st.com/en/mems-and-sensors/lis2mdl.html",
+   "package": "LGA-12 2x2 mm",
+   "price": 2.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Memsic",
+   "mpn": "MMC5983MA",
+   "name": "MMC5983MA 3-axis AMR magnetometer, 18-bit, LGA-16",
+   "category": "Sensors",
+   "description": "High-accuracy anisotropic magnetoresistive magnetometer, 0.4 mG noise, set/reset degaussing, I2C/SPI.",
+   "datasheetUrl": "https://www.memsic.com/magnetometer-5",
+   "package": "LGA-16 3x3 mm",
+   "price": 7.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "LSM6DSOXTR",
+   "name": "LSM6DSOX 6-axis IMU with machine-learning core, LGA-14",
+   "category": "Sensors",
+   "description": "Accelerometer and gyroscope with finite-state machine and ML core for always-on motion classification, I2C/SPI.",
+   "datasheetUrl": "https://www.st.com/en/mems-and-sensors/lsm6dsox.html",
+   "package": "LGA-14 2.5x3 mm",
+   "price": 4.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "IIS3DWBTR",
+   "name": "IIS3DWB wideband 3-axis vibration sensor, 6 kHz, LGA-14",
+   "category": "Sensors",
+   "description": "Industrial accelerometer with flat frequency response to 6 kHz and 26.7 kHz output rate for vibration monitoring, SPI.",
+   "datasheetUrl": "https://www.st.com/en/mems-and-sensors/iis3dwb.html",
+   "package": "LGA-14 2.5x3 mm",
+   "price": 14.5,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Analog Devices",
+   "mpn": "ADXL345BCCZ-RL7",
+   "name": "ADXL345 3-axis digital accelerometer, +/-16 g, LGA-14",
+   "category": "Sensors",
+   "description": "Low-power 13-bit accelerometer with tap, activity and free-fall detection, I2C/SPI.",
+   "datasheetUrl": "https://www.analog.com/en/products/adxl345.html",
+   "package": "LGA-14 3x5 mm",
+   "price": 7.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "ams OSRAM",
+   "mpn": "TCS34725FN",
+   "name": "TCS34725 RGB colour light sensor with IR filter, DFN-6",
+   "category": "Sensors",
+   "description": "Colour light-to-digital converter with red, green, blue and clear photodiodes, IR blocking filter and I2C.",
+   "datasheetUrl": "https://ams-osram.com/products/sensor-solutions/ambient-light-color-spectral-proximity-sensors/ams-tcs3472-color-sensor",
+   "package": "DFN-6 2x2.4 mm",
+   "price": 3.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "ams OSRAM",
+   "mpn": "AS7341-DLGT",
+   "name": "AS7341 11-channel spectral sensor, OLGA-8",
+   "category": "Sensors",
+   "description": "Multi-channel spectral sensor covering 350-1000 nm with eight visible channels, NIR, clear and flicker detection, I2C.",
+   "datasheetUrl": "https://ams-osram.com/products/sensor-solutions/ambient-light-color-spectral-proximity-sensors/ams-as7341-11-channel-multi-spectral-digital-sensor",
+   "package": "OLGA-8 3.1x2 mm",
+   "price": 9.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Vishay",
+   "mpn": "VEML7700-TT",
+   "name": "VEML7700 high-accuracy ambient light sensor, 16-bit, I2C",
+   "category": "Sensors",
+   "description": "Ambient light sensor with photopic response, 0-120 klx range and 16-bit resolution over I2C.",
+   "datasheetUrl": "https://www.vishay.com/en/product/84286/",
+   "package": "SMD 6.8x2.35 mm",
+   "price": 2.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Lite-On",
+   "mpn": "LTR-390UV-01",
+   "name": "LTR-390UV UV and ambient light sensor, I2C",
+   "category": "Sensors",
+   "description": "Integrated UVA and ambient light sensor with 20-bit resolution, for UV index measurement.",
+   "datasheetUrl": "https://optoelectronics.liteon.com/",
+   "package": "SMD 2x2 mm",
+   "price": 2.7,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "ams OSRAM",
+   "mpn": "AS3935",
+   "name": "AS3935 Franklin lightning sensor IC, MLPQ-16",
+   "category": "Sensors",
+   "description": "Programmable lightning detector estimating storm distance up to 40 km with disturber rejection, I2C/SPI.",
+   "datasheetUrl": "https://ams-osram.com/products/sensor-solutions/ams-as3935-franklin-lightning-sensor",
+   "package": "MLPQ-16 4x4 mm",
+   "price": 6.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Melexis",
+   "mpn": "MLX90614ESF-BAA-000-TU",
+   "name": "MLX90614 infrared non-contact thermometer, TO-39",
+   "category": "Sensors",
+   "description": "Factory-calibrated IR thermometer with 0.02 C resolution and SMBus/PWM output, 90 degree field of view.",
+   "datasheetUrl": "https://www.melexis.com/en/product/MLX90614/",
+   "package": "TO-39",
+   "price": 22.0,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Melexis",
+   "mpn": "MLX90640ESF-BAA-000-TU",
+   "name": "MLX90640 32x24 thermal imaging array, 110 degree FOV, TO-39",
+   "category": "Sensors",
+   "description": "Factory-calibrated 768-pixel far-infrared thermal sensor array, -40 to 300 C, I2C, up to 64 Hz refresh.",
+   "datasheetUrl": "https://www.melexis.com/en/product/MLX90640/",
+   "package": "TO-39",
+   "price": 78.0,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "STMicroelectronics",
+   "mpn": "VL53L1CXV0FY/1",
+   "name": "VL53L1X time-of-flight ranging sensor, up to 4 m",
+   "category": "Sensors",
+   "description": "Laser time-of-flight distance sensor with programmable region of interest, up to 400 cm, I2C.",
+   "datasheetUrl": "https://www.st.com/en/imaging-and-photonics-solutions/vl53l1x.html",
+   "package": "Optical LGA-12",
+   "price": 6.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "PGA460TPWR",
+   "name": "PGA460 ultrasonic signal processor and transducer driver, TSSOP-16",
+   "category": "Sensors",
+   "description": "Ultrasonic sensor front end with transformer driver, low-noise receiver, DSP echo processing and UART interface.",
+   "datasheetUrl": "https://www.ti.com/product/PGA460",
+   "package": "TSSOP-16",
+   "price": 9.5,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Murata",
+   "mpn": "MA58MF14-7N",
+   "name": "MA58MF14-7N 58 kHz waterproof ultrasonic transducer",
+   "category": "Sensors",
+   "description": "Enclosed transmit/receive ultrasonic transducer, 58 kHz, drip-proof, for outdoor and tank level ranging.",
+   "datasheetUrl": "https://www.murata.com/en-us/products/sensor/ultrasonic",
+   "package": "Aluminium case 14 mm",
+   "price": 24.0,
+   "kind": "discrete"
+  },
+  {
+   "manufacturer": "Murata",
+   "mpn": "NCP18XH103F03RB",
+   "name": "10 kOhm NTC thermistor, B=3380 K, 0603",
+   "category": "Sensors",
+   "description": "Chip NTC thermistor, 10 kOhm at 25 C, 1% tolerance, for board and probe temperature sensing.",
+   "datasheetUrl": "https://www.murata.com/en-us/products/thermistor/ntc",
+   "package": "0603",
+   "price": 0.2,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Panasonic",
+   "mpn": "EKMC1601111",
+   "name": "EKMC1601111 PIR motion sensor, 12 m, digital output",
+   "category": "Sensors",
+   "description": "Pyroelectric motion sensor with Fresnel lens, 12 m detection range, 170 uA, digital output.",
+   "datasheetUrl": "https://industrial.panasonic.com/ww/products/sensors/human-detection-sensors/pir-motion-sensors",
+   "package": "TO-5 with lens",
+   "price": 17.5,
+   "kind": "module"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "DRV5032FADBZR",
+   "name": "DRV5032 ultra-low-power Hall-effect switch, SOT-23",
+   "category": "Sensors",
+   "description": "Omnipolar digital Hall switch with 0.54 uA average current, for door, lid and flow-meter detection.",
+   "datasheetUrl": "https://www.ti.com/product/DRV5032",
+   "package": "SOT-23",
+   "price": 0.85,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "FDC1004DGSR",
+   "name": "FDC1004 4-channel capacitance-to-digital converter, VSSOP-10",
+   "category": "Sensors",
+   "description": "+/-15 pF capacitance-to-digital converter with active shield drivers, for liquid level and soil moisture sensing.",
+   "datasheetUrl": "https://www.ti.com/product/FDC1004",
+   "package": "VSSOP-10",
+   "price": 5.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TMP117AIDRVR",
+   "name": "TMP117 +/-0.1 C digital temperature sensor, WSON-6",
+   "category": "Sensors",
+   "description": "High-accuracy 16-bit digital temperature sensor with I2C, alert pin and 3.5 uA active current.",
+   "datasheetUrl": "https://www.ti.com/product/TMP117",
+   "package": "WSON-6",
+   "price": 5.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "HDC2080DMBR",
+   "name": "HDC2080 low-power humidity and temperature sensor, WSON-6",
+   "category": "Sensors",
+   "description": "Digital humidity and temperature sensor with integrated heater and 300 nA standby, I2C.",
+   "datasheetUrl": "https://www.ti.com/product/HDC2080",
+   "package": "WSON-6",
+   "price": 2.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Analog Devices",
+   "mpn": "MAX30102EFD+T",
+   "name": "MAX30102 pulse oximeter and heart-rate sensor, OESIP-14",
+   "category": "Sensors",
+   "description": "Integrated red and IR LEDs, photodetector and low-noise front end for optical heart rate and SpO2, I2C.",
+   "datasheetUrl": "https://www.analog.com/en/products/max30102.html",
+   "package": "OESIP-14",
+   "price": 12.5,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Analog Devices",
+   "mpn": "AD8232ACPZ-R7",
+   "name": "AD8232 single-lead heart-rate monitor front end, LFCSP-20",
+   "category": "Sensors",
+   "description": "Integrated signal-conditioning block for ECG and biopotential measurement with instrumentation amp, filtering and lead-off detection.",
+   "datasheetUrl": "https://www.analog.com/en/products/ad8232.html",
+   "package": "LFCSP-20",
+   "price": 6.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Johanson Technology",
+   "mpn": "2450AT18A100E",
+   "name": "2.45 GHz ceramic chip antenna, 1206",
+   "category": "Wireless Modules",
+   "description": "Compact 2.4 GHz chip antenna for Bluetooth, Wi-Fi and 802.15.4 designs.",
+   "datasheetUrl": "https://www.johansontechnology.com/antennas",
+   "package": "1206",
+   "price": 0.85,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "HopeRF",
+   "mpn": "RFM95W-915S2",
+   "name": "RFM95W 915 MHz LoRa transceiver module, SX1276",
+   "category": "Wireless Modules",
+   "description": "Sub-GHz LoRa module built on the Semtech SX1276, +20 dBm output, -148 dBm sensitivity, SPI interface.",
+   "datasheetUrl": "https://www.hoperf.com/modules/lora/RFM95.html",
+   "package": "SMD module 16x16 mm",
+   "price": 14.5,
+   "kind": "module"
+  },
+  {
+   "manufacturer": "u-blox",
+   "mpn": "MAX-M10S-00B",
+   "name": "MAX-M10S GNSS receiver module, concurrent 4-constellation",
+   "category": "Wireless Modules",
+   "description": "Ultra-low-power GNSS module tracking GPS, Galileo, GLONASS and BeiDou at once, 25 mW, UART/I2C.",
+   "datasheetUrl": "https://www.u-blox.com/en/product/max-m10-series",
+   "package": "LCC 9.7x10.1 mm",
+   "price": 21.0,
+   "kind": "module"
+  },
+  {
+   "manufacturer": "Semtech",
+   "mpn": "SX1262IMLTRT",
+   "name": "SX1262 sub-GHz LoRa transceiver, +22 dBm, QFN-24",
+   "category": "Wireless Modules",
+   "description": "Long-range LoRa and FSK transceiver for 150-960 MHz with +22 dBm PA and 4.2 mA receive current.",
+   "datasheetUrl": "https://www.semtech.com/products/wireless-rf/lora-connect/sx1262",
+   "package": "QFN-24 4x4 mm",
+   "price": 7.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TLV9062IDR",
+   "name": "TLV9062 dual 10 MHz rail-to-rail op amp, SOIC-8",
+   "category": "Amplifiers",
+   "description": "Low-power dual CMOS op amp with rail-to-rail input and output, 1.8-5.5 V, for sensor signal conditioning.",
+   "datasheetUrl": "https://www.ti.com/product/TLV9062",
+   "package": "SOIC-8",
+   "price": 0.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Microchip",
+   "mpn": "MCP6002T-I/SN",
+   "name": "MCP6002 dual 1 MHz rail-to-rail op amp, SOIC-8",
+   "category": "Amplifiers",
+   "description": "Low-power dual op amp, 100 uA per channel, 1.8-6 V, rail-to-rail I/O.",
+   "datasheetUrl": "https://www.microchip.com/en-us/product/MCP6002",
+   "package": "SOIC-8",
+   "price": 0.55,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TL072CP",
+   "name": "TL072 dual low-noise JFET-input op amp, PDIP-8",
+   "category": "Amplifiers",
+   "description": "Dual JFET-input op amp with 3 MHz bandwidth and high slew rate, a staple of guitar pedal and synth circuits.",
+   "datasheetUrl": "https://www.ti.com/product/TL072",
+   "package": "PDIP-8",
+   "price": 0.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TL072CDR",
+   "name": "TL072 dual low-noise JFET-input op amp, SOIC-8",
+   "category": "Amplifiers",
+   "description": "Dual JFET-input op amp with 3 MHz bandwidth, 13 V/us slew rate and +/-18 V supply range.",
+   "datasheetUrl": "https://www.ti.com/product/TL072",
+   "package": "SOIC-8",
+   "price": 0.7,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "NE5532DR",
+   "name": "NE5532 dual low-noise audio op amp, SOIC-8",
+   "category": "Amplifiers",
+   "description": "Dual bipolar op amp with 5 nV/rtHz noise and 10 MHz bandwidth for audio line and mixing stages.",
+   "datasheetUrl": "https://www.ti.com/product/NE5532",
+   "package": "SOIC-8",
+   "price": 0.95,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "OPA1678IDR",
+   "name": "OPA1678 dual low-distortion CMOS audio op amp, SOIC-8",
+   "category": "Amplifiers",
+   "description": "Dual audio op amp with 4.5 nV/rtHz noise, 0.0001% THD+N and rail-to-rail output on 4.5-36 V supplies.",
+   "datasheetUrl": "https://www.ti.com/product/OPA1678",
+   "package": "SOIC-8",
+   "price": 1.7,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "OPA1656IDR",
+   "name": "OPA1656 dual ultra-low-noise FET audio op amp, SOIC-8",
+   "category": "Amplifiers",
+   "description": "Dual FET-input audio op amp with 2.9 nV/rtHz noise and 100 mA output, suited to headphone drivers and filters.",
+   "datasheetUrl": "https://www.ti.com/product/OPA1656",
+   "package": "SOIC-8",
+   "price": 4.1,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "OPA2134UA",
+   "name": "OPA2134 dual high-performance audio op amp, SOIC-8",
+   "category": "Amplifiers",
+   "description": "Dual FET-input op amp with 0.00008% THD and 8 MHz bandwidth for professional audio paths.",
+   "datasheetUrl": "https://www.ti.com/product/OPA2134",
+   "package": "SOIC-8",
+   "price": 4.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "LM386MX-1/NOPB",
+   "name": "LM386 low-voltage audio power amplifier, SOIC-8",
+   "category": "Audio ICs",
+   "description": "Mono audio amplifier with gain 20-200, 4-12 V supply, around 300 mW into 8 Ohm.",
+   "datasheetUrl": "https://www.ti.com/product/LM386",
+   "package": "SOIC-8",
+   "price": 1.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "INA217AIDWR",
+   "name": "INA217 low-noise low-distortion instrumentation amp, SOIC-16",
+   "category": "Amplifiers",
+   "description": "Microphone preamplifier-grade instrumentation amplifier with 1.3 nV/rtHz noise and gain set by one resistor.",
+   "datasheetUrl": "https://www.ti.com/product/INA217",
+   "package": "SOIC-16W",
+   "price": 10.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Analog Devices",
+   "mpn": "SSM2019BRNZ",
+   "name": "SSM2019 self-contained audio preamplifier, SOIC-16",
+   "category": "Amplifiers",
+   "description": "Low-noise 1 nV/rtHz microphone preamplifier with gain from 0 to 60 dB set by a single resistor.",
+   "datasheetUrl": "https://www.analog.com/en/products/ssm2019.html",
+   "package": "SOIC-16W",
+   "price": 9.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "THAT Corporation",
+   "mpn": "THAT1512S08-U",
+   "name": "THAT1512 low-noise audio preamplifier, SOIC-8",
+   "category": "Amplifiers",
+   "description": "Dedicated microphone preamp with 1 nV/rtHz noise and 0-60 dB gain from one resistor.",
+   "datasheetUrl": "https://www.thatcorp.com/1500-series-mic-preamp-ics/",
+   "package": "SOIC-8",
+   "price": 8.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TPA3116D2DADR",
+   "name": "TPA3116D2 2 x 50 W class-D stereo amplifier, HTSSOP-32",
+   "category": "Audio ICs",
+   "description": "Filter-free class-D stereo amplifier, 4.5-26 V supply, up to 50 W per channel, thermal and short protection.",
+   "datasheetUrl": "https://www.ti.com/product/TPA3116D2",
+   "package": "HTSSOP-32",
+   "price": 6.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TPA3118D2DAPR",
+   "name": "TPA3118D2 2 x 30 W class-D stereo amplifier, HTSSOP-32",
+   "category": "Audio ICs",
+   "description": "Class-D stereo amplifier, 4.5-26 V supply, 30 W per channel with pad-down package and analog differential inputs.",
+   "datasheetUrl": "https://www.ti.com/product/TPA3118D2",
+   "package": "HTSSOP-32",
+   "price": 5.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TAS5805MPWPR",
+   "name": "TAS5805M 23 W stereo digital-input class-D amplifier with DSP",
+   "category": "Audio ICs",
+   "description": "Closed-loop I2S-input class-D amplifier with integrated audio processing, 4.5-26.4 V supply, 2 x 23 W.",
+   "datasheetUrl": "https://www.ti.com/product/TAS5805M",
+   "package": "HTSSOP-28",
+   "price": 5.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Analog Devices",
+   "mpn": "MAX98357AETE+T",
+   "name": "MAX98357A I2S class-D mono amplifier, 3.2 W, TQFN-16",
+   "category": "Audio ICs",
+   "description": "Digital-input class-D speaker amplifier with filterless output, 3.2 W into 4 Ohm, no MCLK needed.",
+   "datasheetUrl": "https://www.analog.com/en/products/max98357a.html",
+   "package": "TQFN-16",
+   "price": 3.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Diodes Inc",
+   "mpn": "PAM8302AASCR",
+   "name": "PAM8302A 2.5 W mono class-D amplifier, SOP-8",
+   "category": "Audio ICs",
+   "description": "Filterless mono class-D amplifier with 2.5 W into 4 Ohm, 2-5.5 V, shutdown pin.",
+   "datasheetUrl": "https://www.diodes.com/part/view/PAM8302A",
+   "package": "SOP-8",
+   "price": 0.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TPA6132A2RTER",
+   "name": "TPA6132A2 25 mW DirectPath stereo headphone amplifier",
+   "category": "Audio ICs",
+   "description": "Ground-referenced headphone amplifier with no output DC-blocking capacitors and pop suppression.",
+   "datasheetUrl": "https://www.ti.com/product/TPA6132A2",
+   "package": "WQFN-16",
+   "price": 1.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "PCM5102APWR",
+   "name": "PCM5102A 32-bit 384 kHz stereo audio DAC, TSSOP-20",
+   "category": "Audio ICs",
+   "description": "Stereo I2S DAC with 112 dB dynamic range, integrated PLL so no MCLK is required, 2.1 Vrms ground-centred output.",
+   "datasheetUrl": "https://www.ti.com/product/PCM5102A",
+   "package": "TSSOP-20",
+   "price": 4.5,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "PCM1808PWR",
+   "name": "PCM1808 24-bit 96 kHz stereo audio ADC, TSSOP-14",
+   "category": "Audio ICs",
+   "description": "Single-ended stereo delta-sigma ADC with 99 dB SNR and I2S output, for line inputs.",
+   "datasheetUrl": "https://www.ti.com/product/PCM1808",
+   "package": "TSSOP-14",
+   "price": 3.4,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "PCM2902CDBR",
+   "name": "PCM2902C USB audio codec, 16-bit stereo, SSOP-28",
+   "category": "Audio ICs",
+   "description": "Single-chip USB audio codec with stereo ADC and DAC, class-compliant USB audio and S/PDIF I/O.",
+   "datasheetUrl": "https://www.ti.com/product/PCM2902C",
+   "package": "SSOP-28",
+   "price": 8.7,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Texas Instruments",
+   "mpn": "TLV320AIC3204IRHBR",
+   "name": "TLV320AIC3204 low-power stereo audio codec, VQFN-32",
+   "category": "Audio ICs",
+   "description": "Stereo codec with programmable miniDSP, mic bias and PGA, headphone driver and I2S interface.",
+   "datasheetUrl": "https://www.ti.com/product/TLV320AIC3204",
+   "package": "VQFN-32",
+   "price": 7.8,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Cirrus Logic",
+   "mpn": "CS4344-CZZR",
+   "name": "CS4344 24-bit 192 kHz stereo DAC, TSSOP-10",
+   "category": "Audio ICs",
+   "description": "Compact stereo I2S DAC with 105 dB dynamic range and integrated output filtering.",
+   "datasheetUrl": "https://www.cirrus.com/products/cs4344-45-48/",
+   "package": "TSSOP-10",
+   "price": 2.9,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Cirrus Logic",
+   "mpn": "WM8960CGEFL/RV",
+   "name": "WM8960 stereo codec with 1 W class-D speaker drivers",
+   "category": "Audio ICs",
+   "description": "Low-power stereo codec with microphone inputs, headphone outputs and stereo 1 W class-D speaker outputs, I2S.",
+   "datasheetUrl": "https://www.cirrus.com/products/wm8960/",
+   "package": "QFN-32",
+   "price": 4.2,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "NXP",
+   "mpn": "SGTL5000XNAA3R2",
+   "name": "SGTL5000 low-power stereo codec with headphone amp",
+   "category": "Audio ICs",
+   "description": "Stereo codec with mic preamp, headphone amplifier and audio processing, popular in Teensy audio boards.",
+   "datasheetUrl": "https://www.nxp.com/products/SGTL5000",
+   "package": "QFN-20",
+   "price": 4.6,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "TDK",
+   "mpn": "ICS-43434",
+   "name": "ICS-43434 I2S MEMS microphone, bottom port",
+   "category": "Audio ICs",
+   "description": "Omnidirectional digital MEMS microphone with 24-bit I2S output, 65 dBA SNR.",
+   "datasheetUrl": "https://invensense.tdk.com/products/ics-43434/",
+   "package": "LGA-6 3.5x2.65 mm",
+   "price": 3.3,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Knowles",
+   "mpn": "SPH0645LM4H-B",
+   "name": "SPH0645LM4H I2S digital MEMS microphone",
+   "category": "Audio ICs",
+   "description": "Bottom-port digital microphone with I2S output and 65 dB SNR, low-power mode.",
+   "datasheetUrl": "https://www.knowles.com/",
+   "package": "LGA 3.5x2.65 mm",
+   "price": 2.1,
+   "kind": "ic"
+  },
+  {
+   "manufacturer": "Wurth Elektronik",
+   "mpn": "7447709100",
+   "name": "10 uH 6.2 A shielded power inductor, 12 x 12 mm",
+   "category": "Inductors",
+   "description": "WE-PD shielded SMD power inductor, 10 uH, 6.2 A rated, used as class-D output filter.",
+   "datasheetUrl": "https://www.we-online.com/en/components/products/WE-PD",
+   "package": "SMD 12x12 mm",
+   "price": 2.6,
+   "kind": "passive"
+  },
+  {
+   "manufacturer": "Panasonic",
+   "mpn": "ECQ-E1104KF",
+   "name": "0.1 uF 100 V polyester film capacitor, radial",
+   "category": "Capacitors",
+   "description": "Metallized polyester film capacitor, 100 nF, 100 VDC, 10%, for audio coupling and tone networks.",
+   "datasheetUrl": "https://industrial.panasonic.com/ww/products/capacitors/film-capacitors",
+   "package": "Radial film",
+   "price": 0.6,
+   "kind": "passive"
+  }
+ ]
+}

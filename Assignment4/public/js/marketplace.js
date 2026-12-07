@@ -129,12 +129,38 @@ async function load() {
     }
     results.removeAttribute('aria-busy');
     if (!data.projects.length) { renderEmpty(); return; }
-    const n = data.projects.length;
+    let n = data.projects.length;
     const filtered = describeFilters();
-    statusEl.textContent = `${n} ${n === 1 ? 'project' : 'projects'}${filtered ? ` matching ${filtered}` : ''}`;
+    const setStatus = (more) => {
+      statusEl.textContent = `${more ? 'Showing ' : ''}${n} ${n === 1 ? 'project' : 'projects'}${filtered ? ` matching ${filtered}` : ''}`;
+    };
+    setStatus(data.hasMore);
     const showFeatured = !state.q && !state.category && n > 2;
-    clear(results).append(el('div', { class: 'grid market-grid' },
-      data.projects.map((p, i) => card(p, { featured: showFeatured && i === 0, index: i }))));
+    const grid = el('div', { class: 'grid market-grid' },
+      data.projects.map((p, i) => card(p, { featured: showFeatured && i === 0, index: i })));
+    const more = el('div', { class: 'market-more' });
+    const addMoreButton = () => {
+      const btn = el('button', { type: 'button', class: 'btn', text: 'Show more projects' });
+      btn.addEventListener('click', async () => {
+        btn.disabled = true;
+        btn.textContent = 'Loading…';
+        try {
+          const next = await api('GET', `/api/marketplace?${new URLSearchParams([...p, ['offset', String(n)]])}`);
+          if (seq !== requestSeq) return;
+          grid.append(...next.projects.map((proj, i) => card(proj, { index: n + i })));
+          n += next.projects.length;
+          setStatus(next.hasMore);
+          clear(more);
+          if (next.hasMore) addMoreButton();
+        } catch {
+          btn.disabled = false;
+          btn.textContent = 'Show more projects';
+        }
+      });
+      more.append(btn);
+    };
+    if (data.hasMore) addMoreButton();
+    clear(results).append(grid, more);
   } catch (err) {
     if (seq !== requestSeq) return;
     results.removeAttribute('aria-busy');

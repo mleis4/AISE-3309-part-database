@@ -46,11 +46,16 @@ export async function partsInCategory(category) {
   const spellings = categorySpellings(category);
   if (!spellings.length) return [];
   const rows = await query(
-    `SELECT ManufacturerName AS manufacturer, Manufacturer_PartNum AS mpn, Name AS name, Category AS category, Description AS description
-       FROM part WHERE Category IN (${spellings.map(() => '?').join(', ')})`,
+    `SELECT p.ManufacturerName AS manufacturer, p.Manufacturer_PartNum AS mpn, p.Name AS name, p.Category AS category,
+            p.Description AS description,
+            EXISTS (SELECT 1 FROM listing l
+                      JOIN a4_listing_ext x ON x.DistributorName = l.DistributorName AND x.Distributor_PartNum = l.Distributor_PartNum
+                     WHERE l.ManufacturerName = p.ManufacturerName AND l.Manufacturer_PartNum = p.Manufacturer_PartNum
+                       AND x.source_type = 'planning_estimate') AS verified
+       FROM part p WHERE p.Category IN (${spellings.map(() => '?').join(', ')})`,
     spellings,
   );
-  const parsed = rows.map((r) => ({ ...r, specs: parseSpecs(`${r.name} ${r.description || ''}`, r.category) }));
+  const parsed = rows.map((r) => ({ ...r, verified: Boolean(Number(r.verified)), specs: parseSpecs(`${r.name} ${r.description || ''}`, r.category) }));
   categoryCache.set(category, { at: Date.now(), rows: parsed });
   return parsed;
 }
@@ -81,9 +86,10 @@ export async function specCandidates(want, { limit = 5, exclude = [], nameHint =
     if (!s) continue;
     // Name overlap separates same-package parts that have no electrical value (MCUs, sensors).
     const score = s.score + (hint.size ? 2 * similarity(hint, tokens(p.name)) : 0);
-    scored.push({ manufacturer: p.manufacturer, mpn: p.mpn, name: p.name, category: p.category, specs: p.specs, ...s, score });
+    scored.push({ manufacturer: p.manufacturer, mpn: p.mpn, name: p.name, category: p.category, specs: p.specs, ...s, score, verified: p.verified });
   }
-  scored.sort((a, b) => b.score - a.score || a.mpn.localeCompare(b.mpn));
+  // Equal matches: parts with checked distributor listings first, then by part number
+  scored.sort((a, b) => b.score - a.score || b.verified - a.verified || a.mpn.localeCompare(b.mpn));
   return scored.slice(0, limit);
 }
 

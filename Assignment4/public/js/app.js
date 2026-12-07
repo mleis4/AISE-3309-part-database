@@ -112,8 +112,8 @@ async function renderParts() {
     }
     clear(results).append(el('p', { class: 'muted', text: 'Searching…' }));
     try {
-      const { parts } = await api('GET', `/api/parts?${qs}`);
-      clear(results).append(partsTable(parts));
+      const page = await api('GET', `/api/parts?${qs}`);
+      clear(results).append(partsTable(page.parts, { hasMore: page.hasMore, qs }));
     } catch (err) {
       clear(results).append(el('div', { class: 'form-error', role: 'alert', text: err.message }));
     }
@@ -122,21 +122,49 @@ async function renderParts() {
   run();
 }
 
-function partsTable(parts) {
+function partsTable(parts, { hasMore = false, qs = null } = {}) {
   if (!parts.length) return el('div', { class: 'empty', text: 'No parts match. Check the spelling or try a part number.' });
   const detail = el('div');
-  return el('div', { class: 'stack' }, el('p', { class: 'muted small', text: `${parts.length} part${parts.length === 1 ? '' : 's'}${parts.length >= 25 ? ' (first 25)' : ''}` }),
-    el('div', { class: 'table-wrap' }, el('table', { class: 'table' },
-      el('thead', {}, el('tr', {}, el('th', { text: 'Part' }), el('th', { class: 'hide-sm', text: 'Category' }),
-        el('th', { class: 'num', text: 'Offers' }), el('th', { class: 'num', text: 'From' }), el('th', { class: 'actions', text: '' }))),
-      el('tbody', {}, parts.map((p) => el('tr', {},
+  let shown = parts.length;
+  const countText = (more) => `${more ? 'Showing ' : ''}${shown} part${shown === 1 ? '' : 's'}`;
+  const count = el('p', { class: 'muted small', text: countText(hasMore) });
+  const row = (p) => el('tr', {},
         partCell(p, el('div', { class: 'mpn', text: p.mpn }), el('div', { class: 'sub', text: `${p.manufacturer} · ${p.name}` }),
           p.verified ? el('span', { class: 'badge badge-accent', text: 'Verified listing' }) : null),
         el('td', { class: 'hide-sm', text: p.category }),
         el('td', { class: 'num', text: fmtInt(p.offerCount) }),
         el('td', { class: 'num', text: p.fromPrice ? money(p.fromPrice) : '—' }),
         el('td', { class: 'actions' }, el('button', { class: 'btn btn-sm', type: 'button', text: 'Compare offers',
-          onclick: () => showOffers(detail, p) }))))))), detail);
+          onclick: () => showOffers(detail, p) })));
+  const tbody = el('tbody', {}, parts.map(row));
+  const more = el('div');
+  const addMore = () => {
+    const btn = el('button', { class: 'btn', type: 'button', text: 'Show more parts' });
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      btn.textContent = 'Loading…';
+      try {
+        const next = new URLSearchParams(qs);
+        next.set('offset', String(shown));
+        const page = await api('GET', `/api/parts?${next}`);
+        tbody.append(...page.parts.map(row));
+        shown += page.parts.length;
+        count.textContent = countText(page.hasMore);
+        clear(more);
+        if (page.hasMore) addMore();
+      } catch {
+        btn.disabled = false;
+        btn.textContent = 'Show more parts';
+      }
+    });
+    more.append(btn);
+  };
+  if (hasMore && qs) addMore();
+  return el('div', { class: 'stack' }, count,
+    el('div', { class: 'table-wrap' }, el('table', { class: 'table' },
+      el('thead', {}, el('tr', {}, el('th', { text: 'Part' }), el('th', { class: 'hide-sm', text: 'Category' }),
+        el('th', { class: 'num', text: 'Offers' }), el('th', { class: 'num', text: 'From' }), el('th', { class: 'actions', text: '' }))),
+      tbody)), more, detail);
 }
 
 async function showOffers(box, part) {
