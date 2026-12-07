@@ -1,9 +1,9 @@
 // Public landing page: top bar plus a sign-in aware secondary action.
-import { getMe, renderTopbar, reveal, el } from '/js/common.js?v=20261207b';
+import { getMe, renderTopbar, reveal, el } from '/js/common.js?v=20261207c';
 
-reveal(document.querySelectorAll('.features .feature, .demo, .steps-list li, .cta-band'));
+reveal(document.querySelectorAll('.features .feature, .demo'));
 
-// Interactive order-math demo on the landing page (illustrative suppliers).
+// Order-math demo with made-up suppliers; mirrors the server's ranking rules.
 const OFFERS = [
   { name: 'Northwind Parts', unit: 0.12, moq: 10, pack: 10, stock: 2400, ship: 8 },
   { name: 'Reel Depot', unit: 0.06, moq: 250, pack: 250, stock: 50000, ship: 0 },

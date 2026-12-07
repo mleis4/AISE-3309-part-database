@@ -1,6 +1,6 @@
 // BOM workspace (/app/boms/:bomId): lines, stock audit, purchasing, import, review, sharing.
-import { api, el, clear, toast, escape, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, statusBadge, playEnter } from '/js/common.js?v=20261207b';
-import { renderOffers } from '/js/offers.js?v=20261207b';
+import { api, el, clear, toast, escape, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, statusBadge, playEnter } from '/js/common.js?v=20261207c';
+import { renderOffers } from '/js/offers.js?v=20261207c';
 
 const main = document.getElementById('main');
 const bomId = location.pathname.split('/').filter(Boolean).pop();
@@ -117,7 +117,7 @@ function renderTab(body) {
   if (!file) { activeTab = 'lines'; return renderLines(body); }
   const box = el('div');
   body.append(box);
-  import(`/js/panels/${file}.js?v=20261207b`).then((m) => { panels[file] = m.mount(box, panelCtx()); })
+  import(`/js/panels/${file}.js?v=20261207c`).then((m) => { panels[file] = m.mount(box, panelCtx()); })
     .catch(() => box.append(el('div', { class: 'form-error', text: 'This section failed to load. Refresh the page.' })));
 }
 

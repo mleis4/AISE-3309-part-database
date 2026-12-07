@@ -58,9 +58,7 @@ export function toast(message, kind = 'info') {
   const life = kind === 'error' ? 7000 : 4000;
   const glyph = { error: 'alert', success: 'check' }[kind] || 'info';
   const t = el('div', { class: `toast toast-${kind}` }, icon(glyph), el('span', { text: message }));
-  t.style.setProperty('--life', `${life}ms`);
   toastBox.append(t);
-  if (kind === 'success') sparks(t);
   setTimeout(() => {
     if (reducedMotion()) { t.remove(); return; }
     t.classList.add('is-leaving');
@@ -70,28 +68,6 @@ export function toast(message, kind = 'info') {
 
 export const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-/** A small burst of coloured sparks from an element (skipped under reduced motion). */
-export function sparks(from, count = 14) {
-  if (reducedMotion() || !from?.getBoundingClientRect) return;
-  const r = from.getBoundingClientRect();
-  const colors = ['#4f46e5', '#0ea5e9', '#22c55e', '#f59e0b', '#ec4899', '#8b5cf6'];
-  for (let i = 0; i < count; i++) {
-    const s = el('span', { class: 'spark', 'aria-hidden': 'true' });
-    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-    const dist = 40 + Math.random() * 50;
-    s.style.left = `${r.left + 18}px`;
-    s.style.top = `${r.top + r.height / 2}px`;
-    s.style.background = colors[i % colors.length];
-    s.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-    s.style.setProperty('--dy', `${Math.sin(angle) * dist - 20}px`);
-    s.style.setProperty('--rot', `${Math.round(Math.random() * 360)}deg`);
-    s.style.setProperty('--dur', `${0.7 + Math.random() * 0.5}s`);
-    document.body.append(s);
-    s.addEventListener('animationend', () => s.remove(), { once: true });
-  }
-}
-
-// ---------------------------------------------------------------- icons
 const ICONS = {
   check: 'M20 6 9 17l-5-5',
   alert: 'M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z',
@@ -107,7 +83,6 @@ const ICONS = {
   users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
   scale: 'M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0L5 7ZM19 7l-3 7a4 4 0 0 0 6 0l-3-7ZM8 21h8',
   gauge: 'M12 14l4-4M3.3 19a10 10 0 1 1 17.4 0',
-  sparkle: 'M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3ZM19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8L19 17Z',
   copy: 'M8 8h12v12H8zM16 8V4H4v12h4',
   clock: 'M12 7v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z',
 };
@@ -129,16 +104,15 @@ export function icon(name, label) {
   return svg;
 }
 
-/** The chip-shaped brand mark. */
 export function brandMark() {
   const NS = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
   svg.setAttribute('aria-hidden', 'true');
   const add = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); svg.append(n); return n; };
-  add('rect', { x: 6.5, y: 6.5, width: 11, height: 11, rx: 2, fill: 'none', stroke: '#fff', 'stroke-width': 1.8 });
-  add('rect', { x: 10, y: 10, width: 4, height: 4, rx: .8, fill: '#fff' });
-  const pins = (cls, d) => add('path', { class: `pin ${cls}`, d, stroke: '#fff', 'stroke-width': 1.6, 'stroke-linecap': 'round' });
+  add('rect', { x: 6.5, y: 6.5, width: 11, height: 11, rx: 2, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.8 });
+  add('rect', { x: 10, y: 10, width: 4, height: 4, rx: .8, fill: 'currentColor' });
+  const pins = (cls, d) => add('path', { class: `pin ${cls}`, d, stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round' });
   pins('pin-l', 'M3.5 9.5h3M3.5 14.5h3');
   pins('pin-r', 'M17.5 9.5h3M17.5 14.5h3');
   pins('pin-t', 'M9.5 3.5v3M14.5 3.5v3');
@@ -146,7 +120,6 @@ export function brandMark() {
   return svg;
 }
 
-// ---------------------------------------------------------------- motion helpers
 /** Fade/slide elements in as they scroll into view. */
 export function reveal(nodes) {
   const list = [...nodes];
@@ -156,34 +129,6 @@ export function reveal(nodes) {
   }, { threshold: 0.12 });
   list.forEach((n, i) => { n.classList.add('reveal'); n.style.setProperty('--i', String(i % 6)); io.observe(n); });
 }
-
-/** Pointer-following highlight on cards. */
-export function spotlight(card) {
-  card.classList.add('spot');
-  card.addEventListener('pointermove', (e) => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    card.style.setProperty('--my', `${e.clientY - r.top}px`);
-  });
-  return card;
-}
-
-/** Count a number up from 0 for a stat value element. */
-export function countUp(node, value, format = fmtIntRaw) {
-  const target = Number(value);
-  if (!Number.isFinite(target) || reducedMotion() || target === 0) { node.textContent = format(value); return; }
-  const start = performance.now();
-  const dur = Math.min(900, 300 + target * 4);
-  const step = (now) => {
-    const p = Math.min(1, (now - start) / dur);
-    const eased = 1 - Math.pow(1 - p, 3);
-    node.textContent = format(Math.round(target * eased));
-    if (p < 1) requestAnimationFrame(step);
-  };
-  node.textContent = format(0);
-  requestAnimationFrame(step);
-}
-const fmtIntRaw = (n) => Number(n).toLocaleString('en-CA');
 
 /** Play entrance motion on a container once (for re-rendered views). */
 export function playEnter(node) {

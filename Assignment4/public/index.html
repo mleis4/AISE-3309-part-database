@@ -5,38 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Part Sourcer · Turn a parts list into an order you can place</title>
   <meta name="description" content="Part Sourcer checks distributor stock at the order quantity, compares supplier totals including packaging and shipping, and hands off a grouped purchase list.">
-  <link rel="stylesheet" href="/css/app.css?v=20261207b">
-  <script src="/js/theme.js?v=20261207b"></script>
+  <link rel="stylesheet" href="/css/app.css?v=20261207c">
+  <script src="/js/theme.js?v=20261207c"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header id="topbar" class="topbar"></header>
   <main id="main" class="page">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-bg" aria-hidden="true">
-        <svg class="traces" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
-          <path d="M0 120H220L260 160H520"/>
-          <path d="M1200 90H980L940 130H760L730 160"/>
-          <path d="M0 420H160L200 380H380"/>
-          <path d="M1200 480H1010L970 520H820"/>
-          <path d="M600 600V540L640 500H760"/>
-          <path d="M80 0V60L120 100H200"/>
-          <circle cx="520" cy="160" r="5"/><circle cx="730" cy="160" r="5"/><circle cx="380" cy="380" r="5"/><circle cx="820" cy="520" r="5"/><circle cx="760" cy="500" r="5"/><circle cx="200" cy="100" r="5"/>
-          <circle class="pulse" cx="520" cy="160" r="3"/><circle class="pulse" cx="820" cy="520" r="3"/>
-        </svg>
-      </div>
       <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>From BOM to purchase order</p>
-        <h1 id="hero-title">Turn a parts list into an order you can <span class="grad-text">actually place</span></h1>
-        <p class="lead">Part Sourcer checks distributor stock at the quantity you would really order, compares supplier totals including packaging and shipping, flags shortages before they hold up a build, and hands off a purchase list grouped by supplier.</p>
+                <h1 id="hero-title">Turn a parts list into an order you can actually place</h1>
+        <p class="lead">Part Sourcer checks stock at the quantity you would really order, compares supplier totals with packaging and shipping included, and groups the result into a purchase list per supplier.</p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="/marketplace">Browse Marketplace <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn-lg" id="secondary-cta" href="/sign-in">Sign in</a>
-        </div>
-        <div class="hero-proof">
-          <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Stock checked at order quantity</span>
-          <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Real totals with shipping</span>
-          <span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Share with your team</span>
         </div>
       </div>
       <div class="hero-visual">
@@ -44,24 +26,19 @@
           <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>partsourcer / rover-motor-controller</span></div>
           <img src="/img/workspace.png" width="1280" height="800" alt="A BOM workspace showing part lines, a shortage audit with an amount short, and offers compared by estimated total.">
         </figure>
-        <div class="hero-chip chip-a" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>37 short on CC27227-J</div>
-        <div class="hero-chip chip-b" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mouser: best total</div>
       </div>
     </section>
 
     <section class="features" aria-label="What Part Sourcer does">
       <article class="feature panel">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4M3.3 19a10 10 0 1 1 17.4 0"/></svg></div>
         <h2 class="feature-title">Stock audit at order quantity</h2>
         <p>Minimums and pack multiples are applied first, then each listing's stock is checked against the quantity you would really order. Lines that cannot be filled show exactly how many are short.</p>
       </article>
       <article class="feature panel">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0L5 7ZM19 7l-3 7a4 4 0 0 0 6 0l-3-7ZM8 21h8"/></svg></div>
         <h2 class="feature-title">Compare offers with packaging and shipping</h2>
         <p>Offers are ranked by ordered quantity times unit price plus known fees, so a cheaper unit price on a full reel or a separate shipping charge does not hide the real total.</p>
       </article>
       <article class="feature panel">
-        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
         <h2 class="feature-title">Share with your team</h2>
         <p>Give teammates private Viewer or Editor access, publish a read-only link for anyone, or list the project in the Marketplace so others can copy it.</p>
       </article>
@@ -69,9 +46,8 @@
 
     <section class="demo panel" aria-labelledby="demo-title">
       <div class="demo-copy">
-        <p class="eyebrow">Try it</p>
-        <h2 id="demo-title">The cheapest unit price isn't always the cheapest order</h2>
-        <p>Drag the quantity and watch minimum orders, pack sizes, stock and shipping change which supplier wins. This is the same math the app runs on every BOM line.</p>
+        <h2 id="demo-title">Lowest unit price vs. lowest total</h2>
+        <p>Change the quantity to see how minimum orders, pack sizes, stock and shipping decide which supplier is cheapest. The app applies the same rules to every BOM line.</p>
         <label class="demo-label" for="demo-qty">Quantity needed <output id="demo-qty-out" for="demo-qty">40</output></label>
         <input id="demo-qty" type="range" min="1" max="400" value="40" class="demo-range">
         <p class="small muted">Example: a 10 µF 0805 ceramic capacitor from three suppliers.</p>
@@ -79,27 +55,8 @@
       <div class="demo-board" id="demo-board" aria-live="polite"></div>
     </section>
 
-    <section class="steps" aria-labelledby="steps-title">
-      <div class="steps-head">
-        <h2 id="steps-title">From BOM to purchase order in four steps</h2>
-        <p>Start from scratch, import a CSV, or copy a project from the Marketplace.</p>
-      </div>
-      <ol class="steps-list">
-        <li><h3>Build your BOM</h3><p>Search the catalogue or paste a CSV. Unknown parts become drafts you can resolve.</p></li>
-        <li><h3>Audit stock</h3><p>See which lines one distributor can fill and how many are short.</p></li>
-        <li><h3>Pick offers</h3><p>Compare totals with minimums, pack sizes and shipping included.</p></li>
-        <li><h3>Order</h3><p>Export a purchase list grouped by supplier, ready to place.</p></li>
-      </ol>
-    </section>
 
-    <section class="cta-band" aria-labelledby="cta-title">
-      <div>
-        <h2 id="cta-title">See what other teams are building</h2>
-        <p>Open a published BOM and copy it into your own workspace in one click.</p>
-      </div>
-      <a class="btn btn-lg" href="/marketplace">Explore the Marketplace</a>
-    </section>
   </main>
-  <script type="module" src="/js/landing.js?v=20261207b"></script>
+  <script type="module" src="/js/landing.js?v=20261207c"></script>
 </body>
 </html>

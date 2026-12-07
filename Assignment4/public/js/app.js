@@ -1,5 +1,5 @@
 // My BOMs (/app) and Parts catalogue (/app/parts)
-import { api, el, clear, toast, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, playEnter } from '/js/common.js?v=20261207b';
+import { api, el, clear, toast, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, playEnter } from '/js/common.js?v=20261207c';
 
 const main = document.getElementById('main');
 const isParts = location.pathname === '/app/parts';
@@ -147,7 +147,7 @@ async function showOffers(box, part) {
   const load = async () => {
     try {
       const data = await api('GET', `/api/offers?${new URLSearchParams({ manufacturer: part.manufacturer, mpn: part.mpn, quantity: qtyForm.elements.quantity.value })}`);
-      const { renderOffers } = await import('/js/offers.js?v=20261207b');
+      const { renderOffers } = await import('/js/offers.js?v=20261207c');
       clear(out).append(renderOffers(data));
     } catch (err) { clear(out).append(el('div', { class: 'form-error', role: 'alert', text: err.message })); }
   };

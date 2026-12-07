@@ -1,5 +1,5 @@
 // Public Marketplace: title search and category filter over published snapshots.
-import { api, el, clear, getMe, renderTopbar, fmtInt, icon, spotlight, countUp } from '/js/common.js?v=20261207b';
+import { api, el, clear, getMe, renderTopbar, fmtInt, icon } from '/js/common.js?v=20261207c';
 
 const form = document.getElementById('market-filters');
 const input = document.getElementById('market-q');
@@ -55,7 +55,7 @@ function renderChips() {
 }
 
 const COVERS = { Robotics: 'robotics', Power: 'power', Sensors: 'sensors', Audio: 'audio', IoT: 'iot', Tools: 'tools' };
-const coverSrc = (category) => `/img/market/${COVERS[category] || 'other'}.svg`;
+const coverSrc = (category) => `/img/market/${COVERS[category] || 'other'}.svg?v=20261207c`;
 
 function card(project, { featured = false, index = 0 } = {}) {
   const parts = `${fmtInt(project.partCount)} ${project.partCount === 1 ? 'part' : 'parts'}`;
@@ -64,7 +64,6 @@ function card(project, { featured = false, index = 0 } = {}) {
       el('img', { src: coverSrc(project.category), alt: '', width: 640, height: 320, loading: 'lazy' }),
       el('span', { class: 'badge', text: project.category })),
     el('div', { class: 'market-card-body' },
-      featured ? el('span', { class: 'feat-label' }, icon('sparkle'), 'Featured') : null,
       el('h2', { class: 'market-card-title', text: project.title }),
       project.description ? el('p', { class: 'clamp-3', text: project.description }) : el('p', { class: 'muted', text: 'No description.' }),
       el('div', { class: 'card-meta' },
@@ -72,25 +71,12 @@ function card(project, { featured = false, index = 0 } = {}) {
         el('span', { class: 'meta-item' }, icon('box'), `${fmtInt(project.unitCount)} units`),
         el('span', { class: 'open-hint', 'aria-hidden': 'true' }, 'View', icon('arrow')))));
   node.style.setProperty('--i', String(Math.min(index, 8)));
-  // Vary repeated category art a little per project so cards don't look identical.
+  // Same-category projects share one illustration; shift its hue per project.
   const h = [...String(project.token)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   const img = node.querySelector('.market-cover img');
   img.style.filter = `hue-rotate(${(h % 50) - 25}deg) saturate(${1 + (h % 3) * 0.08})`;
   if (h % 2 && project.category !== 'Tools') img.style.scale = '-1 1';
-  return spotlight(node);
-}
-
-function renderHeroStats(projects) {
-  const box = document.getElementById('market-hero-stats');
-  if (!box || box.childElementCount) return;
-  const stat = (value, label) => {
-    const v = el('strong');
-    countUp(v, value);
-    return el('div', {}, v, el('span', { text: label }));
-  };
-  box.append(stat(projects.length, projects.length === 1 ? 'Project' : 'Projects'),
-    stat(projects.reduce((n, p) => n + Number(p.partCount || 0), 0), 'Parts listed'),
-    stat(categories.length, 'Categories'));
+  return node;
 }
 
 function describeFilters() {
@@ -146,7 +132,6 @@ async function load() {
     const n = data.projects.length;
     const filtered = describeFilters();
     statusEl.textContent = `${n} ${n === 1 ? 'project' : 'projects'}${filtered ? ` matching ${filtered}` : ''}`;
-    if (!state.q && !state.category) renderHeroStats(data.projects);
     const showFeatured = !state.q && !state.category && n > 2;
     clear(results).append(el('div', { class: 'grid market-grid' },
       data.projects.map((p, i) => card(p, { featured: showFeatured && i === 0, index: i }))));

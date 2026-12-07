@@ -76,7 +76,7 @@ await withTransaction(async (conn) => {
   if (leila.length) {
     await publishSnapshot(conn, { bomId: leila[0].bom_id, email: 'leila.patel143@example.com', name: 'Battery Charger Final' }, {
       visibility: 'marketplace', title: 'Open Battery Charger', category: 'Power',
-      description: 'Five-part charger board from the Assignment 3 sample data. Copy it to try the stock audit and offer comparison.',
+      description: 'Five-part charger board: three capacitors, a current-limit resistor and a switching transistor.',
     });
   }
 });
