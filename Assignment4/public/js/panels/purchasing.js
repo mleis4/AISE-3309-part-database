@@ -24,7 +24,7 @@ function money(amount, currency) {
   if (amount === null || amount === undefined) return 'Unknown';
   const [whole, frac = '00'] = String(amount).split('.');
   const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  return `${currency === 'CAD' || currency === 'USD' ? '$' : ''}${grouped}.${frac.padEnd(2, '0')} ${currency}`;
+  return `${grouped}.${frac.padEnd(2, '0')} ${currency}`;
 }
 
 function safeHref(url) {

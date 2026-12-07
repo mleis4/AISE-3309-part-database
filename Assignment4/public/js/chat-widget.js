@@ -2,8 +2,8 @@
 // one; otherwise the engineer picks a BOM or asks about the parts catalogue.
 // Every request goes through the same server routes, access checks and limits
 // as the Ask tab.
-import { el, api, toast } from '/js/common.js?v=20261207f';
-import { createChat } from '/js/chat-core.js?v=20261207f';
+import { el, api, toast } from '/js/common.js?v=20261207g';
+import { createChat } from '/js/chat-core.js?v=20261207g';
 
 const CATALOGUE = '';
 const CATALOGUE_SUGGESTIONS = [

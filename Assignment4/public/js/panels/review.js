@@ -124,7 +124,7 @@ export function mount(container, ctx) {
   const panel = el('section', { className: 'panel stack', 'aria-labelledby': 'review-title' },
     el('div', { className: 'panel-header row' },
       el('h2', { id: 'review-title' }, 'Review BOM'),
-      el('p', { className: 'muted' }, 'Checks stock, packaging and price, then asks Gemini to point out what to fix first.')),
+      el('p', { className: 'muted' }, 'Checks stock, packaging and price, then asks the AI reviewer to point out what to fix first.')),
     el('div', { className: 'row' },
       el('label', { className: 'field', htmlFor: 'review-priority' }, 'Priority', select),
       button),
