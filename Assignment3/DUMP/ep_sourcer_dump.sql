@@ -426,7 +426,6 @@ UNLOCK TABLES;
 /*!50001 SET character_set_results     = cp850 */;
 /*!50001 SET collation_connection      = cp850_general_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`ep_agent`@`localhost` SQL SECURITY DEFINER */
 /*!50001 VIEW `bomtotals` (`CustomerEmail`,`BOM_name`,`NumberOfParts`,`UnpricedParts`,`TotalCost`) AS select `b`.`CustomerEmail` AS `CustomerEmail`,`b`.`BOM_name` AS `BOM_name`,count(`bl`.`Manufacturer_PartNum`) AS `COUNT(bl.Manufacturer_PartNum)`,(count(`bl`.`Manufacturer_PartNum`) - count(`l`.`UnitPrice`)) AS `COUNT(bl.Manufacturer_PartNum) - COUNT(l.UnitPrice)`,coalesce(sum((`bl`.`Quantity` * `l`.`UnitPrice`)),0) AS `COALESCE(SUM(bl.Quantity * l.UnitPrice), 0)` from ((`bom` `b` left join `bomline` `bl` on(((`bl`.`CustomerEmail` = `b`.`CustomerEmail`) and (`bl`.`BOM_name` = `b`.`BOM_name`)))) left join (`bomselection` `s` join `listing` `l` on(((`l`.`DistributorName` = `s`.`DistributorName`) and (`l`.`Distributor_PartNum` = `s`.`Distributor_PartNum`)))) on(((`s`.`CustomerEmail` = `bl`.`CustomerEmail`) and (`s`.`BOM_name` = `bl`.`BOM_name`) and (`l`.`ManufacturerName` = `bl`.`ManufacturerName`) and (`l`.`Manufacturer_PartNum` = `bl`.`Manufacturer_PartNum`)))) group by `b`.`CustomerEmail`,`b`.`BOM_name` */;
 /*!50001 SET character_set_client      = @saved_cs_client */;
 /*!50001 SET character_set_results     = @saved_cs_results */;
@@ -444,7 +443,6 @@ UNLOCK TABLES;
 /*!50001 SET character_set_results     = cp850 */;
 /*!50001 SET collation_connection      = cp850_general_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
-/*!50013 DEFINER=`ep_agent`@`localhost` SQL SECURITY DEFINER */
 /*!50001 VIEW `instocklisting` AS select `listing`.`DistributorName` AS `DistributorName`,`listing`.`Distributor_PartNum` AS `Distributor_PartNum`,`listing`.`ManufacturerName` AS `ManufacturerName`,`listing`.`Manufacturer_PartNum` AS `Manufacturer_PartNum`,`listing`.`Packaging` AS `Packaging`,`listing`.`UnitPrice` AS `UnitPrice`,`listing`.`StockQuantity` AS `StockQuantity`,`listing`.`EstShipTime` AS `EstShipTime`,`listing`.`LastUpdated` AS `LastUpdated` from `listing` where (`listing`.`StockQuantity` > 0) */
 /*!50002 WITH CASCADED CHECK OPTION */;
 /*!50001 SET character_set_client      = @saved_cs_client */;

@@ -428,7 +428,11 @@ def build_html():
     H.append(h3("3.5", "Database dump"))
     H.append('<p><code>DUMP/ep_sourcer_dump.sql</code> holds the loaded database as one self-contained file: the 12 '
              'tables with all their data, and both views. Running it on an empty schema restores the database in one '
-             'step, as an alternative to steps 1 to 4 of section 3.1. The dump was taken on Windows, where MySQL stores '
+             'step, as an alternative to steps 1 to 4 of section 3.1. MySQL Workbench 26.10, the version we used, no longer has '
+             'the Server &gt; Data Export screen, and its only export command, Dump to Disk (the MySQL Shell dump utility), '
+             'was unavailable in our installation. The dump was therefore made with <code>mysqldump</code>, the program that the Data Export '
+             'screen of earlier Workbench versions runs. The views in it name no owner, so they work on any server: whoever '
+             'restores the dump becomes their owner. The dump was taken on Windows, where MySQL stores '
              'table names in lower case, so it creates <code>bom</code>, <code>listing</code> and so on. On Windows or '
              'macOS the task files still find these tables, because table names are not case-sensitive there; on Linux '
              'the server needs <code>lower_case_table_names=1</code>.</p>')
