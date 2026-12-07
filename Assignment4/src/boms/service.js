@@ -123,7 +123,7 @@ export async function getWorkspace(bom) {
 
 async function requirePart(conn, manufacturer, mpn) {
   const [rows] = await conn.execute(
-    'SELECT Name FROM part WHERE ManufacturerName = ? AND Manufacturer_PartNum = ?',
+    'SELECT ManufacturerName, Manufacturer_PartNum, Name FROM part WHERE ManufacturerName = ? AND Manufacturer_PartNum = ?',
     [manufacturer, mpn],
   );
   if (!rows.length) throw invalid('That part is not in the catalogue.', { mpn: 'Pick a part from the catalogue search.' });
@@ -143,8 +143,12 @@ async function getLineQty(conn, bom, manufacturer, mpn, { lock = false } = {}) {
  * Add a catalogue part to the BOM. An existing line for the same part is a
  * 409 unless onDuplicate is 'merge' (add quantities) or 'skip'.
  */
-export async function addCatalogueLine(conn, bom, { manufacturer, mpn, quantity, onDuplicate }) {
-  await requirePart(conn, manufacturer, mpn);
+export async function addCatalogueLine(conn, bom, input) {
+  // Use the catalogue's spelling of the key (the collation is case-insensitive).
+  const part = await requirePart(conn, input.manufacturer, input.mpn);
+  const { quantity, onDuplicate } = input;
+  const manufacturer = part.ManufacturerName;
+  const mpn = part.Manufacturer_PartNum;
   const existing = await getLineQty(conn, bom, manufacturer, mpn, { lock: true });
   if (existing !== null) {
     if (onDuplicate === 'merge') {

@@ -39,7 +39,7 @@ export async function grantAccess(user, bomId, email, role) {
     if (!target) {
       throw invalid('No Part Sourcer account uses that email. Ask your teammate which email they sign in with.', { email: 'No account with this email.' });
     }
-    if (target.customer_email === bom.email) {
+    if (target.customer_email.toLowerCase() === bom.email.toLowerCase()) {
       throw conflict('owner_access', 'You already own this BOM.', { email: 'This is the owner.' });
     }
     await conn.execute(

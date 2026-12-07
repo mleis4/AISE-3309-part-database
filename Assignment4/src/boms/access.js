@@ -21,7 +21,7 @@ export async function resolveBom(bomId, user, runner = getPool(), { lock = false
   );
   const row = rows[0];
   if (!row) throw notFound('BOM not found.');
-  const role = row.CustomerEmail === user.customerEmail ? 'owner' : row.granted_role;
+  const role = row.CustomerEmail.toLowerCase() === user.customerEmail.toLowerCase() ? 'owner' : row.granted_role;
   if (!role) throw notFound('BOM not found.');
   return {
     bomId: row.bom_id,
