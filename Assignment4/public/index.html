@@ -60,6 +60,47 @@
       <div class="demo-board" id="demo-board" aria-live="polite"></div>
     </section>
 
+    <section class="ai-showcase" aria-labelledby="ai-title">
+      <div class="ai-head">
+        <h2 id="ai-title">AI that works from your catalogue, not guesses</h2>
+        <p>Paste a messy list, find a replacement for a part that ran out, or ask about the whole board. Every part number, price and stock figure comes from the database, and the answer links back to the BOM line it is about.</p>
+      </div>
+      <div class="ai-grid">
+        <article class="ai-card panel">
+          <h3 class="feature-title">Paste any parts list</h3>
+          <p>Notes, a datasheet table or a chat message become BOM rows matched to catalogue parts, with quantities per board.</p>
+          <div class="ai-mock" aria-hidden="true">
+            <div class="ai-paste mono">2x 10k 0603 1%<br>100nF 50V X7R 0402 ×6<br>BME280 sensor</div>
+            <div class="ai-arrow">↓</div>
+            <div class="ai-rows">
+              <div class="ai-row"><span class="mono">RC0603FR-0710KL</span><span class="badge badge-ok">Exact</span><b class="mono">2</b></div>
+              <div class="ai-row"><span class="mono">GRM155R71H104KE14D</span><span class="badge badge-ok">Exact</span><b class="mono">6</b></div>
+              <div class="ai-row"><span class="mono">BME280</span><span class="badge badge-ok">Exact</span><b class="mono">1</b></div>
+            </div>
+          </div>
+        </article>
+        <article class="ai-card panel">
+          <h3 class="feature-title">Find a substitute</h3>
+          <p>When a line is short, approved alternatives and spec matches are ranked by fit and stock, with the reason and any caveat.</p>
+          <div class="ai-mock" aria-hidden="true">
+            <div class="ai-sub ai-sub-out"><span class="mono">CL21A106KAYNNNE</span><span class="badge badge-bad">Short 260</span></div>
+            <div class="ai-sub ai-sub-pick">
+              <div class="ai-sub-top"><span class="mono">GRM21BR61E106KA73L</span><span class="badge badge-ok">Recommended</span></div>
+              <p>Same 10 µF, 25 V, X5R, 0805. 18,400 in stock at DigiKey.</p>
+              <span class="ai-btn">Swap to this part</span>
+            </div>
+          </div>
+        </article>
+        <article class="ai-card panel">
+          <h3 class="feature-title">Ask about your BOM</h3>
+          <p>The assistant checks stock, offers and the purchase plan before it answers, and cites the lines it used.</p>
+          <div class="ai-mock ai-chat" aria-hidden="true">
+            <div class="ai-bubble ai-q">What will stop me ordering 25 boards?</div>
+            <div class="ai-bubble ai-a">Two lines are short at 25 boards: the 10 µF capacitor <span class="line-chip">L3</span> and the crystal <span class="line-chip">L6</span>. Both have in-stock substitutes. Everything else ships from Mouser in one order.</div>
+          </div>
+        </article>
+      </div>
+    </section>
 
   </main>
   <script type="module" src="/js/landing.js?v=20261207e"></script>
