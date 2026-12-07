@@ -16,11 +16,42 @@ Use the same workflow whether you work by hand, use Claude Code, or use another 
 4. Make the change and run the smallest relevant test plus the affected browser flow. Use disposable MySQL data. If you touch multiple packages, coordinate the contract change first or split it into a small integration PR and a follow-on feature PR.
 5. Open the PR against `assignment4/engineering-part-sourcer`. Include proof in the description. Flag dependencies and anything the integration owner must check before merging. Mats and Anish control the coursework handoff and demo snapshot.
 
-## Local setup contract
+## First-time setup
 
-The app scaffold must document tested Node and MySQL versions, the exact `npm ci` and start commands, and how to restore the A3 dump (`Assignment3/DUMP/ep_sourcer_dump.sql` in the repository), apply A4 migrations, seed fixtures and provision local accounts. Until the scaffold lands, this repo contains planning files and the A3 baseline. Use the build status in Git rather than inferring readiness from this guide.
+Follow [SETUP.md](SETUP.md) (Mac and Windows, about 15 minutes). You need Node 22+ and MySQL 8. No AI key is required: the AI features fall back on their own, and the tests use a mock provider.
 
-Each contributor gets their own local database or unique disposable schema name. Keep individual database and Gemini values in `Assignment4/.env`. Commit safe defaults in `.env.example` only. Use a dedicated integration or preview database with prepared data for hosted trials. Run migrations against it with coordination.
+After every `git pull`:
+
+```sh
+cd Assignment4
+npm ci               # dependencies may have changed
+npm run db:migrate   # applies any new db/migrations/*.sql once, in order
+```
+
+## Run the tests
+
+Use a separate schema so tests never touch your demo data. Copy `.env` to `.env.test`, set `DB_NAME=ep_sourcer_test` there, then:
+
+```sh
+DOTENV_CONFIG_PATH=.env.test npm run db:setup -- --fresh --dump db/export/ep_sourcer_a4_dump.sql   # once
+DOTENV_CONFIG_PATH=.env.test npm run db:migrate                                                    # after pulls
+DOTENV_CONFIG_PATH=.env.test npm test                                                              # all tests
+DOTENV_CONFIG_PATH=.env.test node --test test/core.test.js                                         # one file
+```
+
+On Windows PowerShell, set the variable first: `$env:DOTENV_CONFIG_PATH=".env.test"`. All tests must pass before you open a PR.
+
+## Where to add things
+
+| You want to… | Put it in |
+| --- | --- |
+| Add an API endpoint | A router in `src/<area>/routes.js`; business rules in `src/<area>/service.js`. Read the user with `requireUser` and check the BOM role with `assertRole`/`lockForWrite` in `src/boms/access.js`. Validate input with `src/http/validate.js`. |
+| Change the schema | A new numbered file in `db/migrations/` (for example `004_your_change.sql`). Never edit a migration teammates have already applied. |
+| Add or change a page | The HTML shell in `public/`, the logic in `public/js/` or `public/js/panels/`. The CSP allows no inline scripts or `style=""` attributes, so set styles from JS or CSS classes. |
+| Add an AI feature | A file in `src/ai/features/` that calls the provider through `runAi` in `src/ai/run.js` with a JSON output schema (validated by `src/ai/schema.js`), a route in `src/ai/routes.js` behind `requireUser` and `aiRateLimit`, and a non-AI fallback for when no provider is configured. Test it with the mock provider (see `test/ai.test.js`). |
+| Add demo data | `db/seed/` (with a source in `db/seed/PROVENANCE.md`), then `npm run db:seed`. |
+
+Keep secrets (keys, passwords, `.env*` files) out of Git, screenshots and chat.
 
 ## Integration rules
 

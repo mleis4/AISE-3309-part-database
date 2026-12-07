@@ -101,9 +101,14 @@ To try sharing, add a second account the same way and use **Share** on a BOM.
 
 The **Rover Motor Controller** project uses real DigiKey/Mouser part numbers and shows a shortage, a no-offer part and a minimum-order case.
 
-## 7. Optional: Gemini "Review BOM"
+## 7. Optional: AI features (Claude or Gemini)
 
-Get a free key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey), put it in `.env` as `GEMINI_API_KEY=...`, and restart (`Ctrl+C`, `npm start`). Without a key the **Review BOM** tab still shows the SQL stock and price checks.
+Everything works without a key. To try the real AI features (smart paste import, substitute finder, the BOM assistant and **Review BOM**), add one key to `.env` and restart (`Ctrl+C`, `npm start`):
+
+- Claude: `ANTHROPIC_API_KEY=...` from [console.anthropic.com](https://console.anthropic.com) (paid, keep the limits in `.env.example`).
+- Gemini: `GEMINI_API_KEY=...` from [aistudio.google.com/apikey](https://aistudio.google.com/apikey) (create it in a project without billing for the free tier).
+
+`AI_PROVIDER=auto` picks Claude first, then Gemini. Set `AI_PROVIDER=off` to turn AI off even with a key. Use your own key and never commit `.env`.
 
 ---
 
@@ -135,6 +140,8 @@ Then set `DB_USER=eps` and `DB_PASSWORD=choose-a-password` in `.env`.
 ## For developers
 
 - Full repository checkout only (the ZIP has no `Assignment3/` folder): rebuild from the Assignment 3 dump instead of the export with `npm run db:setup -- --fresh`
-- Tests (use a throwaway `DB_NAME`): `npm test`
+- Tests: point a second env file at a throwaway schema, then `DOTENV_CONFIG_PATH=.env.test npm run db:setup -- --fresh --dump db/export/ep_sourcer_a4_dump.sql` once and `DOTENV_CONFIG_PATH=.env.test npm test`. Tests use a mock AI provider, so no key is needed.
+- After pulling: `npm ci` and `npm run db:migrate` (new files in `db/migrations/` are applied once, in order).
+- How to contribute (branches, adding a feature, PR checklist): [CONTRIBUTING.md](CONTRIBUTING.md)
 - Coursework ZIP: `npm run package` → `dist/AISE3309-Assignment04_Group6.zip`
 - More detail: [README](README.md) · [Architecture](ARCHITECTURE.md) · [Hosting checklist](docs/HOSTING.md)

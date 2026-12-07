@@ -84,13 +84,15 @@ src/auth/             Better Auth config, session → A3 customer mapping
 src/boms/             BOM ownership/roles, lines, selections, CSV import, purchasing
 src/sourcing/         Offer comparison and stock audit SQL, catalogue search
 src/sharing/          Collaborators, publication snapshots, Marketplace, copy
-src/review/           Gemini reviewer: facts, prompt, validation, quota
+src/review/           Review BOM: SQL facts, prompt, validation
+src/ai/                AI layer: provider interface (Claude, Gemini, mock), features
+                      (smart import, substitutes, assistant), quota and rate limits
 public/               HTML shells, CSS, browser modules (no build step)
-db/migrations/        001 Better Auth tables, 002 A4 additive schema
+db/migrations/        001 Better Auth tables, 002 A4 additive schema, 003 AI usage
 db/seed/              Verified catalogue and prepared projects
 db/export/            Fresh database export for the archive
 scripts/              setup-db, migrate, seed, provision-accounts, export-dump, package-zip
-test/                 node:test integration tests against MySQL
+test/                 node:test integration tests against MySQL (AI uses a mock provider)
 ```
 
 The two complex queries are `compareOffers` and `stockAudit` in [src/sourcing/queries.js](src/sourcing/queries.js).
