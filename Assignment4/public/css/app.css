@@ -610,3 +610,21 @@ a.market-card:hover .open-hint, a.market-card:focus-visible .open-hint { opacity
 }
 @media print { .assistant-launcher, .assistant-panel { display: none !important; } }
 body[data-bom-tab="assistant"] .assistant-launcher, body[data-bom-tab="assistant"] .assistant-panel { display: none !important; }
+
+/* Part reviews (public/js/reviews.js) */
+.part-badges { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .2rem; }
+.rating-btn { display: inline-flex; align-items: center; gap: .15rem; font: inherit; font-size: .8rem; padding: .1rem .5rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text-2); cursor: pointer; white-space: nowrap; }
+.rating-btn:hover, .rating-btn:focus-visible { border-color: var(--accent, currentColor); color: var(--text); }
+.stars { color: #c98a00; letter-spacing: .05em; }
+.reviews-dialog { width: min(680px, 95vw); }
+.review-summary { font-size: 1.1rem; }
+.review-hist { display: grid; grid-template-columns: max-content 1fr; gap: .25rem .75rem; align-items: center; margin: 0; }
+.review-hist dd { margin: 0; display: flex; align-items: center; gap: .4rem; }
+.review-hist meter { width: min(260px, 100%); }
+.review-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.review-item { border-top: 1px solid var(--line); padding-top: .6rem; }
+.review-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.review-text { margin: .3rem 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.star-input { border: 1px solid var(--line); border-radius: 10px; padding: .5rem .75rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+.star-input legend { padding: 0 .3rem; font-weight: 600; }
+.review-form textarea { width: 100%; }

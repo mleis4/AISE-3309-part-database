@@ -97,7 +97,11 @@ export async function searchParts({ q, mpn, category, limit = 25 }) {
     `SELECT p.ManufacturerName AS manufacturer, p.Manufacturer_PartNum AS mpn, p.Name AS name,
             p.Category AS category, p.Datasheet_link AS datasheetUrl,
             COUNT(l.Distributor_PartNum) AS offerCount, MIN(l.UnitPrice) AS fromPrice,
-            MAX(CASE WHEN x.source_type IS NOT NULL THEN 1 ELSE 0 END) AS verified
+            MAX(CASE WHEN x.source_type IS NOT NULL THEN 1 ELSE 0 END) AS verified,
+            (SELECT ROUND(AVG(r.StarRating), 1) FROM review r
+              WHERE r.ManufacturerName = p.ManufacturerName AND r.Manufacturer_PartNum = p.Manufacturer_PartNum) AS avgStarRating,
+            (SELECT COUNT(*) FROM review r
+              WHERE r.ManufacturerName = p.ManufacturerName AND r.Manufacturer_PartNum = p.Manufacturer_PartNum) AS reviewCount
        FROM part p
        LEFT JOIN listing l ON l.ManufacturerName = p.ManufacturerName AND l.Manufacturer_PartNum = p.Manufacturer_PartNum
        LEFT JOIN a4_listing_ext x ON x.DistributorName = l.DistributorName AND x.Distributor_PartNum = l.Distributor_PartNum
@@ -107,7 +111,11 @@ export async function searchParts({ q, mpn, category, limit = 25 }) {
       LIMIT ${Number(limit)}`,
     [...params, q || mpn || ''],
   );
-  return rows.map((r) => ({ ...r, offerCount: Number(r.offerCount), verified: Boolean(r.verified) }));
+  return rows.map((r) => ({
+    ...r, offerCount: Number(r.offerCount), verified: Boolean(r.verified),
+    // A2 derived attribute /AvgStarRating, one decimal, null without reviews
+    avgStarRating: r.avgStarRating === null ? null : Number(r.avgStarRating), reviewCount: Number(r.reviewCount),
+  }));
 }
 
 export async function listCategories() {
