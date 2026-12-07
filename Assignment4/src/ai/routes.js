@@ -9,7 +9,7 @@ import { aiRateLimit } from './ratelimit.js';
 import { getProvider } from './provider.js';
 import { extractParts } from './features/smart-import.js';
 import { findSubstitutes } from './features/substitutes.js';
-import { askAssistant } from './features/assistant.js';
+import { askAssistant, askCatalogue } from './features/assistant.js';
 
 /*
  * AI endpoints. Every route: signed in, burst-limited per account and IP,
@@ -58,4 +58,9 @@ aiRouter.post('/boms/:bomId/lines/:lineId/replace', requireUser, ah(async (req, 
 // Assistant chat over one BOM. Read-only tools; viewers may ask.
 aiRouter.post('/boms/:bomId/assistant', requireUser, aiRateLimit, ah(async (req, res) => {
   res.json(await askAssistant(req.user, req.params.bomId, req.body));
+}));
+
+// Catalogue questions when no BOM is open. Read-only catalogue tools only.
+aiRouter.post('/assistant', requireUser, aiRateLimit, ah(async (req, res) => {
+  res.json(await askCatalogue(req.user, req.body));
 }));

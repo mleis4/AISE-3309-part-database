@@ -111,7 +111,7 @@ Use the Google Gemini Developer API directly from the server so the user can use
 
 ## AI layer
 
-Four features share one layer in `src/ai/`: **smart paste import** (free-form text to BOM rows), **substitute finder** (per line), the **BOM assistant** (Ask tab, tool-using chat) and **Review BOM**.
+Four features share one layer in `src/ai/`: **smart paste import** (free-form text to BOM rows), **substitute finder** (per line), the **assistant** and **Review BOM**. The assistant is a tool-using chat in the BOM's Ask tab and in a corner panel on every signed-in page; the corner panel is scoped to the open BOM, a BOM the user picks, or the parts catalogue (`POST /api/assistant`, catalogue search and offer tools only).
 
 - **Providers** (`src/ai/providers/`): Claude (Anthropic SDK, structured outputs, adaptive effort), Gemini (REST, `responseJsonSchema`) and a mock for tests. All expose `session({system, tools, schema}).send(input)` returning `{text, json, toolCalls, usage}`; adapters keep native history so thinking blocks round-trip.
 - **Contracts**: every structured answer is checked against its JSON schema in `src/ai/schema.js`; unknown tools are rejected. Each feature has a versioned prompt (`smart-import@…`, `substitutes@…`, `assistant@…`, `review@…`).

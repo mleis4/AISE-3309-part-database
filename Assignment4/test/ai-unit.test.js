@@ -230,6 +230,9 @@ test('assistant input is bounded and answers resolve only real line aliases', as
   assert.deepEqual(segments[1], { type: 'line', lineId: 'c.x', label: 'BME280' });
   assert.ok(!segments.some((s) => s.type === 'text' && s.text.includes('[L42]')));
   assert.ok(segments.at(-1).text.includes('- one\ntwo'));
+  const bare = toSegments('Lines L1 and L7 are fine.', ctx);
+  assert.deepEqual(bare.segments.map((s) => s.type), ['text', 'line', 'text']);
+  assert.ok(bare.segments[2].text.includes('L7'), 'unknown bare alias stays as text');
 
   const badArgs = await runTool({ recheck: async () => {} }, { name: 'compare_offers', args: { line: 'L1', extra: 1 } });
   assert.match(badArgs.error, /Invalid arguments/);

@@ -326,3 +326,27 @@ test('assistant: bounded loop, unavailable states and input checks', async () =>
   assert.equal((await call('owner', 'POST', `/api/boms/${bomId}/assistant`, { question: '' })).status, 422);
   assert.equal((await call('outsider', 'POST', `/api/boms/${bomId}/assistant`, { question: 'Hi' })).status, 404);
 });
+
+test('assistant: catalogue mode without a BOM uses only catalogue tools', async () => {
+  useMock(({ input, tools, history }) => {
+    assert.deepEqual(tools.map((t) => t.name).sort(), ['part_offers', 'search_catalogue']);
+    if (history.length === 1) return { toolCalls: [{ name: 'search_catalogue', args: { query: 'IRLML6344' } }] };
+    if (history.length === 2) {
+      const hit = input[0].result.results[0];
+      return { toolCalls: [{ name: 'part_offers', args: { manufacturer: hit.manufacturer, mpn: hit.mpn, quantity: 50 } }, { name: 'part_offers', args: { manufacturer: 'Nobody', mpn: 'X1', quantity: 1 } }] };
+    }
+    assert.ok(Array.isArray(input[0].result.offers));
+    assert.equal(input[1].isError, true, 'unknown part reported back');
+    return { text: 'IRLML6344TRPBF is in stock. [L1] is not a thing here.' };
+  });
+  const { status, body } = await call('outsider', 'POST', '/api/assistant', { question: 'Find a logic-level MOSFET' });
+  assert.equal(status, 200);
+  assert.equal(body.status, 'ok');
+  assert.ok(body.segments.every((s) => s.type === 'text'), 'no line citations without a BOM');
+  assert.ok(body.steps.some((s) => s.startsWith('Compared offers for IRLML6344TRPBF')));
+  const [usage] = await query("SELECT * FROM a4_review_usage WHERE account_id = ? AND feature = 'assistant' ORDER BY usage_id DESC LIMIT 1", [users.outsider.id]);
+  assert.equal(usage.outcome, 'ok');
+  assert.equal(usage.bom_id, null);
+  const empty = await call('outsider', 'POST', '/api/assistant', { question: '   ' });
+  assert.equal(empty.status, 422);
+});

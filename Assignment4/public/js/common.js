@@ -202,6 +202,9 @@ export function renderTopbar(user, active) {
     el('a', { class: 'brand', href: user ? '/app' : '/' }, el('span', { class: 'brand-mark' }, brandMark()), 'Part Sourcer'),
     el('nav', { class: 'nav', 'aria-label': 'Main' }, nav),
     el('div', { class: 'nav-right' }, right)));
+  if (user && !document.body.dataset.noAssistant) {
+    import('/js/chat-widget.js?v=20261207f').then((m) => m.mountAssistant()).catch(() => { /* optional */ });
+  }
   if (!bar.dataset.scrollWatch) {
     bar.dataset.scrollWatch = '1';
     const onScroll = () => bar.classList.toggle('is-scrolled', window.scrollY > 4);

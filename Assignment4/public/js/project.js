@@ -1,5 +1,6 @@
 // Public read-only snapshot at /p/:token, with the Copy BOM flow.
-import { api, el, clear, toast, getMe, renderTopbar, showFieldErrors, formError, fmtInt, icon } from '/js/common.js?v=20261207e';
+import { api, el, clear, toast, getMe, renderTopbar, showFieldErrors, formError, fmtInt, icon } from '/js/common.js?v=20261207f';
+import { partCell } from '/js/part-icon.js?v=20261207f';
 
 const root = document.getElementById('project-root');
 const dialog = document.getElementById('copy-dialog');
@@ -72,7 +73,7 @@ function partsTable(lines) {
           el('span', { class: 'sr-only', text: ' (opens in a new tab)' }))
         : el('span', { text: l.supplier });
     return el('tr', {},
-      el('td', { class: 'part-cell' },
+      partCell(l,
         el('div', { class: 'mpn', text: l.mpn }),
         el('div', { class: 'sub', text: [l.manufacturer, l.name].filter(Boolean).join(' · ') })),
       el('td', { class: 'num', text: fmtInt(l.quantity) }),
@@ -89,7 +90,7 @@ function partsTable(lines) {
 }
 
 const COVERS = { Robotics: 'robotics', Power: 'power', Sensors: 'sensors', Audio: 'audio', IoT: 'iot', Tools: 'tools' };
-const coverSrc = (category) => `/img/market/${COVERS[category] || 'other'}.svg?v=20261207e`;
+const coverSrc = (category) => `/img/market/${COVERS[category] || 'other'}.svg?v=20261207f`;
 
 function renderProject() {
   document.title = `${project.title} · Part Sourcer`;
