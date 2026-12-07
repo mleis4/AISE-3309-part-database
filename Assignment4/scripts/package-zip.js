@@ -18,7 +18,7 @@ const run = (cmd, args, opts = {}) => {
 
 if (!process.argv.includes('--no-export')) run(process.execPath, ['scripts/export-dump.js']);
 
-const include = ['README.md', 'package.json', 'package-lock.json', '.env.example', 'vercel.json',
+const include = ['README.md', 'SETUP.md', 'package.json', 'package-lock.json', '.env.example', 'vercel.json',
   'src', 'public', 'api', 'db/migrations', 'db/seed', 'db/export', 'scripts', 'test', 'docs',
   'ARCHITECTURE.md', 'DELIVERY.md', 'WORK-PACKAGES.md', 'CONTRIBUTING.md', 'AGENTS.md'].filter((p) => existsSync(path.join(root, p)));
 mkdirSync(outDir, { recursive: true });

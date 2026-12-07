@@ -4,6 +4,8 @@ Group 6 (AISE 3309). A parts sourcing workspace for student engineering teams: b
 
 Planning docs: [Architecture](ARCHITECTURE.md) · [Delivery and demo](DELIVERY.md) · [Work packages](WORK-PACKAGES.md) · [Contributing](CONTRIBUTING.md) · [Claude handoff](CLAUDE-HANDOFF.md) · [Seed provenance](db/seed/PROVENANCE.md)
 
+> **New here?** Follow [SETUP.md](SETUP.md): step-by-step for Mac and Windows, about 10 minutes.
+
 ## Tested versions
 
 | Component | Version tested |
