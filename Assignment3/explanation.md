@@ -153,7 +153,7 @@ ORDER BY p.ManufacturerName, p.Manufacturer_PartNum;
    - *Why not `LEFT JOIN ... WHERE StockQuantity IS NULL`?* That finds parts with no listing. Here the part has listings, all with stock 0, which needs a universal condition, hence NOT EXISTS.
    - *What would NOT IN do differently?* With a row-value NOT IN it works here because the key columns are NOT NULL; with nullable columns NOT IN returns no rows when the subquery contains a NULL, which is why NOT EXISTS is the safer habit.
 
-### Q6: Cheapest in-stock offer for every line of a BOM (scalar subquery)
+### Q6: Cheapest in-stock offer for each line of a BOM that has one (scalar subquery)
 
 ```sql
 SELECT bl.ManufacturerName, bl.Manufacturer_PartNum, bl.Quantity,
@@ -203,10 +203,10 @@ ORDER BY AltManufacturer;
 2. **Execution:** each SELECT is evaluated on its own (FROM, WHERE, SELECT), then UNION combines the two results and removes duplicate rows, then ORDER BY sorts the combined result.
 3. **Clauses:** constraint C4 stores each symmetric pair **once**, with the smaller part key as Part1. So the part we ask about can be on either side, and each SELECT reads one side. The two SELECTs must be **union-compatible**: same number of columns with compatible types. The output column names come from the first SELECT, which is why ORDER BY uses `AltManufacturer`. The constant column `StoredAs` only shows which side matched, for the report.
 3a. **Relational algebra:** ρ<sub>Alt(Man, Num, Name, StoredAs)</sub>(π<sub>Part2_ManufacturerName, Part2_PartNum, Name, 'Part2'</sub>(σ<sub>Part1=('onsemi','1N4148')</sub>(PartAlternative) ⋈<sub>Part2 = part key</sub> Part)) ∪ π<sub>Part1_ManufacturerName, Part1_PartNum, Name, 'Part1'</sub>(σ<sub>Part2=('onsemi','1N4148')</sub>(PartAlternative) ⋈<sub>Part1 = part key</sub> Part)
-4. **Constraints:** C4 is not enforced by MySQL (error 3823, see task3.sql), so `check_data.sql` checks the order with the row comparison `(Part1_ManufacturerName, Part1_PartNum) < (Part2_ManufacturerName, Part2_PartNum)`. If a pair were stored twice in both directions, UNION would still return it once.
+4. **Constraints:** C4 is not enforced by MySQL (error 3823, see task3.sql), so `check_data.sql` checks the order with the row comparison `(Part1_ManufacturerName, Part1_PartNum) < (Part2_ManufacturerName, Part2_PartNum)`. If a pair were stored twice, once in each direction, it would appear twice, because the two rows differ in `StoredAs`; without that column, UNION would return it once.
 5. **TA questions**
    - *Why not store both directions and avoid the UNION?* Each fact would be stored twice and could become inconsistent (one direction deleted, the other kept). Storing once is the A2 design.
-   - *UNION vs UNION ALL?* UNION removes duplicates (a sort or hash step); UNION ALL keeps them. Duplicates are not possible here, but UNION states the intent.
+   - *UNION vs UNION ALL?* UNION removes duplicates (a sort or hash step); UNION ALL keeps them. Here the two SELECTs can never return the same row, because the constant `StoredAs` differs between them, and neither SELECT returns a part twice, because (Part1, Part2) is the key of PartAlternative. So UNION ALL would give the same result without the duplicate-removal step. UNION was kept because it matches ∪ in relational algebra, which returns a set; UNION ALL would be the cheaper choice.
 
 ---
 

@@ -43,7 +43,7 @@ DROP TABLE IF EXISTS Customer;
 CREATE TABLE Customer (
     Email        VARCHAR(254) NOT NULL,
     Username     VARCHAR(30) NOT NULL,
-    Password     VARCHAR(255) NOT NULL,  -- a salted hash, never plain text
+    Password     VARCHAR(255) NOT NULL,  -- a password hash, never plain text
     FirstName    VARCHAR(50) NOT NULL,
     LastName     VARCHAR(50) NOT NULL,
     HouseAddress VARCHAR(100) NOT NULL,

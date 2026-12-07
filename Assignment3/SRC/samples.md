@@ -150,7 +150,7 @@ Lines in the showcase customer's cart.
 
 ## Review
 
-Reviews of the generic part Vishay 1N4148, then the showcase customer's reviews.
+Reviews of the generic part Vishay 1N4148 (the showcase customer's reviews are added only if there are fewer than five).
 
 | CustomerEmail | ManufacturerName | Manufacturer_PartNum | ReviewText | StarRating |
 |---|---|---|---|---|

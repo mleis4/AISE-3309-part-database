@@ -61,7 +61,7 @@
  },
  {
   "comments": "-- Customer",
-  "sql": "CREATE TABLE Customer (\n    Email        VARCHAR(254) NOT NULL,\n    Username     VARCHAR(30) NOT NULL,\n    Password     VARCHAR(255) NOT NULL,  -- a salted hash, never plain text\n    FirstName    VARCHAR(50) NOT NULL,\n    LastName     VARCHAR(50) NOT NULL,\n    HouseAddress VARCHAR(100) NOT NULL,\n    UnitNum      VARCHAR(10),\n    City         VARCHAR(50) NOT NULL,\n    Province     VARCHAR(50) NOT NULL,\n    Country      VARCHAR(56) NOT NULL,\n    PostCode     VARCHAR(10) NOT NULL,\n    CONSTRAINT pk_Customer PRIMARY KEY (Email),\n    CONSTRAINT ak_Customer_1 UNIQUE (Username)\n);",
+  "sql": "CREATE TABLE Customer (\n    Email        VARCHAR(254) NOT NULL,\n    Username     VARCHAR(30) NOT NULL,\n    Password     VARCHAR(255) NOT NULL,  -- a password hash, never plain text\n    FirstName    VARCHAR(50) NOT NULL,\n    LastName     VARCHAR(50) NOT NULL,\n    HouseAddress VARCHAR(100) NOT NULL,\n    UnitNum      VARCHAR(10),\n    City         VARCHAR(50) NOT NULL,\n    Province     VARCHAR(50) NOT NULL,\n    Country      VARCHAR(56) NOT NULL,\n    PostCode     VARCHAR(10) NOT NULL,\n    CONSTRAINT pk_Customer PRIMARY KEY (Email),\n    CONSTRAINT ak_Customer_1 UNIQUE (Username)\n);",
   "response": "Query OK, 0 rows affected (0.109 sec)"
  },
  {

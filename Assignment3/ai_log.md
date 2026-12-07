@@ -41,6 +41,52 @@ The work was done in one session, following the agent specs in `.claude/agents/`
 
 **Notes for the group:** this Workbench version's Output panel lists responses as `#n: OK, …` without the statement text, so each Output screenshot shows the script above it. The 1451 message in `t5_output.png` is cut at the right edge (the error number is visible). Schema `ep_sourcer` now exists on the server with the loaded data and both views.
 
+## 2026-12-06: Report and archive fixes after a strict review (Claude Code)
+
+**Asked:** "fix the issues in the pdf and zip right now", leaving out the team contributions and anything that needs all five members' approval.
+
+**What was changed:**
+- `SCHEMA_CHANGES.md` (report section 0): removed the note-to-self "The A3 report should say so…"; row 2 no longer mentions a "C3 trigger"; rows 1 and 4 now say their section numbers are from the A2 report.
+- `build_report.py`:
+  - added section 0.1, a per-relation normal-form table built from `RELS`, and a paragraph on redundancy and denormalization; the no-triggers section is now 0.2;
+  - added a note at the start of section 1 that text responses come from `ep_sourcer_test` (mysql client) and screenshots from `ep_sourcer` (Workbench);
+  - stopped printing each file's header comment twice (Tasks 1, 2, 5, 6);
+  - corrected section 3.1 (7 BOMLine tuples, not 5; 21,772 generated tuples, not "about 24,000") and the size paragraph in 3.3;
+  - replaced the yellow dump placeholder in 3.5 with a plain description;
+  - fixed the t1_create caption (the Output panel shows "OK" lines, not "0 row(s) affected");
+  - section 7 now says TIMESTAMP literals appear only in the generated load script;
+  - finds Chrome on macOS too, and builds file URLs for both Windows and macOS paths.
+- `SRC/generate_data.py` and `SRC/samples.md`: the Review sample caption now matches the five rows shown. Only the caption string changed; the generator was not rerun, so `load_data.sql` is unchanged.
+- `SQL/task8.sql` (a comment only), `responses/task8.json` (the same comment) and `explanation.md`: the expected 1369 message now reads `'<schema>.InStockListing'` instead of naming the test database.
+- The PDF was rebuilt (56 pages). The zip was rebuilt with `python package.py --with-explanation`, so `explanation.md` and `ai_log.md` are included.
+
+**How the output was checked:** every page of the new PDF was rendered and the changed pages were viewed. A text search finds no "Placeholder", "24,000", "5 BOMLine" or "C3 trigger", and each file header appears once. No SQL statement was changed and no database was touched; recorded server responses are unchanged.
+
+**Not done (left for the group):** team contributions (section 9); a Workbench Data Export to replace the mysqldump file in `DUMP/`; the wording of the AI-use statement (section 8), which should match this log; and any change to the Task 2, Q6 or M1 SQL, because those would need rerunning and new screenshots.
+
+## 2026-12-06: Wording fixes after the second review (Claude Code)
+
+**Asked:** "make the changes to the other parts that are just wording editting".
+
+**What was changed (wording only):**
+- `SRC/build_ddl.py`, `SQL/task3.sql`, `responses/task3.json`: the Customer.Password comment now says "a password hash" instead of "a salted hash", since the Task 2 value is an unsalted SHA-256. The line count is unchanged, and rerunning `build_ddl.py` gives a byte-identical `task3.sql`.
+- `SQL/task8.sql` and `responses/task8.json`: the header now points to "explanation.md (Task 6 section)" instead of a "section V" that does not exist.
+- `explanation.md`:
+  - The Q6 heading now says "each line of a BOM that has one" in stock.
+  - Q7 point 4 wrongly said a pair stored in both directions would come back once. Because the two rows differ in StoredAs, it would come back twice; this is now corrected.
+  - The UNION vs UNION ALL answer now says why UNION ALL would give the same result.
+- `build_report.py`:
+  - The Q6 row of the query table now matches the new Q6 heading.
+  - The t5_output caption explains the 1451 line cut at the panel edge and the message MySQL itself cuts after "ON DELETE RE".
+  - Section 3.5 notes that the dump's table names are lower case and when that matters.
+  - The section 7 intro now says which rows are marked `-- MySQL-specific:` and which are ISO features kept as comments.
+
+**Not changed:**
+- The Q6 and Q7 comments in `task6.sql`, because those lines are visible in the Workbench screenshots.
+- All SQL statements and recorded responses. No database was touched.
+
+**How the output was checked:** the PDF was rebuilt (still 56 pages) and pages 26, 45 and 54 were viewed. A text search finds no "salted" or "section V".
+
 ## 2026-12-06: team contributions in the report
 
 **Asked:** "add contributions to the report".
@@ -50,3 +96,11 @@ The work was done in one session, following the agent specs in `.claude/agents/`
 **How the output was checked:** the rebuilt HTML no longer contains "[to be completed by the group]".
 
 **Notes for the group:** these entries are a draft based on the planned split. Each member should correct their own entry before submission.
+
+## 2026-12-06: Restored a comment to match its screenshot (Claude Code)
+
+**Asked:** fix "The p.50 code listing doesn't match its screenshot."
+
+**What was changed:** the first round of fixes (above) had changed the expected 1369 message in the line 114 comment of `SQL/task8.sql` to `'<schema>.InStockListing'`. That line is visible in `t6_modify.png`, which shows the original `'ep_sourcer_test.InStockListing'`. The comment was restored to the original in `SQL/task8.sql`, in `responses/task8.json` (the same comment) and in `explanation.md` (which quotes the recorded error). The note at the start of report section 1 already explains why the text output names `ep_sourcer_test`.
+
+**How the output was checked:** line 114 of `task8.sql` was compared with the screenshot. These three files now differ from main only in changes that appear in no screenshot. The PDF was rebuilt and page 50 was viewed.

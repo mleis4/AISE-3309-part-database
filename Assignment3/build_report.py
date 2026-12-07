@@ -184,8 +184,9 @@ def md_section(md, start, stop=None):
 # add <name>_2.png, <name>_3.png ...; they are embedded after the first one.
 SHOT_PLAN = [
     ("t1_create", "Task 1",
-     "Run task3.sql on an empty database. Action Output panel showing every CREATE TABLE and CREATE INDEX "
-     "with its response (0 row(s) affected)."),
+     "task3.sql run as one script. Output panel with one OK line per statement, in file order: #1 to #12 are "
+     "the DROP TABLE statements, #13 to #24 the CREATE TABLE statements in the order printed above, #25 and #26 "
+     "the two CREATE INDEX statements, and #27 the comment block at the end of the file."),
     ("t2_select1", "Task 2", "task4.sql: result grid of the 1st SELECT * FROM BOMLine (after INSERT 1)."),
     ("t2_select2", "Task 2", "task4.sql: result grid of the 2nd SELECT * FROM BOMLine (after INSERT 2)."),
     ("t2_select3", "Task 2", "task4.sql: result grid of the 3rd SELECT * FROM BOMLine (after INSERT 3)."),
@@ -203,7 +204,9 @@ SHOT_PLAN = [
     ("t5_m3", "Task 5", "task7.sql: result grid of the SELECT after M3 (182 carts, 1110 cart lines)."),
     ("t5_output", "Task 5",
      "task7.sql: Action Output panel for the whole file, showing the M1-M3 responses (rows affected) and the "
-     "M2b/M3b errors 3819 and 1451."),
+     "M2b/M3b errors 3819 and 1451. The 1451 line runs past the right edge of the panel; the recorded text of the same "
+     "response is under M3b in section 5. MySQL itself cuts that message off after \"ON DELETE RE\". The constraint "
+     "it names, fk_Listing_Part, is the ON DELETE RESTRICT foreign key from Listing to Part."),
     ("t6_create", "Task 6", "task8.sql: Action Output panel with the two CREATE VIEW responses."),
     ("t6_v1_query", "Task 6", "task8.sql: result grid of the query on BOMTotals."),
     ("t6_v2_query", "Task 6", "task8.sql: result grid of the query on InStockListing."),
@@ -229,7 +232,7 @@ def shot_slot(name):
         MISSING.append(name + ".png")
         return ('<div class="shot missing"><b>Screenshot needed: screenshots/%s.png</b><br>%s</div>'
                 % (name, esc(what)))
-    imgs = "".join('<img src="file:///%s">' % os.path.join(SHOTS, p + ".png").replace("\\", "/") for p in found)
+    imgs = "".join('<img src="%s">' % file_url(os.path.join(SHOTS, p + ".png")) for p in found)
     return '<div class="shot">%s<p class="shotlabel ok">Figure: MySQL Workbench, %s</p></div>' % (imgs, esc(what))
 
 
@@ -257,15 +260,6 @@ def file_blocks(name, slots=(), show_comments=True):
     return "\n".join(out)
 
 
-def header_comment(path):
-    lines = []
-    for line in read(path).splitlines():
-        if not line.startswith("--"):
-            break
-        lines.append(line)
-    return '<pre class="sql">%s</pre>' % esc("\n".join(lines))
-
-
 # ------------------------------------------------------------------------------
 # Report
 # ------------------------------------------------------------------------------
@@ -288,11 +282,35 @@ def build_html():
     # ---- 0. Schema evaluation
     H.append(h2("0.", "Final Schema Evaluation and Refinement"))
     H.append("<p>Assignment 3 starts with a final, critical evaluation of the Assignment 2 schema. The peer review "
-             "of Assignment 2 raised four points; the table records what changed and why. Every relation is still "
-             "in BCNF: the only new determinants are the changed alternate keys, and both are candidate keys.</p>")
+             "of Assignment 2 raised four points; the table records what changed and why. Section and table numbers "
+             "in this table refer to the Assignment 2 report.</p>")
     sc = read("SCHEMA_CHANGES.md")
     H.append(md_to_html(md_section(sc, "| # |", "## Implementation decision"), 2))
-    H.append(h3("0.1", "Implementation decision: no triggers"))
+    H.append(h3("0.1", "Normal forms of the final schema"))
+    H.append("<p>After these changes we checked every relation again. A relation is in BCNF when the determinant of "
+             "every non-trivial functional dependency is a candidate key; BCNF implies 3NF. The table lists the "
+             "candidate keys and the determinants of each relation of the final schema (the FDs are the ones in the "
+             "Assignment 2 FD diagrams, updated for the two changed alternate keys).</p>")
+    nf_rows = []
+    for r in a2.RELS:
+        keys = [r["pk"]] + r["aks"]
+        fds = a2.resolved_fds(r)
+        assert all(d in keys for d, _ in fds), r["name"]
+        nf_rows.append([r["name"], "<br>".join(esc(a2.paren(k)) for k in keys),
+                        "<br>".join(esc(a2.paren(d)) for d, _ in fds) or "None (all-key relation)",
+                        "BCNF"])
+    H.append(table(["Relation", "Candidate keys", "Determinants of non-trivial FDs", "Highest NF"], nf_rows,
+                   ["16%", "38%", "36%", "10%"]))
+    H.append("<p><b>Redundancy and denormalization.</b> Every determinant is a candidate key, so no fact is stored "
+             "twice and there are no update, insert or delete anomalies to remove; nothing is decomposed. We also "
+             "chose not to denormalize. The derived attributes (/NumberOfParts, /UnpricedParts and /TotalCost of BOM, "
+             "/Subtotal, /ShippingPrice and /TotalPrice of ShoppingCart, /AvgStarRating of Part) are not stored; "
+             "they are computed by queries and by the BOMTotals view (section 6). Storing /TotalCost in BOM would "
+             "save the join and aggregate of Q3, but the stored value would go out of date whenever a price, quantity "
+             "or selection changed, and with about 4,000 BOM lines the query is fast. The one design we considered that is "
+             "not in BCNF, BOMLine merged with BOMSelection, stays rejected for the reasons in section 3.3.3 of the "
+             "Assignment 2 report.</p>")
+    H.append(h3("0.2", "Implementation decision: no triggers"))
     H.append(md_to_html(md_section(sc, "## Implementation decision", "## Still to do").split("\n", 1)[1], 2))
 
     # ---- 1. Task 1
@@ -301,6 +319,11 @@ def build_html():
              "same definition of the relations (<code>RELS</code>) that produced the Assignment 2 diagrams, so the table "
              "names, keys and foreign keys cannot drift from the design. The script adds what Assignment 2 left "
              "open: data types, NOT NULL, CHECK constraints and indexes.</p>")
+    H.append("<p><b>How the responses were recorded.</b> The text under each statement is the server's response, "
+             "recorded with the mysql command-line client in a scratch database named <code>ep_sourcer_test</code>. "
+             "The Workbench screenshots were taken in a schema named <code>ep_sourcer</code>, built from the same "
+             "files in the same order. The two runs give the same results; only the schema name inside some error "
+             "messages differs.</p>")
     H.append(h3("1.1", "Design decisions"))
     H.append(table(["Decision", "Choice and reason"], [
         ["Data types", "VARCHAR for names, emails and part numbers (Email VARCHAR(254), the longest legal address); "
@@ -324,7 +347,6 @@ def build_html():
                      "form (CREATE ASSERTION or CHECK) and verified by SRC/check_data.sql (section 3.3)."],
     ], ["22%", "78%"]))
     H.append(h3("1.2", "CREATE TABLE statements and responses"))
-    H.append(header_comment("SQL/task3.sql"))
     recs = responses("task3")
     drops = [r for r in recs if r["sql"].startswith("DROP")]
     H.append('<div class="stmt"><pre class="sql">%s</pre>%s</div>' % (
@@ -353,7 +375,6 @@ def build_html():
              "different order; (3) <code>INSERT ... SELECT</code>, where the new tuples are the result of a query. "
              "The file runs on the empty schema, before the bulk load, so each <code>SELECT *</code> is short. Its "
              "keys never occur in the generated data, so the load still succeeds afterwards.</p>")
-    H.append(header_comment("SQL/task4.sql"))
     H.append(file_blocks("task4", [("SELECT * FROM BOMLine", n, "t2_select%d" % n) for n in (1, 2, 3)]))
     H.append(shot_slot("t2_output"))
 
@@ -368,8 +389,8 @@ def build_html():
     H.append(h3("3.1", "How to rebuild the database"))
     H.append(table(["Step", "File", "What it does"], [
         ["1", "SQL/task3.sql", "Drops and creates the 12 tables and 2 indexes"],
-        ["2", "SQL/task4.sql", "Task 2 inserts (5 BOMLine tuples and their parents)"],
-        ["3", "SRC/load_data.sql", "Loads the generated data (about 24,000 tuples)"],
+        ["2", "SQL/task4.sql", "Task 2 inserts: 7 BOMLine tuples and their parents (1 Customer, 4 Part, 2 BOM)"],
+        ["3", "SRC/load_data.sql", "Loads the generated data (21,772 tuples)"],
         ["4", "SRC/check_data.sql", "Integrity checks: every count must be 0"],
         ["5", "SQL/task6.sql, task7.sql, task8.sql", "Tasks 4 to 6 (task7 and task8 end with ROLLBACK)"],
         ["or", "DUMP/ep_sourcer_dump.sql", "Restores the whole database, views included, in one step"],
@@ -382,16 +403,21 @@ def build_html():
              "<li>About 29% of BOM lines have no selected listing (non-zero /UnpricedParts); 41 BOMs have no lines at all; 69 customers have no BOM; 17 carts are empty.</li>"
              "<li>Shared-project titles repeat across customers (the AK is per customer).</li></ul>")
     H.append(h3("3.3", "Integrity checks and relation sizes"))
-    H.append("<p>Two relations hold thousands of tuples (Part, Listing, BOMLine, BOMSelection) and several hold hundreds "
-             "(Customer, BOM, Review, CartLine, PartAlternative). Part and BOM include the Task 2 rows.</p>")
+    H.append("<p>The handout asks for at least two relations with thousands of tuples and one with hundreds. Six hold "
+             "thousands (Listing, BOMLine, Part, BOMSelection, Review, CartLine) and five hold hundreds (BOM, "
+             "PartAlternative, Customer, ShoppingCart, SharedProject); Distributor has 15. Customer, Part, BOM and "
+             "BOMLine include the 14 tuples inserted by Task 2, so the database holds 21,786 tuples in all.</p>")
     H.append(file_blocks("check_data", [("SELECT 'Customer'", 1, "t3_counts")], show_comments=False))
     H.append(h3("3.4", "Sample records", pb=True))
     samples = read("SRC/samples.md")
     H.append(md_to_html(samples[samples.index("## Customer"):], 2))
     H.append(h3("3.5", "Database dump"))
-    H.append('<p><code>DUMP/ep_sourcer_dump.sql</code> holds the loaded database, including both views. '
-             '<span class="note">Placeholder: this copy was made with mysqldump by capture_responses.py. Replace it '
-             'with the Workbench export (Server &gt; Data Export, "Dump Structure and Data", self-contained file).</span></p>')
+    H.append('<p><code>DUMP/ep_sourcer_dump.sql</code> holds the loaded database as one self-contained file: the 12 '
+             'tables with all their data, and both views. Running it on an empty schema restores the database in one '
+             'step, as an alternative to steps 1 to 4 of section 3.1. The dump was taken on Windows, where MySQL stores '
+             'table names in lower case, so it creates <code>bom</code>, <code>listing</code> and so on. On Windows or '
+             'macOS the task files still find these tables, because table names are not case-sensitive there; on Linux '
+             'the server needs <code>lower_case_table_names=1</code>.</p>')
 
     # ---- 4. Task 4
     H.append(h2("4.", "Task 4: SQL Queries (SELECT)"))
@@ -405,7 +431,7 @@ def build_html():
         ["Q3", "BOM totals and unpriced lines for one customer", "LEFT OUTER JOIN + GROUP BY + COUNT/SUM/COALESCE", "9"],
         ["Q4", "Best-rated parts", "GROUP BY + HAVING on two aggregates", "16"],
         ["Q5", "Op-amps listed but out of stock everywhere", "correlated EXISTS and NOT EXISTS", "8"],
-        ["Q6", "Cheapest in-stock offer for each line of a BOM", "correlated scalar subquery with MIN", "7"],
+        ["Q6", "Cheapest in-stock offer for each line of a BOM that has one", "correlated scalar subquery with MIN", "7"],
         ["Q7", "Alternatives to a part, both directions", "UNION", "2"],
     ], ["6%", "40%", "44%", "10%"]))
     for n, r in enumerate(responses("task6"), start=1):
@@ -420,7 +446,6 @@ def build_html():
              "M2b and M3b fail on purpose to show a CHECK constraint and an ON DELETE RESTRICT foreign key rejecting "
              "a change. Each command sits between SELECTs that show its effect. The file runs in one transaction that "
              "ends with ROLLBACK, so it can be rerun and the database stays equal to the dump.</p>")
-    H.append(header_comment("SQL/task7.sql"))
     H.append(file_blocks("task7", [("SELECT bl.BOM_name", 1, "t5_m1"),
                                    ("SELECT COUNT(*) AS LCSCCapacitorListings", 2, "t5_m2"),
                                    ("SELECT COUNT(*) AS Carts", 2, "t5_m3")]))
@@ -431,7 +456,6 @@ def build_html():
     H.append("<p><b>BOMTotals</b> (not updatable) gives each BOM's /NumberOfParts, /UnpricedParts and /TotalCost. "
              "<b>InStockListing</b> (updatable, WITH CHECK OPTION) holds the listings that can be bought now. "
              "The script shows each CREATE VIEW, a query on each view, and modification attempts on both.</p>")
-    H.append(header_comment("SQL/task8.sql"))
     H.append(file_blocks("task8", [("CREATE VIEW InStockListing", 1, "t6_create"),
                                    ("SELECT sp.Title", 1, "t6_v1_query"),
                                    ("SELECT v.ManufacturerName", 1, "t6_v2_query")]))
@@ -443,9 +467,12 @@ def build_html():
     # ---- 7. ISO notes
     H.append(h2("7.", "Notes on ISO SQL"))
     H.append("<p>All statements use ISO SQL as covered in lectures: unquoted identifiers, ISO types, named constraints, "
-             "<code>DATE '...'</code> and <code>TIMESTAMP '...'</code> literals, <code>CURRENT_DATE</code>/"
-             "<code>CURRENT_TIMESTAMP</code>, <code>COALESCE</code> and <code>CAST</code>. The MySQL-specific features "
-             "below were unavoidable; each is marked <code>-- MySQL-specific:</code> in the files.</p>")
+             "<code>DATE '...'</code> literals (and <code>TIMESTAMP '...'</code> in the generated load script), <code>CURRENT_DATE</code>/"
+             "<code>CURRENT_TIMESTAMP</code>, <code>COALESCE</code> and <code>CAST</code>. The table lists every place "
+             "where the files depart from ISO SQL. DROP ... IF EXISTS and CREATE INDEX are MySQL syntax, and each use is "
+             "marked <code>-- MySQL-specific:</code>. CREATE DOMAIN, CREATE ASSERTION and the C4 CHECK are ISO features "
+             "that MySQL lacks or rejects, so their ISO form is kept as a comment next to the substitute. The last row "
+             "is about running the scripts rather than about SQL, and the header of each file says what to do.</p>")
     H.append(table(["Feature", "Where", "Why it is needed / ISO form"], [
         ["DROP TABLE IF EXISTS, DROP VIEW IF EXISTS", "task3.sql, task8.sql", "Lets the scripts be rerun. ISO has DROP TABLE/VIEW without IF EXISTS."],
         ["CREATE INDEX", "task3.sql", "Indexes are not part of ISO SQL (physical design), but CREATE INDEX is the form taught in the course."],
@@ -472,8 +499,16 @@ def build_html():
     return "\n".join(H)
 
 
+def file_url(path):
+    """file:// URL for an absolute Windows or macOS/Linux path."""
+    path = path.replace("\\", "/")
+    return "file://" + path if path.startswith("/") else "file:///" + path
+
+
 def find_browser():
-    return a2.find_browser()
+    mac = ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+           "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"]
+    return a2.find_browser() or next((c for c in mac if os.path.exists(c)), None)
 
 
 def print_pdf(browser):
@@ -481,7 +516,7 @@ def print_pdf(browser):
         f.write(build_html())
     subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     "--allow-file-access-from-files", "--print-to-pdf=" + OUT_PDF,
-                    "file:///" + OUT_HTML.replace("\\", "/")],
+                    file_url(OUT_HTML)],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 

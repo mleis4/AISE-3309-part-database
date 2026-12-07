@@ -605,7 +605,7 @@ def write_samples(d):
         ("BOMLine", lines, "Lines of the showcase customer's BOMs."),
         ("BOMSelection", sels, "The listing chosen for some of those lines; the other lines are unpriced."),
         ("CartLine", cartlines, "Lines in the showcase customer's cart."),
-        ("Review", reviews, "Reviews of the generic part Vishay 1N4148, then the showcase customer's reviews."),
+        ("Review", reviews, "Reviews of the generic part Vishay 1N4148 (the showcase customer's reviews are added only if there are fewer than five)."),
     ]
     out = ["# Task 3: sample records",
            "",

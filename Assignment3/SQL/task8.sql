@@ -4,7 +4,7 @@
 -- V1 BOMTotals is NOT updatable (joins, outer join, GROUP BY, aggregates).
 -- V2 InStockListing IS updatable (one base table, plain columns, simple
 -- WHERE) and uses WITH CHECK OPTION. The updatability of each is explained
--- in explanation.md (section V) with the ISO rules from C&B.
+-- in explanation.md (Task 6 section) with the ISO rules from C&B.
 --
 -- Several statements fail on purpose. In the mysql client run this file with
 -- --force; in Workbench, turn on "Continue SQL script execution on errors".
