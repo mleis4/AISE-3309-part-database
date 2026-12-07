@@ -96,3 +96,11 @@ The work was done in one session, following the agent specs in `.claude/agents/`
 **How the output was checked:** the rebuilt HTML no longer contains "[to be completed by the group]".
 
 **Notes for the group:** these entries are a draft based on the planned split. Each member should correct their own entry before submission.
+
+## 2026-12-06: Restored a comment to match its screenshot (Claude Code)
+
+**Asked:** fix "The p.50 code listing doesn't match its screenshot."
+
+**What was changed:** the first round of fixes (above) had changed the expected 1369 message in the line 114 comment of `SQL/task8.sql` to `'<schema>.InStockListing'`. That line is visible in `t6_modify.png`, which shows the original `'ep_sourcer_test.InStockListing'`. The comment was restored to the original in `SQL/task8.sql`, in `responses/task8.json` (the same comment) and in `explanation.md` (which quotes the recorded error). The note at the start of report section 1 already explains why the text output names `ep_sourcer_test`.
+
+**How the output was checked:** line 114 of `task8.sql` was compared with the screenshot. These three files now differ from main only in changes that appear in no screenshot. The PDF was rebuilt and page 50 was viewed.

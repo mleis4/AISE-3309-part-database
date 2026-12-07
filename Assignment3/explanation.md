@@ -326,7 +326,7 @@ WITH CHECK OPTION;
 - **Query on the view:** every in-stock offer for 1N4148, joined with Distributor for the shipping fee. Result: 6 offers, from $0.09 to $0.25.
 - **Modification attempts and responses:**
   1. INSERT of a DigiKey listing for onsemi 1N4148 with StockQuantity 500 → `Query OK, 1 row affected`. The follow-up SELECTs show the tuple both in the view **and in the base relation Listing**: an insert through a view is an insert into its base table.
-  2. INSERT of a listing with StockQuantity 0 → `ERROR 1369: CHECK OPTION failed '<schema>.instocklisting'`.
+  2. INSERT of a listing with StockQuantity 0 → `ERROR 1369: CHECK OPTION failed 'ep_sourcer_test.instocklisting'`.
   3. UPDATE setting that listing's StockQuantity to 0 → `ERROR 1369` again.
   4. UPDATE setting its price to 0.08 and stock to 450 → `Rows matched: 1  Changed: 1` (the row stays inside the view).
 - **Why it is updatable (ISO rules):**
