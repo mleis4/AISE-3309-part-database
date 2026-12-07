@@ -606,3 +606,4 @@ a.market-card:hover .open-hint, a.market-card:focus-visible .open-hint { opacity
   .assistant-panel { transform: none; }
 }
 @media print { .assistant-launcher, .assistant-panel { display: none !important; } }
+body[data-bom-tab="assistant"] .assistant-launcher, body[data-bom-tab="assistant"] .assistant-panel { display: none !important; }
