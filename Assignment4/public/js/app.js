@@ -1,6 +1,7 @@
 // My BOMs (/app) and Parts catalogue (/app/parts)
 import { api, el, clear, toast, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, playEnter } from '/js/common.js?v=20261207g';
 import { partCell } from '/js/part-icon.js?v=20261207g';
+import { ratingButton } from '/js/reviews.js?v=20261207g';
 
 const main = document.getElementById('main');
 const isParts = location.pathname === '/app/parts';
@@ -130,7 +131,8 @@ function partsTable(parts, { hasMore = false, qs = null } = {}) {
   const count = el('p', { class: 'muted small', text: countText(hasMore) });
   const row = (p) => el('tr', {},
         partCell(p, el('div', { class: 'mpn', text: p.mpn }), el('div', { class: 'sub', text: `${p.manufacturer} · ${p.name}` }),
-          p.verified ? el('span', { class: 'badge badge-accent', text: 'Verified listing' }) : null),
+          el('div', { class: 'part-badges' }, ratingButton(p, user),
+            p.verified ? el('span', { class: 'badge badge-accent', text: 'Verified listing' }) : null)),
         el('td', { class: 'hide-sm', text: p.category }),
         el('td', { class: 'num', text: fmtInt(p.offerCount) }),
         el('td', { class: 'num', text: p.fromPrice ? money(p.fromPrice) : '—' }),
@@ -173,7 +175,7 @@ async function showOffers(box, part) {
     el('input', { id: 'oq', name: 'quantity', type: 'number', min: 1, value: 10, class: 'qty-input' }),
     el('button', { class: 'btn', type: 'submit', text: 'Update' }));
   const out = el('div', { 'aria-live': 'polite' });
-  clear(box).append(el('div', { class: 'panel stack' }, el('h2', { text: `${part.manufacturer} ${part.mpn}` }), qtyForm, out));
+  clear(box).append(el('div', { class: 'panel stack' }, el('div', { class: 'row' }, el('h2', { text: `${part.manufacturer} ${part.mpn}` }), ratingButton(part, user)), qtyForm, out));
   const load = async () => {
     try {
       const data = await api('GET', `/api/offers?${new URLSearchParams({ manufacturer: part.manufacturer, mpn: part.mpn, quantity: qtyForm.elements.quantity.value })}`);

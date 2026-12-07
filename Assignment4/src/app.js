@@ -7,6 +7,7 @@ import { loadUser } from './auth/session.js';
 import { errorMiddleware, ah } from './http/errors.js';
 import { bomsRouter } from './boms/routes.js';
 import { sourcingRouter } from './sourcing/routes.js';
+import { reviewsRouter } from './sourcing/review-routes.js';
 import { sharingRouter } from './sharing/routes.js';
 import { purchasingRouter } from './boms/purchasing-routes.js';
 import { importRouter } from './boms/import-routes.js';
@@ -49,6 +50,7 @@ app.use('/api/boms', reviewRouter);
 app.use('/api/cart', cartRouter);
 app.use('/api', aiRouter);
 app.use('/api', sourcingRouter);
+app.use('/api', reviewsRouter);
 app.use('/api', sharingRouter);
 
 app.use('/api', (_req, res) => res.status(404).json({ code: 'not_found', message: 'Unknown API route.' }));
