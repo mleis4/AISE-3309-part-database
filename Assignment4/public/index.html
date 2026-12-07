@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Part Sourcer · Turn a parts list into an order you can place</title>
+  <meta name="description" content="Part Sourcer checks distributor stock at the order quantity, compares supplier totals including packaging and shipping, and hands off a grouped purchase list.">
+  <link rel="stylesheet" href="/css/app.css?v=20261207f">
+  <script src="/js/theme.js?v=20261207f"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="topbar" class="topbar"></header>
+  <main id="main" class="page">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-pcb"><svg class="pcb" viewBox="0 0 1440 640" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+<g class="pcb-traces"><path class="trace" pathLength="1" d="M1055 88 V60 L1015 20 H700"/><path class="trace" pathLength="1" d="M1075 88 V40 L1095 20 H1440"/><path class="trace" pathLength="1" d="M1095 202 V210 L1055 250 H960 V250"/><path class="trace" pathLength="1" d="M1115 202 V190 L1180 240 V265 H1192"/><path class="trace" pathLength="1" d="M950 312 V380 L900 430 H700 L660 470 H560"/><path class="trace" pathLength="1" d="M1225 368 V420 L1200 460 H882 V530"/><path class="trace" pathLength="1" d="M1328 276 H1380 L1410 226 V0"/><path class="trace" pathLength="1" d="M1328 318 H1400 L1440 340"/><path class="trace" pathLength="1" d="M820 530 H720 L680 570 V577 H652"/><path class="trace" pathLength="1" d="M548 577 H420 L390 547 H300 L270 577 H258"/><path class="trace" pathLength="1" d="M1252 520 H1180 L1140 560 H1032"/><path class="trace" pathLength="1" d="M1348 520 H1440"/><path class="trace" pathLength="1" d="M700 149 H620 L580 109 H0"/><path class="trace" pathLength="1" d="M744 149 H880 L920 109 V60 H980"/><path class="trace" pathLength="1" d="M120 590 V630"/><path class="trace" pathLength="1" d="M180 590 V640"/></g>
+<g class="pcb-parts"><rect class="body" x="1040" y="110" width="90" height="70" rx="3"/><circle class="silk-dot" cx="1052" cy="122" r="3.5"/><rect class="pad" x="1050" y="88" width="10" height="18" rx="1.5"/><rect class="pad" x="1050" y="184" width="10" height="18" rx="1.5"/><rect class="pad" x="1070" y="88" width="10" height="18" rx="1.5"/><rect class="pad" x="1070" y="184" width="10" height="18" rx="1.5"/><rect class="pad" x="1090" y="88" width="10" height="18" rx="1.5"/><rect class="pad" x="1090" y="184" width="10" height="18" rx="1.5"/><rect class="pad" x="1110" y="88" width="10" height="18" rx="1.5"/><rect class="pad" x="1110" y="184" width="10" height="18" rx="1.5"/><text class="silk" x="1040" y="78" text-anchor="start">U1</text><rect class="body" x="1210" y="250" width="100" height="100" rx="4"/><circle class="silk-dot" cx="1224" cy="264" r="4"/><rect class="pad" x="1222" y="232" width="7" height="14" rx="1.5"/><rect class="pad" x="1222" y="354" width="7" height="14" rx="1.5"/><rect class="pad" x="1192" y="262" width="14" height="7" rx="1.5"/><rect class="pad" x="1314" y="262" width="14" height="7" rx="1.5"/><rect class="pad" x="1236" y="232" width="7" height="14" rx="1.5"/><rect class="pad" x="1236" y="354" width="7" height="14" rx="1.5"/><rect class="pad" x="1192" y="276" width="14" height="7" rx="1.5"/><rect class="pad" x="1314" y="276" width="14" height="7" rx="1.5"/><rect class="pad" x="1250" y="232" width="7" height="14" rx="1.5"/><rect class="pad" x="1250" y="354" width="7" height="14" rx="1.5"/><rect class="pad" x="1192" y="290" width="14" height="7" rx="1.5"/><rect class="pad" x="1314" y="290" width="14" height="7" rx="1.5"/><rect class="pad" x="1264" y="232" width="7" height="14" rx="1.5"/><rect class="pad" x="1264" y="354" width="7" height="14" rx="1.5"/><rect class="pad" x="1192" y="304" width="14" height="7" rx="1.5"/><rect class="pad" x="1314" y="304" width="14" height="7" rx="1.5"/><rect class="pad" x="1278" y="232" width="7" height="14" rx="1.5"/><rect class="pad" x="1278" y="354" width="7" height="14" rx="1.5"/><rect class="pad" x="1192" y="318" width="14" height="7" rx="1.5"/><rect class="pad" x="1314" y="318" width="14" height="7" rx="1.5"/><rect class="pad" x="1292" y="232" width="7" height="14" rx="1.5"/><rect class="pad" x="1292" y="354" width="7" height="14" rx="1.5"/><rect class="pad" x="1192" y="332" width="14" height="7" rx="1.5"/><rect class="pad" x="1314" y="332" width="14" height="7" rx="1.5"/><text class="silk" x="1260" y="392" text-anchor="middle">U2</text><rect class="pad" x="820" y="520" width="16" height="20" rx="1.5"/><rect class="pad" x="866" y="520" width="16" height="20" rx="1.5"/><rect class="body" x="838" y="523" width="26" height="14" rx="2"/><text class="silk" x="851" y="510" text-anchor="middle">R4</text><rect class="pad" x="940" y="250" width="20" height="16" rx="1.5"/><rect class="pad" x="940" y="296" width="20" height="16" rx="1.5"/><rect class="body" x="943" y="268" width="14" height="26" rx="2"/><text class="silk" x="970" y="286" text-anchor="start">R7</text><circle class="body" cx="1300" cy="520" r="34"/><path class="silk-line" d="M1278 520h12M1284 514v12"/><rect class="pad" x="1252" y="512" width="14" height="16" rx="1.5"/><rect class="pad" x="1334" y="512" width="14" height="16" rx="1.5"/><text class="silk" x="1300" y="574" text-anchor="middle">C2</text><rect class="pad" x="700" y="140" width="14" height="18" rx="1.5"/><rect class="pad" x="730" y="140" width="14" height="18" rx="1.5"/><rect class="body" x="716" y="143" width="12" height="12" rx="1.5"/><text class="silk" x="722" y="128" text-anchor="middle">C5</text><circle class="th" cx="90" cy="590" r="9"/><circle class="th" cx="120" cy="590" r="9"/><circle class="th" cx="150" cy="590" r="9"/><circle class="th" cx="180" cy="590" r="9"/><circle class="th" cx="210" cy="590" r="9"/><circle class="th" cx="240" cy="590" r="9"/><rect class="silk-box" x="72" y="572" width="186" height="36" rx="3"/><text class="silk" x="72" y="562" text-anchor="start">J1</text><rect class="body" x="560" y="560" width="80" height="34" rx="17"/><rect class="pad" x="548" y="569" width="10" height="16" rx="1.5"/><rect class="pad" x="642" y="569" width="10" height="16" rx="1.5"/><text class="silk" x="600" y="552" text-anchor="middle">Y1</text><circle class="via" cx="700" cy="20" r="5.5"/><circle class="via" cx="960" cy="250" r="5.5"/><circle class="via" cx="560" cy="470" r="5.5"/><circle class="via" cx="1410" cy="226" r="5.5"/><circle class="via" cx="1440" cy="340" r="5.5"/><circle class="via" cx="258" cy="577" r="5.5"/><circle class="via" cx="990" cy="560" r="5.5"/><circle class="via" cx="0" cy="109" r="5.5"/><circle class="via" cx="980" cy="60" r="5.5"/></g>
+<g class="pcb-flow"><path class="flow flow-1" pathLength="100" d="M1115 202 V190 L1180 240 V265 H1192"/><path class="flow flow-2" pathLength="100" d="M1225 368 V420 L1200 460 H882 V530"/><path class="flow flow-3" pathLength="100" d="M548 577 H420 L390 547 H300 L270 577 H258"/><path class="flow flow-4" pathLength="100" d="M744 149 H880 L920 109 V60 H980"/></g>
+</svg></div>
+      <div class="hero-copy">
+        <h1 id="hero-title">Turn a parts list into an order you can actually place</h1>
+        <p class="lead">Part Sourcer checks stock at the quantity you would really order, compares supplier totals with packaging and shipping included, and groups the result into a purchase list per supplier.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="/marketplace">Browse Marketplace <svg class="icon arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-lg" id="secondary-cta" href="/sign-in">Sign in</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <figure class="hero-shot">
+          <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>partsourcer / rover-motor-controller</span></div>
+          <img src="/img/workspace.png" width="1280" height="800" alt="A BOM workspace showing part lines, a shortage audit with an amount short, and offers compared by estimated total.">
+        </figure>
+      </div>
+    </section>
+
+    <section class="features" aria-label="What Part Sourcer does">
+      <article class="feature panel">
+        <h2 class="feature-title">Stock audit at order quantity</h2>
+        <p>Minimums and pack multiples are applied first, then each listing's stock is checked against the quantity you would really order. Lines that cannot be filled show exactly how many are short.</p>
+      </article>
+      <article class="feature panel">
+        <h2 class="feature-title">Compare offers with packaging and shipping</h2>
+        <p>Offers are ranked by ordered quantity times unit price plus known fees, so a cheaper unit price on a full reel or a separate shipping charge does not hide the real total.</p>
+      </article>
+      <article class="feature panel">
+        <h2 class="feature-title">Share with your team</h2>
+        <p>Give teammates private Viewer or Editor access, publish a read-only link for anyone, or list the project in the Marketplace so others can copy it.</p>
+      </article>
+    </section>
+
+    <section class="demo panel" aria-labelledby="demo-title">
+      <div class="demo-copy">
+        <h2 id="demo-title">Lowest unit price vs. lowest total</h2>
+        <p>Change the quantity to see how minimum orders, pack sizes, stock and shipping decide which supplier is cheapest. The app applies the same rules to every BOM line.</p>
+        <label class="demo-label" for="demo-qty">Quantity needed <output id="demo-qty-out" for="demo-qty">40</output></label>
+        <input id="demo-qty" type="range" min="1" max="400" value="40" class="demo-range">
+        <p class="small muted">Example: a 10 µF 0805 ceramic capacitor from three suppliers.</p>
+      </div>
+      <div class="demo-board" id="demo-board" aria-live="polite"></div>
+    </section>
+
+    <section class="ai-showcase" aria-labelledby="ai-title">
+      <div class="ai-head">
+        <h2 id="ai-title">AI that works from your catalogue, not guesses</h2>
+        <p>Paste a messy list, find a replacement for a part that ran out, or ask about the whole board. Every part number, price and stock figure comes from the database, and the answer links back to the BOM line it is about.</p>
+      </div>
+      <div class="ai-grid">
+        <article class="ai-card panel">
+          <h3 class="feature-title">Paste any parts list</h3>
+          <p>Notes, a datasheet table or a chat message become BOM rows matched to catalogue parts, with quantities per board.</p>
+          <div class="ai-mock" aria-hidden="true">
+            <div class="ai-paste mono">2x 10k 0603 1%<br>100nF 50V X7R 0402 ×6<br>BME280 sensor</div>
+            <div class="ai-arrow">↓</div>
+            <div class="ai-rows">
+              <div class="ai-row"><span class="mono">RC0603FR-0710KL</span><span class="badge badge-ok">Exact</span><b class="mono">2</b></div>
+              <div class="ai-row"><span class="mono">GRM155R71H104KE14D</span><span class="badge badge-ok">Exact</span><b class="mono">6</b></div>
+              <div class="ai-row"><span class="mono">BME280</span><span class="badge badge-ok">Exact</span><b class="mono">1</b></div>
+            </div>
+          </div>
+        </article>
+        <article class="ai-card panel">
+          <h3 class="feature-title">Find a substitute</h3>
+          <p>When a line is short, approved alternatives and spec matches are ranked by fit and stock, with the reason and any caveat.</p>
+          <div class="ai-mock" aria-hidden="true">
+            <div class="ai-sub ai-sub-out"><span class="mono">CL21A106KAYNNNE</span><span class="badge badge-bad">Short 260</span></div>
+            <div class="ai-sub ai-sub-pick">
+              <div class="ai-sub-top"><span class="mono">GRM21BR61E106KA73L</span><span class="badge badge-ok">Recommended</span></div>
+              <p>Same 10 µF, 25 V, X5R, 0805. 18,400 in stock at DigiKey.</p>
+              <span class="ai-btn">Swap to this part</span>
+            </div>
+          </div>
+        </article>
+        <article class="ai-card panel">
+          <h3 class="feature-title">Ask about your BOM</h3>
+          <p>The assistant checks stock, offers and the purchase plan before it answers, and cites the lines it used.</p>
+          <div class="ai-mock ai-chat" aria-hidden="true">
+            <div class="ai-bubble ai-q">What will stop me ordering 25 boards?</div>
+            <div class="ai-bubble ai-a">Two lines are short at 25 boards: the 10 µF capacitor <span class="line-chip">L3</span> and the crystal <span class="line-chip">L6</span>. Both have in-stock substitutes. Everything else ships from Mouser in one order.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+  <script type="module" src="/js/landing.js?v=20261207f"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Published project · Part Sourcer</title>
+  <link rel="stylesheet" href="/css/app.css?v=20261207f">
+  <script src="/js/theme.js?v=20261207f"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="topbar" class="topbar"></header>
+  <main id="main" class="page">
+    <div id="project-root" aria-live="polite">
+      <p class="muted" id="project-loading">Loading project…</p>
+    </div>
+  </main>
+  <dialog id="copy-dialog" aria-labelledby="copy-title" aria-describedby="copy-explain">
+    <form id="copy-form" method="dialog" novalidate>
+      <div class="dialog-body">
+        <h2 id="copy-title">Copy BOM</h2>
+        <p class="muted" id="copy-explain">Your copy is private and owned by you. Supplier choices start empty so you can pick your own offers.</p>
+        <div class="field">
+          <label for="copy-name">Name of your private copy</label>
+          <input id="copy-name" name="name" type="text" required maxlength="100" autocomplete="off">
+          <span class="field-hint">Up to 100 characters. It must differ from your other BOM names.</span>
+        </div>
+      </div>
+      <div class="dialog-footer">
+        <button class="btn" type="button" id="copy-cancel">Cancel</button>
+        <button class="btn btn-primary" type="submit" id="copy-submit">Copy BOM</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="/js/project.js?v=20261207f"></script>
+</body>
+</html>

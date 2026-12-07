@@ -36,7 +36,7 @@ Use this layout as a starting point. Keep a behavior in one owning module and pu
 
 ## Data contract
 
-Restore [the A3 dump](../Assignment3/DUMP/ep_sourcer_dump.sql) into a disposable database, then apply additive A4 migrations. Run the A3 task scripts against an A3-only database first if diagnosing baseline behavior. The dump creates lower-case table names, so consistently use lower-case SQL table names for portable imports. Keep the original [A3 schema](../Assignment3/SQL/task3.sql), [documented invariants](../Assignment3/SCHEMA_CHANGES.md) and course artifacts in place.
+Restore the A3 dump (`Assignment3/DUMP/ep_sourcer_dump.sql` in the repository) into a disposable database, then apply additive A4 migrations. Run the A3 task scripts against an A3-only database first if diagnosing baseline behavior. The dump creates lower-case table names, so consistently use lower-case SQL table names for portable imports. Keep the original A3 schema (`Assignment3/SQL/task3.sql` in the repository), documented invariants (`Assignment3/SCHEMA_CHANGES.md` in the repository) and course artifacts in place.
 
 | Data | Contract |
 | --- | --- |
@@ -108,6 +108,17 @@ Use the contract below for parallel work. Agree and record changes in the integr
 **Review BOM** answers what needs attention before buying. Compute the audit concerns, price and packaging facts in SQL and application code first. Send Gemini the minimum row IDs, verified facts and optional priority such as “minimize vendors” or “need parts by Friday.” Return a brief summary and up to three findings with row IDs, referenced fact IDs and specific next actions. Deep link each finding to a row or **Compare offers**. Where no promised delivery date exists, keep timing framed as an estimate or a check to perform.
 
 Use the Google Gemini Developer API directly from the server so the user can use their AI Studio project. Select a text model with structured output verified against the project's free quota. Put the key and model in environment variables. One call per deliberate user action with bounded input and output, a timeout and account/global rate limits. Revalidate IDs, quantities and the current BOM revision. Treat imported names or notes as untrusted text. Keep pricing, permission decisions, picking a substitute and writes in the app. If Gemini is unavailable, preserve the computed review facts and present a useful retry message from the route. [Structured output](https://ai.google.dev/gemini-api/docs/structured-output) · [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing)
+
+## AI layer
+
+Four features share one layer in `src/ai/`: **smart paste import** (free-form text to BOM rows), **substitute finder** (per line), the **assistant** and **Review BOM**. The assistant is a tool-using chat in the BOM's Ask tab and in a corner panel on every signed-in page; the corner panel is scoped to the open BOM, a BOM the user picks, or the parts catalogue (`POST /api/assistant`, catalogue search and offer tools only).
+
+- **Providers** (`src/ai/providers/`): Claude (Anthropic SDK, structured outputs, adaptive effort), Gemini (REST, `responseJsonSchema`) and a mock for tests. All expose `session({system, tools, schema}).send(input)` returning `{text, json, toolCalls, usage}`; adapters keep native history so thinking blocks round-trip.
+- **Contracts**: every structured answer is checked against its JSON schema in `src/ai/schema.js`; unknown tools are rejected. Each feature has a versioned prompt (`smart-import@…`, `substitutes@…`, `assistant@…`, `review@…`).
+- **Grounding**: the model never decides facts. Specs come from a deterministic parser (`specs.js`), parts and prices from SQL (`catalogue.js`, same order-quantity rule as Compare offers). MPNs must appear in the pasted text, picks must be gathered candidates, money in prose must appear in the facts, and citations `[L3]` must name real lines.
+- **Safety**: untrusted text (pastes, names, notes, earlier chat) is wrapped in tags and escaped; the assistant re-checks BOM access before every tool call, with a turn cap, call cap and result size cap. Writes (swap a part, import rows) stay in normal app routes that check revision and role.
+- **Limits and cost**: in-memory sliding windows (12/min per account, 30/min per IP, `429` with `Retry-After`), durable hourly/daily quotas in `a4_review_usage`, and per-call provider, model, prompt version, tokens, cost and latency recorded there (`db/migrations/003_ai_usage.sql`).
+- **Degradation**: provider missing, over quota or failing never breaks the page; each feature has a deterministic fallback or a clear retry message.
 
 ## User experience
 

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marketplace · Part Sourcer</title>
+  <link rel="stylesheet" href="/css/app.css?v=20261207f">
+  <script src="/js/theme.js?v=20261207f"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="topbar" class="topbar"></header>
+  <main id="main" class="page">
+    <div class="page-header">
+      <div>
+        <h1>Marketplace</h1>
+        <p>Parts lists published by other teams. Open one to see its parts, then copy it into a private BOM.</p>
+      </div>
+    </div>
+    <form class="market-filters" id="market-filters" role="search" aria-label="Filter projects">
+      <div class="market-search">
+        <label class="sr-only" for="market-q">Search projects</label>
+        <input id="market-q" name="q" type="search" placeholder="Search by title or description" maxlength="100" autocomplete="off">
+      </div>
+      <div class="chips" id="market-categories" role="group" aria-label="Category"></div>
+    </form>
+    <p class="market-count small muted" id="market-status" aria-live="polite"></p>
+    <div id="market-results"></div>
+  </main>
+  <script type="module" src="/js/marketplace.js?v=20261207f"></script>
+</body>
+</html>
