@@ -74,6 +74,8 @@ const panelCtx = () => ({
 // ---------------------------------------------------------------- layout
 function render() {
   main.removeAttribute('aria-busy');
+  // The Ask tab is the same assistant, so the corner one steps aside there.
+  document.body.dataset.bomTab = activeTab;
   const catalogue = ws.lines.filter((l) => l.kind === 'catalogue');
   const drafts = ws.lines.filter((l) => l.kind === 'draft');
   const roleLabel = { owner: 'Owner', editor: 'Editor', viewer: 'Viewer' }[ws.role];
