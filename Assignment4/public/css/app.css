@@ -160,3 +160,67 @@ dialog::backdrop { background: rgba(16,24,40,.35); }
   .page { padding: 1rem .85rem 3rem; }
   .table .hide-sm { display: none; }
 }
+
+/* public pages */
+.skip-link { position: absolute; left: .75rem; top: -3rem; z-index: 50; background: var(--surface); color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: .4rem .75rem; font-weight: 600; }
+.skip-link:focus { top: .5rem; }
+.btn-lg { padding: .65rem 1.15rem; font-size: 1rem; }
+.btn-block { width: 100%; }
+.eyebrow { font-family: var(--mono); font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: .6rem; }
+.hero-copy h1 { max-width: 18ch; }
+.hero-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.25rem; }
+.hero-shot { margin: 0; aspect-ratio: 1280 / 800; }
+.hero-shot img { height: 100%; object-fit: cover; object-position: top left; }
+.hero.hero-solo { grid-template-columns: minmax(0, 760px); }
+.feature-title { font-size: 1rem; margin-bottom: .4rem; }
+.features .feature { padding: 1.1rem 1.2rem; }
+
+/* sign-in */
+.auth-page { padding-top: 3rem; }
+.auth-panel { padding: 1.5rem; }
+.auth-panel h1 { margin-bottom: .25rem; }
+.auth-panel form { margin-top: 1.25rem; }
+.auth-panel input { width: 100%; }
+.auth-note { margin: 1rem 0 0; }
+
+/* marketplace */
+.market-filters { display: flex; flex-direction: column; gap: .75rem; margin-bottom: .75rem; }
+.market-search input { width: 100%; max-width: 460px; }
+.chip { font: inherit; font-size: .88rem; font-weight: 550; padding: .3rem .8rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text-2); cursor: pointer; }
+.chip:hover { background: var(--surface-2); color: var(--text); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.market-count { min-height: 1.3rem; margin-bottom: .75rem; }
+.market-grid { align-items: stretch; }
+.market-card { min-height: 190px; }
+.market-card-title { font-size: 1.05rem; margin: 0; }
+.clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.skeleton-card { min-height: 190px; background: linear-gradient(90deg, var(--surface) 0%, var(--surface-2) 50%, var(--surface) 100%); background-size: 200% 100%; animation: skeleton 1.2s ease-in-out infinite; }
+@keyframes skeleton { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton-card { animation: none; } }
+.empty p { margin-bottom: .75rem; }
+.empty-error { border-color: var(--bad); color: var(--text-2); }
+
+/* public project */
+.project-head { align-items: flex-start; margin-bottom: 1.25rem; }
+.project-intro { flex: 1 1 520px; min-width: 0; }
+.project-intro h1 { margin: .5rem 0 .4rem; }
+.project-tags { gap: .4rem; }
+.project-desc { color: var(--text-2); max-width: 70ch; white-space: pre-line; }
+.project-actions { display: flex; flex-direction: column; align-items: flex-end; gap: .35rem; }
+.project-actions p { margin: 0; }
+.project-stats { margin-bottom: 1.5rem; }
+.section-title { font-size: 1.05rem; margin-bottom: .6rem; }
+.notice-page { max-width: 560px; margin: 3rem auto; padding: 2.5rem 1.5rem; }
+.notice-page h1 { color: var(--text); }
+.notice-actions { justify-content: center; }
+#copy-dialog { width: min(520px, 94vw); }
+#copy-dialog input { width: 100%; }
+
+@media (max-width: 860px) {
+  .hero h1 { font-size: 1.9rem; }
+  .project-actions { align-items: stretch; width: 100%; }
+  .auth-page { padding-top: 1.5rem; }
+  /* Shared top bar: flex: 1 on .nav cancels its width: 100%, so it never wrapped to its own row. */
+  .nav { flex-basis: 100%; }
+  .nav-right { margin-left: auto; }
+}
