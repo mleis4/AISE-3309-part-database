@@ -12,6 +12,7 @@ import { purchasingRouter } from './boms/purchasing-routes.js';
 import { importRouter } from './boms/import-routes.js';
 import { reviewRouter } from './review/routes.js';
 import { aiRouter } from './ai/routes.js';
+import { cartRouter } from './cart/routes.js';
 
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 
@@ -45,6 +46,7 @@ app.use('/api/boms', bomsRouter);
 app.use('/api/boms', purchasingRouter);
 app.use('/api/boms', importRouter);
 app.use('/api/boms', reviewRouter);
+app.use('/api/cart', cartRouter);
 app.use('/api', aiRouter);
 app.use('/api', sourcingRouter);
 app.use('/api', sharingRouter);
@@ -59,6 +61,7 @@ app.get('/marketplace', page('marketplace.html'));
 app.get('/p/:token', page('project.html'));
 app.get('/app', page('app.html'));
 app.get('/app/parts', page('app.html'));
+app.get('/app/cart', page('cart.html'));
 app.get('/app/boms/:bomId', page('bom.html'));
 
 app.use(express.static(PUBLIC_DIR, { index: false, maxAge: 0 }));

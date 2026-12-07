@@ -178,7 +178,7 @@ async function showOffers(box, part) {
     try {
       const data = await api('GET', `/api/offers?${new URLSearchParams({ manufacturer: part.manufacturer, mpn: part.mpn, quantity: qtyForm.elements.quantity.value })}`);
       const { renderOffers } = await import('/js/offers.js?v=20261207g');
-      clear(out).append(renderOffers(data));
+      clear(out).append(renderOffers(data, { cart: true }));
     } catch (err) { clear(out).append(el('div', { class: 'form-error', role: 'alert', text: err.message })); }
   };
   qtyForm.addEventListener('submit', (e) => { e.preventDefault(); load(); });

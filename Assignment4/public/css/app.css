@@ -610,3 +610,13 @@ a.market-card:hover .open-hint, a.market-card:focus-visible .open-hint { opacity
 }
 @media print { .assistant-launcher, .assistant-panel { display: none !important; } }
 body[data-bom-tab="assistant"] .assistant-launcher, body[data-bom-tab="assistant"] .assistant-panel { display: none !important; }
+
+/* Shopping cart */
+.nav-count { min-width: 1.2rem; padding: 0 .35rem; border-radius: 999px; background: var(--accent); color: var(--surface); font-size: .7rem; font-weight: 700; line-height: 1.2rem; text-align: center; }
+.cart-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.cart-group-head h2 { margin: 0; }
+.cart-sum { margin-left: auto; min-width: 16rem; }
+.cart-sum div { display: flex; justify-content: space-between; gap: 1.5rem; padding: .15rem 0; }
+.cart-sum .cart-total { border-top: 1px solid var(--line); margin-top: .3rem; padding-top: .45rem; font-weight: 700; }
+.cart-qty .field-error { margin-top: .25rem; }
+.cart-grand { display: flex; justify-content: flex-end; }
