@@ -50,39 +50,41 @@ pre.err { color: #a00000; }
 .note { background: #fff8e1; border-left: 3px solid #f9a825; padding: 5px 9px; margin: 8px 0; font-size: 9pt; }
 code { font-family: Consolas, 'Courier New', monospace; font-size: 8.5pt; }
 td code { font-size: 8pt; }
+.samples table { font-size: 8pt; }
+.samples th, .samples td { padding: 3px 4px; }
 </style></head><body>
 <div class="cover"><div class="banner">Western Engineering<br>Electrical and Computer Engineering</div><p class="ctitle">AISE 3309: Database Management Systems</p><p class="csub1">Assignment 03</p><p class="csub2">Database Implementation</p><table><tr><td><b>Group #:</b></td><td>6 (Lab 2, AISE 3309A 002)</td></tr><tr><td><b>Project Name:</b></td><td>Engineering Part Sourcer</td></tr><tr><th style="width:50%">Team Member Name</th><th>Team Member ID</th></tr><tr><td>1.&nbsp; Shaan Wrench</td><td>251422184</td></tr><tr><td>2.&nbsp; Mats Leis</td><td>251409940</td></tr><tr><td>3.&nbsp; Ayman Hossain</td><td>251430600</td></tr><tr><td>4.&nbsp; Samuel Huang</td><td>251418742</td></tr><tr><td>5.&nbsp; Anish Jami</td><td>251419182</td></tr></table></div>
 <p class="toctitle" style="page-break-before:always">Table of Contents</p>
 <div class="tr l1"><span>0. Final Schema Evaluation and Refinement</span><span class="dots"></span><span>3</span></div>
 <div class="tr l2"><span>0.1 Normal forms of the final schema</span><span class="dots"></span><span>3</span></div>
-<div class="tr l2"><span>0.2 Implementation decision: no triggers</span><span class="dots"></span><span>3</span></div>
+<div class="tr l2"><span>0.2 Implementation decision: no triggers</span><span class="dots"></span><span>4</span></div>
 <div class="tr l1"><span>1. Task 1: SQL Database Schema Creation</span><span class="dots"></span><span>5</span></div>
 <div class="tr l2"><span>1.1 Design decisions</span><span class="dots"></span><span>5</span></div>
 <div class="tr l2"><span>1.2 CREATE TABLE statements and responses</span><span class="dots"></span><span>6</span></div>
 <div class="tr l2"><span>1.3 DESCRIBE output for each relation</span><span class="dots"></span><span>11</span></div>
 <div class="tr l2"><span>1.4 Constraints not enforced by the DBMS</span><span class="dots"></span><span>13</span></div>
-<div class="tr l1"><span>2. Task 2: Basic Data Insertion</span><span class="dots"></span><span>14</span></div>
-<div class="tr l1"><span>3. Task 3: Substantial Data Loading</span><span class="dots"></span><span>20</span></div>
-<div class="tr l2"><span>3.1 How to rebuild the database</span><span class="dots"></span><span>20</span></div>
-<div class="tr l2"><span>3.2 Coverage of edge cases</span><span class="dots"></span><span>20</span></div>
-<div class="tr l2"><span>3.3 Integrity checks and relation sizes</span><span class="dots"></span><span>20</span></div>
-<div class="tr l2"><span>3.4 Sample records</span><span class="dots"></span><span>24</span></div>
-<div class="tr l2"><span>3.5 Database dump</span><span class="dots"></span><span>26</span></div>
-<div class="tr l1"><span>4. Task 4: SQL Queries (SELECT)</span><span class="dots"></span><span>27</span></div>
-<div class="tr l1"><span>5. Task 5: Data Modification Commands</span><span class="dots"></span><span>40</span></div>
-<div class="tr l1"><span>6. Task 6: View Creation and Evaluation</span><span class="dots"></span><span>46</span></div>
-<div class="tr l2"><span>6.1 Are the views updatable?</span><span class="dots"></span><span>52</span></div>
-<div class="tr l1"><span>7. Notes on ISO SQL</span><span class="dots"></span><span>54</span></div>
-<div class="tr l1"><span>8. AI Use</span><span class="dots"></span><span>55</span></div>
-<div class="tr l1"><span>9. Team Contribution Efforts</span><span class="dots"></span><span>56</span></div>
+<div class="tr l1"><span>2. Task 2: Basic Data Insertion</span><span class="dots"></span><span>15</span></div>
+<div class="tr l1"><span>3. Task 3: Substantial Data Loading</span><span class="dots"></span><span>21</span></div>
+<div class="tr l2"><span>3.1 How to rebuild the database</span><span class="dots"></span><span>21</span></div>
+<div class="tr l2"><span>3.2 Coverage of edge cases</span><span class="dots"></span><span>21</span></div>
+<div class="tr l2"><span>3.3 Integrity checks and relation sizes</span><span class="dots"></span><span>21</span></div>
+<div class="tr l2"><span>3.4 Sample records</span><span class="dots"></span><span>25</span></div>
+<div class="tr l2"><span>3.5 Database dump</span><span class="dots"></span><span>27</span></div>
+<div class="tr l1"><span>4. Task 4: SQL Queries (SELECT)</span><span class="dots"></span><span>28</span></div>
+<div class="tr l1"><span>5. Task 5: Data Modification Commands</span><span class="dots"></span><span>41</span></div>
+<div class="tr l1"><span>6. Task 6: View Creation and Evaluation</span><span class="dots"></span><span>48</span></div>
+<div class="tr l2"><span>6.1 Are the views updatable?</span><span class="dots"></span><span>54</span></div>
+<div class="tr l1"><span>7. Notes on ISO SQL</span><span class="dots"></span><span>56</span></div>
+<div class="tr l1"><span>8. AI Use</span><span class="dots"></span><span>57</span></div>
+<div class="tr l1"><span>9. Team Contribution Efforts</span><span class="dots"></span><span>58</span></div>
 <h2 class="sec pb">0.&nbsp; Final Schema Evaluation and Refinement</h2>
 <p>Assignment 3 starts with a final, critical evaluation of the Assignment 2 schema. The peer review of Assignment 2 raised four points; the table records what changed and why. Section and table numbers in this table refer to the Assignment 2 report.</p>
 <table width="100%" style="width:100%">
 <thead><tr><th>#</th><th>Peer feedback</th><th>Change</th><th>Effect on the schema</th></tr></thead><tbody>
-<tr><td>1</td><td>&quot;Part key: generic part numbers like 1N4148 are made by several manufacturers, so use (Manufacturer, Manufacturer_PartNum).&quot;</td><td>No change needed. The key was already (ManufacturerName, Manufacturer_PartNum) in RELS, and table 1.4 of the Assignment 2 report records the change from Assignment 1.</td><td>None</td></tr>
+<tr><td>1</td><td>&quot;Part key: generic part numbers like 1N4148 are made by several manufacturers, so use (Manufacturer, Manufacturer_PartNum).&quot;</td><td>No change needed. The submitted Assignment 2 report already uses the key (ManufacturerName, Manufacturer_PartNum), and its table 1.4 records the change from Assignment 1.</td><td>None</td></tr>
 <tr><td>2</td><td>&quot;C2 (one listing per distributor per part) is a shortcut: a distributor that sells a part as both cut tape and reel can&#x27;t store both.&quot;</td><td>Added the attribute <b>Listing.Packaging</b>. C2 is now &quot;at most one listing per distributor, part and packaging&quot;, and the AK of Listing is (DistributorName, ManufacturerName, Manufacturer_PartNum, Packaging).</td><td>Listing has a new column, and its AK and FD2 change. It is still in BCNF, since both determinants are candidate keys. C3 is unchanged: a BOM still selects at most one listing per part, and a distributor can now offer several packagings of that part to choose between.</td></tr>
 <tr><td>3</td><td>&quot;SharedProject.Title unique across all customers means two users can&#x27;t share projects with the same name.&quot;</td><td>The AK changed from Title to <b>(CustomerEmail, Title)</b>.</td><td>Titles are unique per customer only. FD2 of SharedProject changes, and it is still in BCNF.</td></tr>
-<tr><td>4</td><td>&quot;BCNF section is dense; add a short summary at the start.&quot;</td><td>Added a summary paragraph at the start of section 3.3.3 of the Assignment 2 report: everything is in BCNF, and why BOMLine and BOMSelection are kept separate.</td><td>Report text only</td></tr>
+<tr><td>4</td><td>&quot;BCNF section is dense; add a short summary at the start.&quot;</td><td>The Assignment 2 report was not resubmitted, so the summary is given in this report instead: section 0.1 lists the keys and determinants of every relation, confirms that all 12 are in BCNF, and says why BOMLine and BOMSelection stay separate.</td><td>Report text only</td></tr>
 </tbody></table>
 <h3>0.1&nbsp; Normal forms of the final schema</h3>
 <p>After these changes we checked every relation again. A relation is in BCNF when the determinant of every non-trivial functional dependency is a candidate key; BCNF implies 3NF. The table lists the candidate keys and the determinants of each relation of the final schema (the FDs are the ones in the Assignment 2 FD diagrams, updated for the two changed alternate keys).</p>
@@ -102,7 +104,8 @@ td code { font-size: 8pt; }
 <tr><td>CartLine</td><td>(CustomerEmail, DistributorName, Distributor_PartNum)</td><td>(CustomerEmail, DistributorName, Distributor_PartNum)</td><td>BCNF</td></tr>
 <tr><td>Review</td><td>(CustomerEmail, ManufacturerName, Manufacturer_PartNum)</td><td>(CustomerEmail, ManufacturerName, Manufacturer_PartNum)</td><td>BCNF</td></tr>
 </tbody></table>
-<p><b>Redundancy and denormalization.</b> Every determinant is a candidate key, so no fact is stored twice and there are no update, insert or delete anomalies to remove; nothing is decomposed. We also chose not to denormalize. The derived attributes (/NumberOfParts, /UnpricedParts and /TotalCost of BOM, /Subtotal, /ShippingPrice and /TotalPrice of ShoppingCart, /AvgStarRating of Part) are not stored; they are computed by queries and by the BOMTotals view (section 6). Storing /TotalCost in BOM would save the join and aggregate of Q3, but the stored value would go out of date whenever a price, quantity or selection changed, and with about 4,000 BOM lines the query is fast. The one design we considered that is not in BCNF, BOMLine merged with BOMSelection, stays rejected for the reasons in section 3.3.3 of the Assignment 2 report.</p>
+<p><b>Redundancy and denormalization.</b> For the FDs of our design, every determinant is a candidate key, so no relation repeats a fact through one of those FDs and nothing needs to be decomposed. One real-world dependency is left out of the design on purpose. In Canada a postal code normally belongs to one city and province (PostCode &rarr; City, Province, Country), so Customer stores, for example, &ldquo;Calgary, Alberta&rdquo; again for every customer with a T2P postal code. If this FD were declared, Customer would not be in 3NF, because City and Province would depend on the key Email only through PostCode. We keep the address in Customer as a deliberate denormalization, for three reasons. First, decomposing it needs a PostalCode(PostCode, City, Province, Country) relation that lists every code a customer might enter, or registration fails on a missing code. Second, the FD does not hold everywhere: a US ZIP code can cover several cities, and postal codes are reassigned. Third, the application enters and shows an address as one unit and never renames a city, so the update anomaly does not arise in practice, and the repeated values are a few short strings per customer. In the loaded data the dependency holds for all 300 customers, because the generator takes each postal code's first three characters from its city.</p>
+<p>We also chose not to store derived values. The derived attributes (/NumberOfParts, /UnpricedParts and /TotalCost of BOM, /Subtotal, /ShippingPrice and /TotalPrice of ShoppingCart, /AvgStarRating of Part) are not stored; they are computed by queries and by the BOMTotals view (section 6). Storing /TotalCost in BOM would save the join and aggregate of Q3, but the stored value would go out of date whenever a price, quantity or selection changed, and with about 4,000 BOM lines the query is fast. The one design we considered that is not in BCNF, BOMLine merged with BOMSelection, stays rejected for the reasons in section 3.3.3 of the Assignment 2 report.</p>
 <h3>0.2&nbsp; Implementation decision: no triggers</h3>
 <p>Section 2.4 of the A2 report says triggers will maintain C3, C5 and C7. In A3 the group uses <b>no triggers</b>, because the handout only asks us to &quot;consider&quot; them. Each constraint that the DBMS cannot enforce is handled as follows:</p>
 <table width="100%" style="width:100%">
@@ -822,7 +825,7 @@ UNION ALL SELECT &#x27;Review&#x27;, COUNT(*) FROM Review;</pre><pre class="out"
 12 rows in set (0.109 sec)</pre></div>
 <div class="shot"><img src="file:///Users/samuelhuang/Documents/GitHub/AISE-3309-part-database/Assignment3/screenshots/t3_counts.png"><p class="shotlabel ok">Figure: MySQL Workbench, check_data.sql: result grid of the final row-count query (tuples per relation).</p></div>
 <h3 class="pb">3.4&nbsp; Sample records</h3>
-<h4>Customer</h4>
+<div class="samples"><h4>Customer</h4>
 <p>The first row is the showcase customer that the rows below belong to.</p>
 <table width="100%" style="width:100%">
 <thead><tr><th>Email</th><th>Username</th><th>FirstName</th><th>LastName</th><th>HouseAddress</th><th>UnitNum</th><th>City</th><th>Province</th><th>Country</th><th>PostCode</th></tr></thead><tbody>
@@ -941,7 +944,7 @@ UNION ALL SELECT &#x27;Review&#x27;, COUNT(*) FROM Review;</pre><pre class="out"
 <tr><td>arjun.tremblay170@example.com</td><td>Vishay</td><td>1N4148</td><td>Fine for prototyping.</td><td>3</td></tr>
 <tr><td>sofia.singh15@example.com</td><td>Vishay</td><td>1N4148</td><td>NULL</td><td>5</td></tr>
 </tbody></table>
-<p>Customer.Password holds a mock SHA-256 hash and is left out of the sample above.</p>
+<p>Customer.Password holds a mock SHA-256 hash and is left out of the sample above.</p></div>
 <h3>3.5&nbsp; Database dump</h3>
 <p><code>DUMP/ep_sourcer_dump.sql</code> holds the loaded database as one self-contained file: the 12 tables with all their data, and both views. Running it on an empty schema restores the database in one step, as an alternative to steps 1 to 4 of section 3.1. The dump was taken on Windows, where MySQL stores table names in lower case, so it creates <code>bom</code>, <code>listing</code> and so on. On Windows or macOS the task files still find these tables, because table names are not case-sensitive there; on Linux the server needs <code>lower_case_table_names=1</code>.</p>
 <h2 class="sec pb">4.&nbsp; Task 4: SQL Queries (SELECT)</h2>

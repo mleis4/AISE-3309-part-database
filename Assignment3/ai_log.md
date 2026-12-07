@@ -104,3 +104,18 @@ The work was done in one session, following the agent specs in `.claude/agents/`
 **What was changed:** the first round of fixes (above) had changed the expected 1369 message in the line 114 comment of `SQL/task8.sql` to `'<schema>.InStockListing'`. That line is visible in `t6_modify.png`, which shows the original `'ep_sourcer_test.InStockListing'`. The comment was restored to the original in `SQL/task8.sql`, in `responses/task8.json` (the same comment) and in `explanation.md` (which quotes the recorded error). The note at the start of report section 1 already explains why the text output names `ep_sourcer_test`.
 
 **How the output was checked:** line 114 of `task8.sql` was compared with the screenshot. These three files now differ from main only in changes that appear in no screenshot. The PDF was rebuilt and page 50 was viewed.
+
+## 2026-12-06: Report fixes after the third review (Claude Code)
+
+**Asked:** fix the report-only issues found in a third review (items 3 to 6).
+
+**What was changed (report text and layout only):**
+- `build_report.py`, section 0.1: the paragraph no longer says "no fact is stored twice". It now names the real-world dependency PostCode → City, Province, Country in Customer, says that Customer would not be in 3NF if it were declared, and gives the reasons for keeping the address in Customer as a deliberate denormalization. The claim that the dependency holds in the loaded data was checked on all 300 generated customers (no postal code maps to two cities).
+- `SCHEMA_CHANGES.md` (report section 0):
+  - Row 1 no longer refers to `RELS`, a name from the code.
+  - Row 4 no longer says the summary was added to the Assignment 2 report, because that PDF was never rebuilt and does not contain it. It now points to section 0.1 of this report. The text of the submitted A2 PDF was searched to confirm both points.
+- `build_report.py`: the sample-record tables in section 3.4 use a slightly smaller font, so the Listing table no longer runs past the right edge of the page.
+
+**Not changed:** no SQL file, recorded response, screenshot or database.
+
+**How the output was checked:** the PDF and zip were rebuilt and the changed pages were viewed.
