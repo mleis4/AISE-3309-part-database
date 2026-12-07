@@ -15,7 +15,8 @@
     "db:seed": "node scripts/seed.js",
     "accounts:provision": "node scripts/provision-accounts.js",
     "test": "node --test --test-concurrency=1 test/*.test.js",
-    "package": "node scripts/package-zip.js"
+    "package": "node scripts/package-zip.js",
+    "db:export": "node scripts/export-dump.js"
   },
   "dependencies": {
     "better-auth": "^1.7.29",
