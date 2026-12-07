@@ -1,5 +1,5 @@
 // Public landing page: top bar plus a sign-in aware secondary action.
-import { getMe, renderTopbar, reveal, el } from '/js/common.js?v=20261207c';
+import { getMe, renderTopbar, reveal, el } from '/js/common.js?v=20261207d';
 
 reveal(document.querySelectorAll('.features .feature, .demo'));
 

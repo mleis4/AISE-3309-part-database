@@ -1,5 +1,5 @@
 // Offer comparison table shared by the Parts page and the BOM workspace.
-import { el, money, fmtInt } from '/js/common.js?v=20261207c';
+import { el, money, fmtInt } from '/js/common.js?v=20261207d';
 
 const safeUrl = (u) => { try { const x = new URL(u); return ['http:', 'https:'].includes(x.protocol) ? x.href : null; } catch { return null; } };
 
