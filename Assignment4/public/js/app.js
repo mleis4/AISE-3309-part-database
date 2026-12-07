@@ -12,7 +12,7 @@ if (isParts) renderParts(); else renderBoms();
 async function renderBoms() {
   document.title = 'My BOMs · Part Sourcer';
   const form = el('form', { class: 'row', novalidate: true },
-    el('div', { class: 'field' },
+    el('div', { class: 'field field-grow' },
       el('label', { for: 'new-name', class: 'sr-only', text: 'New BOM name' }),
       el('input', { id: 'new-name', name: 'name', type: 'text', maxlength: 100, required: true, placeholder: 'New BOM name, e.g. Rover drive board' })),
     el('div', { class: 'field' }, el('button', { class: 'btn btn-primary', type: 'submit', text: 'Create BOM' })));
@@ -23,8 +23,9 @@ async function renderBoms() {
     el('div', { class: 'page-header' },
       el('div', {}, el('h1', { text: 'My BOMs' }), el('p', { text: 'Create a parts list, copy one from the Marketplace, or open a BOM a teammate shared with you.' })),
       el('a', { class: 'btn', href: '/marketplace', text: 'Browse Marketplace' })),
-    el('div', { class: 'panel stack' }, el('h2', { class: 'h3', text: 'New BOM' }), form),
-    el('div', { class: 'stack' }, owned, shared));
+    el('div', { class: 'sections' },
+      el('div', { class: 'panel stack' }, el('h2', { class: 'h3', text: 'New BOM' }), form),
+      owned, shared));
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
