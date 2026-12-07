@@ -1,7 +1,7 @@
 // Smart paste import panel: paste any parts list, review the matched rows,
 // then hand them to the CSV import preview (which re-validates server-side).
 // mount(container, ctx, { onContinue(csv) }). textContent only (CSP).
-import { el, clear, fmtInt } from '/js/common.js?v=20261207e';
+import { el, clear, fmtInt } from '/js/common.js?v=20261207f';
 
 const PLACEHOLDER = [
   'Paste a parts list from an email, schematic export or spreadsheet, for example:',

@@ -1,5 +1,6 @@
 // My BOMs (/app) and Parts catalogue (/app/parts)
-import { api, el, clear, toast, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, playEnter } from '/js/common.js?v=20261207e';
+import { api, el, clear, toast, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, playEnter } from '/js/common.js?v=20261207f';
+import { partCell } from '/js/part-icon.js?v=20261207f';
 
 const main = document.getElementById('main');
 const isParts = location.pathname === '/app/parts';
@@ -129,7 +130,7 @@ function partsTable(parts) {
       el('thead', {}, el('tr', {}, el('th', { text: 'Part' }), el('th', { class: 'hide-sm', text: 'Category' }),
         el('th', { class: 'num', text: 'Offers' }), el('th', { class: 'num', text: 'From' }), el('th', { class: 'actions', text: '' }))),
       el('tbody', {}, parts.map((p) => el('tr', {},
-        el('td', { class: 'part-cell' }, el('div', { class: 'mpn', text: p.mpn }), el('div', { class: 'sub', text: `${p.manufacturer} · ${p.name}` }),
+        partCell(p, el('div', { class: 'mpn', text: p.mpn }), el('div', { class: 'sub', text: `${p.manufacturer} · ${p.name}` }),
           p.verified ? el('span', { class: 'badge badge-accent', text: 'Verified listing' }) : null),
         el('td', { class: 'hide-sm', text: p.category }),
         el('td', { class: 'num', text: fmtInt(p.offerCount) }),
@@ -148,7 +149,7 @@ async function showOffers(box, part) {
   const load = async () => {
     try {
       const data = await api('GET', `/api/offers?${new URLSearchParams({ manufacturer: part.manufacturer, mpn: part.mpn, quantity: qtyForm.elements.quantity.value })}`);
-      const { renderOffers } = await import('/js/offers.js?v=20261207e');
+      const { renderOffers } = await import('/js/offers.js?v=20261207f');
       clear(out).append(renderOffers(data));
     } catch (err) { clear(out).append(el('div', { class: 'form-error', role: 'alert', text: err.message })); }
   };

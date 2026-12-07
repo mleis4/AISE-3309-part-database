@@ -1,6 +1,7 @@
 // BOM workspace (/app/boms/:bomId): lines, stock audit, purchasing, import, review, sharing.
-import { api, el, clear, toast, escape, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, statusBadge, playEnter } from '/js/common.js?v=20261207e';
-import { renderOffers } from '/js/offers.js?v=20261207e';
+import { api, el, clear, toast, escape, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, statusBadge, playEnter } from '/js/common.js?v=20261207f';
+import { partCell } from '/js/part-icon.js?v=20261207f';
+import { renderOffers } from '/js/offers.js?v=20261207f';
 
 const main = document.getElementById('main');
 const bomId = location.pathname.split('/').filter(Boolean).pop();
@@ -61,6 +62,9 @@ async function mutate(method, path, body, okMessage) {
   }
 }
 
+// The corner assistant asks to show a line on this page.
+window.addEventListener('ps:go-line', (e) => panelCtx().goToLine(e.detail.lineId));
+
 const panelCtx = () => ({
   bomId, role: ws.role, getWorkspace: () => ws, reload, api, toast, escape,
   goToLine: (lineId) => { history.replaceState(null, '', `${location.pathname}#line-${lineId}`); switchTab('lines'); },
@@ -120,7 +124,7 @@ function renderTab(body) {
   if (!file) { activeTab = 'lines'; return renderLines(body); }
   const box = el('div');
   body.append(box);
-  import(`/js/panels/${file}.js?v=20261207e`).then((m) => { panels[file] = m.mount(box, panelCtx()); })
+  import(`/js/panels/${file}.js?v=20261207f`).then((m) => { panels[file] = m.mount(box, panelCtx()); })
     .catch(() => box.append(el('div', { class: 'form-error', text: 'This section failed to load. Refresh the page.' })));
 }
 
@@ -136,7 +140,7 @@ function renderImport(body) {
   const pasteBox = el('div', { hidden: importMode !== 'paste' });
   const csvBox = el('div', { hidden: importMode !== 'csv' });
   body.append(seg, pasteBox, csvBox);
-  const load = (file) => import(`/js/panels/${file}.js?v=20261207e`);
+  const load = (file) => import(`/js/panels/${file}.js?v=20261207f`);
   Promise.all([load('smart-import'), load('import')]).then(([smart, csv]) => {
     const csvPanel = csv.mount(csvBox, panelCtx());
     panels.import = csvPanel;
@@ -185,7 +189,7 @@ function lineRow(line) {
         el('div', { class: 'muted small', text: `${money(sel.unitPrice, sel.currency)} each` }))
     : el('span', { class: 'muted', text: 'Not chosen' });
   return el('tr', { id: `line-${line.id}` },
-    el('td', { class: 'part-cell' }, el('div', { class: 'mpn', text: line.mpn }), el('div', { class: 'sub', text: `${line.manufacturer} · ${line.name}` })),
+    partCell(line, el('div', { class: 'mpn', text: line.mpn }), el('div', { class: 'sub', text: `${line.manufacturer} · ${line.name}` })),
     el('td', { class: 'hide-sm', text: line.category }),
     el('td', { class: 'num' }, qtyCell),
     el('td', {}, selCell),
@@ -267,7 +271,7 @@ function searchTable(parts, onPick, pickLabel = 'Add') {
     const qty = el('input', { type: 'number', min: 1, value: 1, class: 'qty-input', 'aria-label': `Quantity of ${p.mpn}` });
     const already = inBom.has(`${p.manufacturer}|${p.mpn}`);
     return el('tr', {},
-      el('td', { class: 'part-cell' }, el('div', { class: 'mpn', text: p.mpn }), el('div', { class: 'sub', text: `${p.manufacturer} · ${p.name}` })),
+      partCell(p, el('div', { class: 'mpn', text: p.mpn }), el('div', { class: 'sub', text: `${p.manufacturer} · ${p.name}` })),
       el('td', { class: 'num hide-sm' }, `${fmtInt(p.offerCount)} offers`),
       el('td', { class: 'num' }, pickLabel === 'Add' ? qty : null),
       el('td', { class: 'actions' }, already && pickLabel === 'Add'
@@ -542,7 +546,7 @@ async function renderAudit(body) {
         el('th', { scope: 'col', class: 'num', text: 'Eligible offers' }), el('th', { scope: 'col', class: 'num', text: 'Short' }),
         el('th', { scope: 'col', class: 'actions', text: '' }))),
       el('tbody', {}, data.lines.map((l) => el('tr', {},
-        el('td', { class: 'part-cell' }, el('div', { class: 'mpn', text: l.mpn }), el('div', { class: 'sub', text: `${l.manufacturer} · ${l.name}` })),
+        partCell(l, el('div', { class: 'mpn', text: l.mpn }), el('div', { class: 'sub', text: `${l.manufacturer} · ${l.name}` })),
         el('td', {}, statusBadge(l.status, l.short)),
         el('td', { class: 'num', text: fmtInt(l.required) }),
         el('td', { class: 'num', text: l.bestStock === null ? '—' : fmtInt(l.bestStock) }),
