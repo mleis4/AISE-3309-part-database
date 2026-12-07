@@ -1,5 +1,5 @@
 // Sign-in page: Better Auth email/password with a safe same-origin return path.
-import { api, getMe, renderTopbar, showFieldErrors, formError } from '/js/common.js?v=20261207d';
+import { api, getMe, renderTopbar, showFieldErrors, formError } from '/js/common.js?v=20261207e';
 
 /** Only allow same-origin relative paths ("/x"), never "//host" or "/\host". */
 function safeNext(raw) {

@@ -7,7 +7,7 @@ import { query } from '../db/pool.js';
  */
 
 // 'stale': the BOM changed during the call and the result was discarded.
-const COUNTED = "outcome NOT IN ('no_key', 'quota', 'stale')";
+const COUNTED = "feature = 'review' AND outcome NOT IN ('no_key', 'quota', 'stale')";
 
 export async function recordUsage(accountId, bomId, outcome) {
   const res = await query('INSERT INTO a4_review_usage (account_id, bom_id, outcome) VALUES (?, ?, ?)', [accountId, bomId, outcome]);

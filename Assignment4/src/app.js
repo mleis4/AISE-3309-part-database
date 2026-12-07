@@ -11,6 +11,7 @@ import { sharingRouter } from './sharing/routes.js';
 import { purchasingRouter } from './boms/purchasing-routes.js';
 import { importRouter } from './boms/import-routes.js';
 import { reviewRouter } from './review/routes.js';
+import { aiRouter } from './ai/routes.js';
 
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public');
 
@@ -44,6 +45,7 @@ app.use('/api/boms', bomsRouter);
 app.use('/api/boms', purchasingRouter);
 app.use('/api/boms', importRouter);
 app.use('/api/boms', reviewRouter);
+app.use('/api', aiRouter);
 app.use('/api', sourcingRouter);
 app.use('/api', sharingRouter);
 

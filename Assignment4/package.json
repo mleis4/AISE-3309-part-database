@@ -16,9 +16,11 @@
     "accounts:provision": "node scripts/provision-accounts.js",
     "test": "node --test --test-concurrency=1 test/*.test.js",
     "package": "node scripts/package-zip.js",
-    "db:export": "node scripts/export-dump.js"
+    "db:export": "node scripts/export-dump.js",
+    "eval:smart-import": "node scripts/eval-smart-import.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "better-auth": "^1.7.29",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",

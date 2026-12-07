@@ -27,6 +27,16 @@ export const config = {
     perAccountPerHour: int('REVIEW_LIMIT_PER_HOUR', 5),
     globalPerDay: int('REVIEW_GLOBAL_LIMIT_PER_DAY', 200),
     timeoutMs: int('GEMINI_TIMEOUT_MS', 20000),
+    aiPerAccountPerHour: int('AI_LIMIT_PER_HOUR', 40),
+    aiGlobalPerDay: int('AI_GLOBAL_LIMIT_PER_DAY', 1000),
+  },
+  // Provider for smart import, substitutes and the assistant.
+  // auto: Claude when ANTHROPIC_API_KEY is set, else Gemini when GEMINI_API_KEY is set.
+  ai: {
+    provider: process.env.AI_PROVIDER || 'auto',
+    anthropicApiKey: process.env.ANTHROPIC_API_KEY || '',
+    anthropicModel: process.env.ANTHROPIC_MODEL || 'claude-opus-5-5',
+    timeoutMs: int('AI_TIMEOUT_MS', 45000),
   },
   isProduction: process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL),
 };

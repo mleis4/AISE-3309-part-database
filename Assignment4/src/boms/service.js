@@ -325,6 +325,52 @@ export async function setSelection(user, bomId, expectedRevision, line, sel) {
   });
 }
 
+/**
+ * Swap a catalogue line to a substitute part, keeping its quantity. The old
+ * line's chosen offer is cleared in the same transaction (A3 rule C3). If the
+ * substitute is already in the BOM the quantities are merged. When offer is
+ * given ({ distributor, sku }) it must be a listing of the substitute and is
+ * saved as the new line's chosen offer.
+ */
+export async function replaceLine(user, bomId, expectedRevision, line, target, offer = null) {
+  return withTransaction(async (conn) => {
+    const bom = await lockForWrite(conn, bomId, user, expectedRevision);
+    if (line.kind !== 'catalogue') throw invalid('Only catalogue lines can be swapped to a substitute.');
+    const qty = await getLineQty(conn, bom, line.manufacturer, line.mpn, { lock: true });
+    if (qty === null) throw notFound(GONE);
+    const part = await requirePart(conn, target.manufacturer, target.mpn);
+    if (part.ManufacturerName.toLowerCase() === line.manufacturer.toLowerCase()
+        && part.Manufacturer_PartNum.toLowerCase() === line.mpn.toLowerCase()) {
+      throw invalid('Choose a different part than the current one.');
+    }
+    await clearSelection(conn, bom, line.manufacturer, line.mpn);
+    await conn.execute(
+      `DELETE FROM bomline
+        WHERE CustomerEmail = ? AND BOM_name = ? AND ManufacturerName = ? AND Manufacturer_PartNum = ?`,
+      [bom.email, bom.name, line.manufacturer, line.mpn],
+    );
+    const existing = await getLineQty(conn, bom, part.ManufacturerName, part.Manufacturer_PartNum, { lock: true });
+    const lineId = await addCatalogueLine(conn, bom, {
+      manufacturer: part.ManufacturerName, mpn: part.Manufacturer_PartNum, quantity: qty, onDuplicate: 'merge',
+    });
+    let offerSaved = false;
+    if (offer && existing === null) {
+      const [listing] = await conn.execute(
+        `SELECT 1 FROM listing WHERE DistributorName = ? AND Distributor_PartNum = ?
+            AND ManufacturerName = ? AND Manufacturer_PartNum = ?`,
+        [offer.distributor, offer.sku, part.ManufacturerName, part.Manufacturer_PartNum],
+      );
+      if (!listing.length) throw invalid('That offer is not a listing for the substitute part.');
+      await conn.execute(
+        'INSERT INTO bomselection (CustomerEmail, BOM_name, DistributorName, Distributor_PartNum) VALUES (?, ?, ?, ?)',
+        [bom.email, bom.name, offer.distributor, offer.sku],
+      );
+      offerSaved = true;
+    }
+    return { bomId: bom.bomId, revision: bom.revision, lineId, merged: existing !== null, offerSaved };
+  });
+}
+
 /** Delete a whole BOM (owner only). Lines, selections, access and publication cascade. */
 export async function deleteBom(user, bomId) {
   return withTransaction(async (conn) => {

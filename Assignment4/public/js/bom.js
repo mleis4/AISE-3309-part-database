@@ -1,6 +1,6 @@
 // BOM workspace (/app/boms/:bomId): lines, stock audit, purchasing, import, review, sharing.
-import { api, el, clear, toast, escape, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, statusBadge, playEnter } from '/js/common.js?v=20261207d';
-import { renderOffers } from '/js/offers.js?v=20261207d';
+import { api, el, clear, toast, escape, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, statusBadge, playEnter } from '/js/common.js?v=20261207e';
+import { renderOffers } from '/js/offers.js?v=20261207e';
 
 const main = document.getElementById('main');
 const bomId = location.pathname.split('/').filter(Boolean).pop();
@@ -63,6 +63,8 @@ async function mutate(method, path, body, okMessage) {
 
 const panelCtx = () => ({
   bomId, role: ws.role, getWorkspace: () => ws, reload, api, toast, escape,
+  goToLine: (lineId) => { history.replaceState(null, '', `${location.pathname}#line-${lineId}`); switchTab('lines'); },
+  openSubstitutes: (lineId) => { const line = ws.lines.find((l) => l.id === lineId && l.kind === 'catalogue'); if (line) openSubstitutes(line); },
 });
 
 // ---------------------------------------------------------------- layout
@@ -89,7 +91,7 @@ function render() {
       isOwner() ? el('button', { class: 'btn btn-primary', type: 'button', text: 'Share', onclick: openShare }) : null,
       isOwner() ? el('button', { class: 'btn btn-quiet btn-danger', type: 'button', text: 'Delete BOM', onclick: confirmDeleteBom }) : null));
 
-  const tabs = [['lines', 'Parts'], ['audit', 'Stock audit'], ['purchasing', 'Purchasing'], ['import', 'Import CSV'], ['review', 'Review BOM']];
+  const tabs = [['lines', 'Parts'], ['audit', 'Stock audit'], ['purchasing', 'Purchasing'], ['import', 'Import'], ['review', 'Review BOM'], ['assistant', 'Ask']];
   const tabBar = el('div', { class: 'tabs', role: 'tablist', 'aria-label': 'BOM sections' },
     tabs.map(([key, label]) => el('button', {
       class: 'tab', role: 'tab', type: 'button', id: `tab-${key}`, 'aria-selected': String(activeTab === key),
@@ -113,12 +115,41 @@ function switchTab(key) {
 function renderTab(body) {
   if (activeTab === 'lines') return renderLines(body);
   if (activeTab === 'audit') return renderAudit(body);
-  const file = { purchasing: 'purchasing', import: 'import', review: 'review' }[activeTab];
+  if (activeTab === 'import') return renderImport(body);
+  const file = { purchasing: 'purchasing', review: 'review', assistant: 'assistant' }[activeTab];
   if (!file) { activeTab = 'lines'; return renderLines(body); }
   const box = el('div');
   body.append(box);
-  import(`/js/panels/${file}.js?v=20261207d`).then((m) => { panels[file] = m.mount(box, panelCtx()); })
+  import(`/js/panels/${file}.js?v=20261207e`).then((m) => { panels[file] = m.mount(box, panelCtx()); })
     .catch(() => box.append(el('div', { class: 'form-error', text: 'This section failed to load. Refresh the page.' })));
+}
+
+// ---------------------------------------------------------------- Import tab
+let importMode = 'paste';
+function renderImport(body) {
+  const modes = [['paste', 'Paste a list'], ['csv', 'CSV file']];
+  const seg = el('div', { class: 'segmented', role: 'tablist', 'aria-label': 'Import method' },
+    modes.map(([key, label]) => el('button', {
+      type: 'button', role: 'tab', class: 'segmented-btn', 'aria-selected': String(importMode === key), text: label,
+      onclick: () => { if (importMode !== key) { importMode = key; clear(body); renderImport(body); } },
+    })));
+  const pasteBox = el('div', { hidden: importMode !== 'paste' });
+  const csvBox = el('div', { hidden: importMode !== 'csv' });
+  body.append(seg, pasteBox, csvBox);
+  const load = (file) => import(`/js/panels/${file}.js?v=20261207e`);
+  Promise.all([load('smart-import'), load('import')]).then(([smart, csv]) => {
+    const csvPanel = csv.mount(csvBox, panelCtx());
+    panels.import = csvPanel;
+    panels.smart = smart.mount(pasteBox, panelCtx(), {
+      onContinue: (text) => {
+        importMode = 'csv';
+        pasteBox.hidden = true; csvBox.hidden = false;
+        seg.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-selected', String(modes[i][0] === 'csv')));
+        csvPanel.loadCsv(text, 'Rows from your pasted list. Check the matches, then import.');
+        csvBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      },
+    });
+  }).catch(() => body.append(el('div', { class: 'form-error', text: 'This section failed to load. Refresh the page.' })));
 }
 
 // ---------------------------------------------------------------- Parts tab
@@ -160,6 +191,7 @@ function lineRow(line) {
     el('td', {}, selCell),
     el('td', { class: 'actions' },
       el('button', { class: 'btn btn-sm', type: 'button', text: 'Compare offers', onclick: () => openCompare(line) }),
+      el('button', { class: 'btn btn-sm btn-quiet', type: 'button', text: 'Substitutes', 'aria-label': `Find substitutes for ${line.mpn}`, onclick: () => openSubstitutes(line) }),
       canEdit() ? el('button', { class: 'btn btn-sm btn-quiet btn-danger', type: 'button', text: 'Remove', 'aria-label': `Remove ${line.mpn}`, onclick: () => confirmRemove(line) }) : null));
 }
 
@@ -390,6 +422,76 @@ async function openCompare(line) {
   } catch (err) { clear(out).append(el('div', { class: 'form-error', text: err.message })); }
 }
 
+// Substitutes: catalogue candidates ranked for this line, with one-click swap.
+async function openSubstitutes(line) {
+  const out = el('div', { class: 'stack', 'aria-live': 'polite' },
+    el('div', { class: 'thinking' }, el('span', { class: 'dots', 'aria-hidden': 'true' }, el('i'), el('i'), el('i')), 'Checking approved alternatives, specs and live stock…'));
+  const d = dialog(`Substitutes for ${line.mpn}`, [
+    el('p', { class: 'muted', text: `${line.manufacturer} · ${line.name}. Quantity needed: ${fmtInt(line.quantity)}.` }),
+    out,
+  ]);
+  let data;
+  try {
+    data = await api('POST', `/api/boms/${bomId}/lines/${encodeURIComponent(line.id)}/substitutes`, {});
+  } catch (err) { clear(out).append(el('div', { class: 'form-error', role: 'alert', text: err.message })); return; }
+
+  const head = el('div', { class: 'sub-original' },
+    el('div', { class: 'small muted', text: 'Current part' }),
+    el('div', {}, data.line.facts.join(' ')));
+  if (!data.candidates.length) {
+    clear(out).append(head, el('div', { class: 'empty', text: 'No catalogue part matches this one closely enough to suggest. Try Compare offers or a manual quote.' }));
+    return;
+  }
+  const cards = data.candidates.map((c) => substituteCard(c, line, d));
+  const recommended = cards.filter((_, i) => data.candidates[i].recommended);
+  const others = cards.filter((_, i) => !data.candidates[i].recommended);
+  clear(out).append(
+    head,
+    data.summary ? el('p', { class: 'sub-summary', text: data.summary }) : null,
+    recommended.length ? el('div', { class: 'stack sub-list' }, recommended) : null,
+    others.length ? el('details', { class: 'sub-more', open: !recommended.length },
+      el('summary', { text: `${others.length} other candidate${others.length === 1 ? '' : 's'}` }),
+      el('div', { class: 'stack sub-list' }, others)) : null);
+}
+
+function substituteCard(c, line, d) {
+  const s = c.stats;
+  const stock = s.eligibleOffers
+    ? el('span', { class: 'badge badge-ok', text: `In stock for ${fmtInt(line.quantity)}` })
+    : s.offerCount ? el('span', { class: 'badge badge-warn', text: 'Short' }) : el('span', { class: 'badge badge-bad', text: 'No offers' });
+  const price = s.bestTotal ? el('div', { class: 'sub-price' },
+    el('strong', { text: money(s.bestTotal, 'CAD') }), el('span', { class: 'muted small', text: ` at ${s.bestDistributor}` })) : null;
+  const withOffer = s.bestSku ? el('input', { type: 'checkbox', checked: true, id: `so-${c.id}` }) : null;
+  const swap = canEdit() ? el('button', { class: `btn btn-sm ${c.recommended ? 'btn-primary' : ''}`, type: 'button', text: 'Swap to this part' }) : null;
+  swap?.addEventListener('click', async () => {
+    swap.disabled = true;
+    const body = { manufacturer: c.manufacturer, mpn: c.mpn, revision: ws.revision };
+    if (withOffer?.checked) body.offer = { distributor: s.bestDistributor, sku: s.bestSku };
+    try {
+      const res = await mutate('POST', `/api/boms/${bomId}/lines/${encodeURIComponent(line.id)}/replace`, body,
+        `Swapped ${line.mpn} for ${c.mpn}${res0(body)}`);
+      d.close();
+      if (res?.lineId) location.hash = `line-${res.lineId}`;
+      highlightHash();
+    } catch (err) { swap.disabled = false; toast(err.message, 'error'); }
+  });
+  return el('article', { class: `sub-card${c.recommended ? ' is-recommended' : ''}` },
+    el('div', { class: 'sub-card-head' },
+      el('div', {}, el('div', { class: 'mpn', text: c.mpn }), el('div', { class: 'sub', text: `${c.manufacturer} · ${c.name}` })),
+      price),
+    el('div', { class: 'row chips' },
+      c.recommended ? el('span', { class: 'badge badge-accent', text: 'Recommended' }) : null,
+      c.approved ? el('span', { class: 'badge badge-ok', text: 'Approved alternative' }) : null,
+      stock,
+      c.inBom ? el('span', { class: 'badge', text: 'Already in BOM' }) : null),
+    c.reason ? el('p', { class: 'sub-reason', text: c.reason }) : null,
+    c.caveat ? el('p', { class: 'sub-caveat small', text: c.caveat }) : null,
+    el('ul', { class: 'sub-facts small muted' }, c.facts.map((f) => el('li', { text: f }))),
+    swap ? el('div', { class: 'row sub-actions' }, swap,
+      withOffer ? el('label', { class: 'small muted row', for: `so-${c.id}` }, withOffer, `Choose the ${s.bestDistributor} offer too`) : null) : null);
+}
+const res0 = (body) => (body.offer ? ` and chose ${body.offer.distributor}` : '');
+
 const selPath = (line) => `/api/boms/${bomId}/lines/${encodeURIComponent(line.id)}/selection`;
 
 function manualQuoteForm(line) {
@@ -446,10 +548,16 @@ async function renderAudit(body) {
         el('td', { class: 'num', text: l.bestStock === null ? '—' : fmtInt(l.bestStock) }),
         el('td', { class: 'num', text: `${fmtInt(l.eligibleOffers)} of ${fmtInt(l.offerCount)}` }),
         el('td', { class: 'num', text: l.short ? fmtInt(l.short) : '—' }),
-        el('td', { class: 'actions' }, el('button', { class: 'btn btn-sm', type: 'button', text: 'Compare offers',
-          onclick: () => { const line = ws.lines.find((x) => x.kind === 'catalogue' && x.manufacturer === l.manufacturer && x.mpn === l.mpn); if (line) openCompare(line); } }))))))));
+        el('td', { class: 'actions' },
+          l.status === 'short' || l.status === 'no_offers'
+            ? el('button', { class: 'btn btn-sm btn-primary', type: 'button', text: 'Find substitutes',
+              onclick: () => { const line = auditLine(l); if (line) openSubstitutes(line); } }) : null,
+          el('button', { class: 'btn btn-sm', type: 'button', text: 'Compare offers',
+            onclick: () => { const line = auditLine(l); if (line) openCompare(line); } }))))))));
   } catch (err) { clear(out).append(el('div', { class: 'form-error', role: 'alert', text: err.message })); }
 }
+
+const auditLine = (l) => ws.lines.find((x) => x.kind === 'catalogue' && x.manufacturer === l.manufacturer && x.mpn === l.mpn);
 
 const stat = (label, value) => el('div', { class: 'stat' }, el('div', { class: 'stat-value', text: fmtInt(value) }), el('div', { class: 'stat-label', text: label }));
 
