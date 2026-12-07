@@ -30,7 +30,8 @@ const db = config.db.database;
 const data = dump([...PRIVATE_TABLES.map((t) => `--ignore-table=${db}.${t}`), '--routines', db]);
 const structure = dump(['--no-data', db, ...PRIVATE_TABLES]);
 // Views get DEFINER=`user`@`host`; strip it so any account can restore the dump.
-const strip = (s) => s.replace(/\/\*!50013 DEFINER=`[^`]*`@`[^`]*` SQL SECURITY DEFINER \*\/\n?/g, '').replace(/DEFINER=`[^`]*`@`[^`]*` ?/g, '');
+// Views dumped from a Windows console carry cp850 session charsets, which TiDB rejects; the view text is ASCII.
+const strip = (s) => s.replace(/cp850_general_ci/g, 'utf8mb4_0900_ai_ci').replace(/= cp850 \*\//g, '= utf8mb4 */').replace(/\/\*!50013 DEFINER=`[^`]*`@`[^`]*` SQL SECURITY DEFINER \*\/\n?/g, '').replace(/DEFINER=`[^`]*`@`[^`]*` ?/g, '');
 const header = `-- Engineering Part Sourcer (AISE 3309 Group 6, Assignment 4) database export\n-- Source schema: ${db}. A3 tables + A4 migrations + seed catalogue and prepared projects.\n-- Account/session tables are structure only. Restore, then run npm run accounts:provision.\n\n`;
 mkdirSync(path.dirname(out), { recursive: true });
 writeFileSync(out, header + strip(data) + '\n-- Account and session tables (structure only)\n' + strip(structure));
