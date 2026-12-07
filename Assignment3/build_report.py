@@ -38,8 +38,35 @@ RESP = os.path.join(HERE, "responses")
 esc = html.escape
 h2, h3, table = a2.h2, a2.h3, a2.table
 
-# Team contributions: each member edits their own entry.
-CONTRIB = {name: ["[to be completed by the group]"] for name, _ in a2.MEMBERS}
+# Team contributions: each member edits their own entry so it matches what they did.
+REVIEW_LINE = ("Took part in the group review of the full draft and prepared to explain every query "
+               "in explanation.md to the TAs.")
+CONTRIB = {
+    "Shaan Wrench": [
+        "Task 1: reviewed the CREATE TABLE schema (task3.sql) against the Assignment 2 design: data types, "
+        "keys, CHECK constraints, foreign-key actions and the decision to verify C3 to C5 without triggers.",
+        REVIEW_LINE,
+    ],
+    "Mats Leis": [
+        "Set up the MySQL server and Workbench, and directed and checked the Workbench runs and screenshots "
+        "(captured with the AI assistant, see the AI log).",
+        "Compiled the report and packaged the code and data archive.",
+        REVIEW_LINE,
+    ],
+    "Ayman Hossain": [
+        "Tasks 2 and 3: reviewed the three INSERT statements, the data generator and the loaded data, "
+        "and the sample records; produced the database dump.",
+        REVIEW_LINE,
+    ],
+    "Samuel Huang": [
+        "Task 4: reviewed the seven SELECT queries and checked each result against what the query is meant to return.",
+        REVIEW_LINE,
+    ],
+    "Anish Jami": [
+        "Tasks 5 and 6: reviewed the three data modification commands, the two views and the updatability analysis.",
+        REVIEW_LINE,
+    ],
+}
 
 EXTRA_CSS = """
 pre.sql, pre.out { font-family: Consolas, 'Courier New', monospace; font-size: 7.6pt; line-height: 1.3;

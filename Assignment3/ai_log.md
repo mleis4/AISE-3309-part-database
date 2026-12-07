@@ -86,3 +86,13 @@ The work was done in one session, following the agent specs in `.claude/agents/`
 - All SQL statements and recorded responses. No database was touched.
 
 **How the output was checked:** the PDF was rebuilt (still 56 pages) and pages 26, 45 and 54 were viewed. A text search finds no "salted" or "section V".
+
+## 2026-12-06: team contributions in the report
+
+**Asked:** "add contributions to the report".
+
+**What was done:** Claude filled `CONTRIB` in `build_report.py` with one entry per member, following the review split the group was given (Shaan: Task 1; Ayman: Tasks 2–3 and the dump; Samuel: Task 4; Anish: Tasks 5–6; Mats: setup, report and packaging), and rebuilt the PDF and the zip.
+
+**How the output was checked:** the rebuilt HTML no longer contains "[to be completed by the group]".
+
+**Notes for the group:** these entries are a draft based on the planned split. Each member should correct their own entry before submission.
