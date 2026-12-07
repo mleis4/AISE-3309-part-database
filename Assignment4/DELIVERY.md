@@ -4,6 +4,18 @@
 
 The official A4 brief requires an AI-assisted full-stack app attached to the team's MySQL database, five distinct functions proven through the UI, a mix of writes and reads, at least two meaningful SQL queries, a developer reflection and a source/data archive. A supporting read used only to confirm a mutation does not count as its own function. Show input, action and result for each counted function. [Official A4 activity](https://ca.kritik.io/course/cmuagw8am00mp0pwzfmfzy0dc/activity/cmwwjakit000u0pvig7lwgz40) · [Full rubric](https://ca.kritik.io/course/cmuagw8am00mp0pwzfmfzy0dc/activity/cmwwjakit000u0pvig7lwgz40/rubric/cmwwjakix000v0pviegejbyi5)
 
+### Course acceptance
+
+- [ ] **Task 1 · Prompt and generate.** Use an LLM to generate the app. Save actual prompts and prepare five independently actionable features. The stock audit takes a BOM and shortage filter. Supplier comparison takes a part and purchase quantity. Each answers a different sourcing question. Use the ordinary workspace read to confirm edits.
+- [ ] **Task 2 · Integrate and configure.** Connect a standalone browser and Express app to the real Assignment 3 database on native MySQL. Keep host, username, password and database in local `.env` configuration and provide safe placeholders in `.env.example`. Verify the browser-to-API-to-MySQL path with the original relation and key names.
+- [ ] **Task 3 · Refine, debug and test.** Run all five actions in a browser using a clean restore. Check correct results and useful error behavior. Keep evidence of a real issue, diagnosis and retest. Be able to explain the two queries and their results.
+- [ ] **Live demo and reflection.** Make the problem and goal clear, show input → action → result for each of the five, and present one developer reflection slide with the tool, three to five actual prompts, what worked on the first try, the hardest bug and how the fix was verified.
+- [ ] **Final archive.** Submit one ZIP with complete application source, `package.json`, `.env.example`, and a fresh database dump after testing. Inspect the exact ZIP for the exclusions in [Archive](#archive) and run it from a clean extraction.
+
+The coursework acceptance path is local native MySQL. Add hosted access, collaborative roles, Marketplace browsing and the runtime Gemini reviewer around the verified five-feature path. Keep the first snapshot and the required reflection usable through provider or credential delays.
+
+### Rubric evidence
+
 | Rubric area | Evidence to show |
 | --- | --- |
 | Functionality | A clear problem, all five actions from a normal browser, visible outcomes and changes that survive refresh |
@@ -50,7 +62,7 @@ Include application source, `package.json`, lockfile, `.env.example`, a README w
 
 ## Demo
 
-The instructor gives **10 minutes**. Allow **1 minute setup**, **30 seconds problem overview**, **5 minutes for the feature demo**, an **optional 1 minute for AI features**, and **2 minutes 30 seconds Q&A**. Include the required developer reflection within the five-minute demo or at the start of the optional AI minute as agreed with the TA. The instructor allows a prerecorded demo with live commentary if slow queries are an issue. [Presentation notice](https://westernu.brightspace.com/d2l/le/news/201850/428888/view)
+The instructor gives **10 minutes**. Allow **1 minute setup**, **30 seconds problem overview**, **5 minutes for the feature demo**, an **optional 1 minute for AI features**, and **2 minutes 30 seconds Q&A**. Reserve the last 30–45 seconds of the five-minute demo for the required developer reflection. Use the optional minute for the runtime Gemini feature. The instructor allows a prerecorded demo with live commentary if slow queries are an issue. [Presentation notice](https://westernu.brightspace.com/d2l/le/news/201850/428888/view)
 
 1. State the problem in plain terms. A parts list gives quantities. The app finds what can actually be sourced and shows what needs attention.
 2. Open a prepared Marketplace project as a guest. Sign in, make a private copy and show the five lines or the selected final count. Explain why the copy has its own owner.
