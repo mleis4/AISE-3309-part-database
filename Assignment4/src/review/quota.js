@@ -3,10 +3,11 @@ import { query } from '../db/pool.js';
 /*
  * Server-enforced review quota on a4_review_usage. A request reserves a
  * 'pending' row first and then counts, so two concurrent requests cannot both
- * slip under the limit. Rows with outcome no_key or quota never count.
+ * slip under the limit. Rows with outcome no_key, quota or stale never count.
  */
 
-const COUNTED = "outcome NOT IN ('no_key', 'quota')";
+// 'stale': the BOM changed during the call and the result was discarded.
+const COUNTED = "outcome NOT IN ('no_key', 'quota', 'stale')";
 
 export async function recordUsage(accountId, bomId, outcome) {
   const res = await query('INSERT INTO a4_review_usage (account_id, bom_id, outcome) VALUES (?, ?, ?)', [accountId, bomId, outcome]);

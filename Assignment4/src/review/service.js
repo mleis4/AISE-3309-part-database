@@ -27,6 +27,11 @@ export const reviewDeps = {
 
 const staleRevision = () => conflict('stale_revision', 'This BOM changed since you opened it. Reload to see the latest version, then run the review again.');
 
+/** Record the final outcome; a failed bookkeeping write never hides the review. */
+async function settle(usageId, outcome) {
+  try { await quota.setOutcome(usageId, outcome); } catch (err) { reviewDeps.log(`[review] could not record outcome ${outcome}: ${err.message}`); }
+}
+
 async function currentRevision(bomId, user) {
   return (await resolveBom(bomId, user)).revision;
 }
@@ -80,17 +85,21 @@ export async function runReview(user, bomId, { revision, priority }) {
     result = validateOutput(output, { facts: input.facts, lineIds: input.lines.map((l) => l.id) });
   } catch (err) {
     if (!(err instanceof ProviderError)) {
-      await quota.setOutcome(reservation.usageId, 'provider_error').catch(() => {});
+      await settle(reservation.usageId, 'provider_error');
       throw err;
     }
     reviewDeps.log(`[review] ${err.outcome}: ${err.message}`);
-    await quota.setOutcome(reservation.usageId, err.outcome);
+    await settle(reservation.usageId, err.outcome);
     return unavailable(MESSAGES.unavailable);
   }
-  await quota.setOutcome(reservation.usageId, 'ok');
 
-  // A teammate may have edited the BOM while the model was running.
-  if ((await currentRevision(bomId, user)) !== bom.revision) throw staleRevision();
+  // A teammate may have edited the BOM while the model was running; the
+  // discarded result does not count against the user's quota.
+  if ((await currentRevision(bomId, user)) !== bom.revision) {
+    await settle(reservation.usageId, 'stale');
+    throw staleRevision();
+  }
+  await settle(reservation.usageId, 'ok');
 
   return {
     status: 'ok',

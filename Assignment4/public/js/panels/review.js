@@ -160,7 +160,8 @@ export function mount(container, ctx) {
       status.append(el('p', { className: 'badge badge-warn' }, result.message));
     }
     const facts = result?.facts || error?.body?.facts;
-    if (facts) body.append(renderFacts(ctx, facts));
+    const hasLines = (ws?.lines || []).length > 0;
+    if (facts && hasLines) body.append(renderFacts(ctx, facts));
   }
 
   async function run() {
