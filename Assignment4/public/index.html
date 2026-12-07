@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Part Sourcer · Turn a parts list into an order you can place</title>
+  <meta name="description" content="Part Sourcer checks distributor stock at the order quantity, compares supplier totals including packaging and shipping, and hands off a grouped purchase list.">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="topbar" class="topbar"></header>
+  <main id="main" class="page">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Engineering Part Sourcer</p>
+        <h1 id="hero-title">Turn a parts list into an order you can actually place</h1>
+        <p class="lead">A BOM tells you quantities. Part Sourcer checks real distributor stock at the quantity you would actually order, compares supplier totals including packaging and shipping, flags shortages before they hold up a build, and hands off a purchase list grouped by supplier.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="/marketplace">Browse Marketplace</a>
+          <a class="btn btn-lg" id="secondary-cta" href="/sign-in">Sign in</a>
+        </div>
+      </div>
+      <figure class="hero-shot">
+        <img src="/img/workspace.png" width="1280" height="800" alt="A BOM workspace showing part lines, a shortage audit with an amount short, and offers compared by estimated total.">
+      </figure>
+    </section>
+
+    <section class="features" aria-label="What Part Sourcer does">
+      <article class="feature panel">
+        <h2 class="feature-title">Stock audit at order quantity</h2>
+        <p>Minimums and pack multiples are applied first, then each listing's stock is checked against the quantity you would really order. Lines that cannot be filled show exactly how many are short.</p>
+      </article>
+      <article class="feature panel">
+        <h2 class="feature-title">Compare offers with packaging and shipping</h2>
+        <p>Offers are ranked by ordered quantity times unit price plus known fees, so a cheaper unit price on a full reel or a separate shipping charge does not hide the real total.</p>
+      </article>
+      <article class="feature panel">
+        <h2 class="feature-title">Share with your team</h2>
+        <p>Give teammates private Viewer or Editor access, publish a read-only link for anyone, or list the project in the Marketplace so others can copy it.</p>
+      </article>
+    </section>
+  </main>
+  <footer class="footer">AISE 3309 Group 6 · Prices and stock are prepared planning estimates, not live quotes.</footer>
+  <script type="module" src="/js/landing.js"></script>
+</body>
+</html>
