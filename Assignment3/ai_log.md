@@ -119,3 +119,15 @@ The work was done in one session, following the agent specs in `.claude/agents/`
 **Not changed:** no SQL file, recorded response, screenshot or database.
 
 **How the output was checked:** the PDF and zip were rebuilt and the changed pages were viewed.
+
+## 2026-12-06: Dump views made portable (Claude Code)
+
+**Asked:** fix the dump so its views work on another server, and explain in section 3.5 why the dump is not a Workbench Data Export.
+
+**What was found first:** Claude opened MySQL Workbench 26.10 on the group's Mac (connection Local MySQL) to make a Workbench export. This version has no Server > Data Export screen; the only export command, Dump to Disk on a schema's right-click menu, was greyed out. Nothing was created, changed or run in Workbench or on the server.
+
+**What was changed:**
+- `DUMP/ep_sourcer_dump.sql`: removed the two lines `/*!50013 DEFINER=`ep_agent`@`localhost` SQL SECURITY DEFINER */`, one for each view. With them, the views named a user that exists only on the machine where the dump was made, so after a restore elsewhere every query on BOMTotals or InStockListing would fail with ERROR 1449. Without them, the user who restores the dump becomes the views' owner. No other line changed: the tables, data and view definitions are the same.
+- `build_report.py`, section 3.5: says why the dump was made with `mysqldump` and that the views name no owner.
+
+**How the output was checked:** `grep` finds no `ep_agent` left in the dump, and the diff shows only the two deleted lines. The restore was not run, because the project allows the agent no server that a fresh restore could go to. The remaining view statements have the standard form `CREATE ALGORITHM=UNDEFINED VIEW ...`. The PDF and zip were rebuilt and section 3.5 was viewed.
