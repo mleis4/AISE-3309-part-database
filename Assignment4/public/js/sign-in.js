@@ -24,7 +24,7 @@ if (user) {
 } else {
   renderTopbar(null, 'signin');
   // Already on the sign-in page: the top bar's own Sign in button would only link back here.
-  document.querySelector('#topbar .nav-right')?.replaceChildren();
+  document.querySelector('#topbar .nav-right a.btn')?.remove();
   if (next.startsWith('/p/')) {
     document.getElementById('sign-in-context').textContent = 'Sign in to make a private copy of this project. You will come back to it afterwards.';
   }

@@ -1,5 +1,5 @@
 // My BOMs (/app) and Parts catalogue (/app/parts)
-import { api, el, clear, toast, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money } from '/js/common.js';
+import { api, el, clear, toast, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, playEnter } from '/js/common.js';
 
 const main = document.getElementById('main');
 const isParts = location.pathname === '/app/parts';
@@ -51,6 +51,7 @@ async function renderBoms() {
     clear(shared).append(el('h2', { id: 'shared-h', text: `Shared with me (${data.sharedWithMe.length})` }),
       data.sharedWithMe.length ? bomTable(data.sharedWithMe, true)
         : el('div', { class: 'empty', text: 'When a teammate gives you Viewer or Editor access to a BOM, it appears here.' }));
+    playEnter(main);
   } catch (err) {
     clear(owned).append(el('div', { class: 'form-error', role: 'alert', text: err.message }),
       el('button', { class: 'btn', type: 'button', text: 'Retry', onclick: renderBoms }));

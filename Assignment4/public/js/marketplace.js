@@ -1,5 +1,5 @@
 // Public Marketplace: title search and category filter over published snapshots.
-import { api, el, clear, getMe, renderTopbar, fmtInt } from '/js/common.js';
+import { api, el, clear, getMe, renderTopbar, fmtInt, icon, spotlight, countUp } from '/js/common.js';
 
 const form = document.getElementById('market-filters');
 const input = document.getElementById('market-q');
@@ -54,17 +54,43 @@ function renderChips() {
   clear(chipBox).append(chip('', 'All'), ...categories.map((c) => chip(c, c)));
 }
 
-function card(project) {
+const COVERS = { Robotics: 'robotics', Power: 'power', Sensors: 'sensors', Audio: 'audio', IoT: 'iot', Tools: 'tools' };
+const coverSrc = (category) => `/img/market/${COVERS[category] || 'other'}.svg`;
+
+function card(project, { featured = false, index = 0 } = {}) {
   const parts = `${fmtInt(project.partCount)} ${project.partCount === 1 ? 'part' : 'parts'}`;
-  return el('a', { class: 'card market-card', href: `/p/${encodeURIComponent(project.token)}` },
-    el('div', { class: 'market-card-top' },
-      el('span', { class: 'badge badge-accent', text: project.category })),
-    el('h2', { class: 'market-card-title', text: project.title }),
-    project.description ? el('p', { class: 'clamp-3', text: project.description }) : el('p', { class: 'muted', text: 'No description.' }),
-    el('div', { class: 'card-meta' },
-      el('span', { text: parts }),
-      el('span', { 'aria-hidden': 'true', text: '·' }),
-      el('span', { text: `${fmtInt(project.unitCount)} units` })));
+  const node = el('a', { class: `card market-card rise${featured ? ' market-featured' : ''}`, href: `/p/${encodeURIComponent(project.token)}` },
+    el('div', { class: 'market-cover' },
+      el('img', { src: coverSrc(project.category), alt: '', width: 640, height: 320, loading: 'lazy' }),
+      el('span', { class: 'badge', text: project.category })),
+    el('div', { class: 'market-card-body' },
+      featured ? el('span', { class: 'feat-label' }, icon('sparkle'), 'Featured') : null,
+      el('h2', { class: 'market-card-title', text: project.title }),
+      project.description ? el('p', { class: 'clamp-3', text: project.description }) : el('p', { class: 'muted', text: 'No description.' }),
+      el('div', { class: 'card-meta' },
+        el('span', { class: 'meta-item' }, icon('cpu'), parts),
+        el('span', { class: 'meta-item' }, icon('box'), `${fmtInt(project.unitCount)} units`),
+        el('span', { class: 'open-hint', 'aria-hidden': 'true' }, 'View', icon('arrow')))));
+  node.style.setProperty('--i', String(Math.min(index, 8)));
+  // Vary repeated category art a little per project so cards don't look identical.
+  const h = [...String(project.token)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const img = node.querySelector('.market-cover img');
+  img.style.filter = `hue-rotate(${(h % 50) - 25}deg) saturate(${1 + (h % 3) * 0.08})`;
+  if (h % 2 && project.category !== 'Tools') img.style.scale = '-1 1';
+  return spotlight(node);
+}
+
+function renderHeroStats(projects) {
+  const box = document.getElementById('market-hero-stats');
+  if (!box || box.childElementCount) return;
+  const stat = (value, label) => {
+    const v = el('strong');
+    countUp(v, value);
+    return el('div', {}, v, el('span', { text: label }));
+  };
+  box.append(stat(projects.length, projects.length === 1 ? 'Project' : 'Projects'),
+    stat(projects.reduce((n, p) => n + Number(p.partCount || 0), 0), 'Parts listed'),
+    stat(categories.length, 'Categories'));
 }
 
 function describeFilters() {
@@ -120,7 +146,10 @@ async function load() {
     const n = data.projects.length;
     const filtered = describeFilters();
     statusEl.textContent = `${n} ${n === 1 ? 'project' : 'projects'}${filtered ? ` matching ${filtered}` : ''}`;
-    clear(results).append(el('div', { class: 'grid market-grid' }, data.projects.map(card)));
+    if (!state.q && !state.category) renderHeroStats(data.projects);
+    const showFeatured = !state.q && !state.category && n > 2;
+    clear(results).append(el('div', { class: 'grid market-grid' },
+      data.projects.map((p, i) => card(p, { featured: showFeatured && i === 0, index: i }))));
   } catch (err) {
     if (seq !== requestSeq) return;
     results.removeAttribute('aria-busy');

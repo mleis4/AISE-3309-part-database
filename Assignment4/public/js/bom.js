@@ -1,5 +1,5 @@
 // BOM workspace (/app/boms/:bomId): lines, stock audit, purchasing, import, review, sharing.
-import { api, el, clear, toast, escape, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, statusBadge } from '/js/common.js';
+import { api, el, clear, toast, escape, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, statusBadge, playEnter } from '/js/common.js';
 import { renderOffers } from '/js/offers.js';
 
 const main = document.getElementById('main');
@@ -10,6 +10,7 @@ renderTopbar(user, 'boms');
 let ws = null;            // latest workspace from GET /api/boms/:id
 let activeTab = new URLSearchParams(location.search).get('tab') || 'lines';
 const panels = {};        // mounted panel modules by tab
+let pendingEnter = true;  // play entrance motion on first render and tab switches
 const canEdit = () => ws && (ws.role === 'owner' || ws.role === 'editor');
 const isOwner = () => ws && ws.role === 'owner';
 
@@ -97,10 +98,12 @@ function render() {
   const body = el('section', { id: 'tabpanel', role: 'tabpanel', 'aria-labelledby': `tab-${activeTab}` });
   clear(main).append(head, tabBar, body);
   renderTab(body);
+  if (pendingEnter) { pendingEnter = false; playEnter(main); }
 }
 
 function switchTab(key) {
   activeTab = key;
+  pendingEnter = true;
   const qs = new URLSearchParams(location.search);
   if (key === 'lines') qs.delete('tab'); else qs.set('tab', key);
   history.replaceState(null, '', `${location.pathname}${qs.toString() ? `?${qs}` : ''}${location.hash}`);

@@ -5,17 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Marketplace · Part Sourcer</title>
   <link rel="stylesheet" href="/css/app.css">
+  <script src="/js/theme.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header id="topbar" class="topbar"></header>
   <main id="main" class="page">
-    <div class="page-header">
+    <section class="market-hero" aria-labelledby="market-title">
       <div>
-        <h1>Marketplace</h1>
-        <p>Read-only parts lists published by other teams. Open one to see its parts, then copy it into a private BOM.</p>
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Open hardware parts lists</p>
+        <h1 id="market-title">Marketplace</h1>
+        <p>Parts lists published by other teams. Open one to see its parts, then copy it into a private BOM you can edit.</p>
+        <div class="market-hero-stats" id="market-hero-stats" aria-live="polite"></div>
       </div>
-    </div>
+      <div class="market-hero-art" aria-hidden="true">
+        <img src="/img/market/robotics.svg" alt="" width="640" height="320">
+        <img src="/img/market/power.svg" alt="" width="640" height="320">
+        <img src="/img/market/sensors.svg" alt="" width="640" height="320">
+      </div>
+    </section>
     <form class="market-filters" id="market-filters" role="search" aria-label="Filter projects">
       <div class="market-search">
         <label class="sr-only" for="market-q">Search projects</label>

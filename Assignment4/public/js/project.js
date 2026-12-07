@@ -1,5 +1,5 @@
 // Public read-only snapshot at /p/:token, with the Copy BOM flow.
-import { api, el, clear, toast, getMe, renderTopbar, showFieldErrors, formError, fmtInt } from '/js/common.js';
+import { api, el, clear, toast, getMe, renderTopbar, showFieldErrors, formError, fmtInt, icon } from '/js/common.js';
 
 const root = document.getElementById('project-root');
 const dialog = document.getElementById('copy-dialog');
@@ -88,13 +88,17 @@ function partsTable(lines) {
       el('tbody', {}, rows)));
 }
 
+const COVERS = { Robotics: 'robotics', Power: 'power', Sensors: 'sensors', Audio: 'audio', IoT: 'iot', Tools: 'tools' };
+const coverSrc = (category) => `/img/market/${COVERS[category] || 'other'}.svg`;
+
 function renderProject() {
   document.title = `${project.title} · Part Sourcer`;
   const published = formatDate(project.publishedAt);
   const units = project.lines.reduce((sum, l) => sum + Number(l.quantity || 0), 0);
-  const copyBtn = el('button', { type: 'button', class: 'btn btn-primary', id: 'copy-open', text: 'Copy BOM', onclick: startCopy });
+  const copyBtn = el('button', { type: 'button', class: 'btn btn-primary btn-lg', id: 'copy-open', onclick: startCopy }, icon('copy'), 'Copy BOM');
   clear(root).append(
     el('nav', { class: 'breadcrumb', 'aria-label': 'Breadcrumb' }, el('a', { href: '/marketplace', text: 'Marketplace' }), ' / ', project.title),
+    el('div', { class: 'project-cover rise' }, el('img', { src: coverSrc(project.category), alt: '', width: 640, height: 320 })),
     el('div', { class: 'workspace-head project-head' },
       el('div', { class: 'project-intro' },
         el('div', { class: 'row project-tags' },
