@@ -1,7 +1,7 @@
 // Shared chat conversation used by the BOM Ask tab and the corner assistant.
 // Answers arrive as segments (text and line references); line references
 // render as buttons. textContent only; history lives in sessionStorage.
-import { el, clear } from '/js/common.js?v=20261207f';
+import { el, clear } from '/js/common.js?v=20261207g';
 
 export const MAX_QUESTION = 1000;
 

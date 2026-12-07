@@ -1,7 +1,7 @@
 // BOM workspace (/app/boms/:bomId): lines, stock audit, purchasing, import, review, sharing.
-import { api, el, clear, toast, escape, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, statusBadge, playEnter } from '/js/common.js?v=20261207f';
-import { partCell } from '/js/part-icon.js?v=20261207f';
-import { renderOffers } from '/js/offers.js?v=20261207f';
+import { api, el, clear, toast, escape, requireSignIn, renderTopbar, showFieldErrors, formError, fmtInt, money, statusBadge, playEnter } from '/js/common.js?v=20261207g';
+import { partCell } from '/js/part-icon.js?v=20261207g';
+import { renderOffers } from '/js/offers.js?v=20261207g';
 
 const main = document.getElementById('main');
 const bomId = location.pathname.split('/').filter(Boolean).pop();
@@ -126,7 +126,7 @@ function renderTab(body) {
   if (!file) { activeTab = 'lines'; return renderLines(body); }
   const box = el('div');
   body.append(box);
-  import(`/js/panels/${file}.js?v=20261207f`).then((m) => { panels[file] = m.mount(box, panelCtx()); })
+  import(`/js/panels/${file}.js?v=20261207g`).then((m) => { panels[file] = m.mount(box, panelCtx()); })
     .catch(() => box.append(el('div', { class: 'form-error', text: 'This section failed to load. Refresh the page.' })));
 }
 
@@ -142,7 +142,7 @@ function renderImport(body) {
   const pasteBox = el('div', { hidden: importMode !== 'paste' });
   const csvBox = el('div', { hidden: importMode !== 'csv' });
   body.append(seg, pasteBox, csvBox);
-  const load = (file) => import(`/js/panels/${file}.js?v=20261207f`);
+  const load = (file) => import(`/js/panels/${file}.js?v=20261207g`);
   Promise.all([load('smart-import'), load('import')]).then(([smart, csv]) => {
     const csvPanel = csv.mount(csvBox, panelCtx());
     panels.import = csvPanel;
@@ -223,9 +223,13 @@ function qtyForm(line) {
     el('button', { class: 'btn btn-sm', type: 'submit', text: 'Save', hidden: true }));
   const input = form.elements.quantity;
   const btn = form.querySelector('button');
+  let saving = false;
   input.addEventListener('input', () => { btn.hidden = String(input.value) === String(line.quantity); showFieldErrors(form, null); });
+  // Save when the field loses focus too, not only on Enter.
+  input.addEventListener('change', () => { if (!saving && String(input.value).trim() !== String(line.quantity)) form.requestSubmit(); });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (saving) return;
     const raw = input.value.trim();
     const n = Number(raw);
     if (!/^\d+$/.test(raw) || !Number.isInteger(n) || n < 1 || n > 1000000) {
@@ -234,12 +238,15 @@ function qtyForm(line) {
       return;
     }
     btn.disabled = true;
+    saving = true;
     try {
       await mutate('PATCH', `/api/boms/${bomId}/lines/${encodeURIComponent(line.id)}`, { quantity: n, revision: ws.revision },
         `Quantity for ${line.mpn || line.label} saved: ${fmtInt(n)}`);
     } catch (err) {
       btn.disabled = false;
       if (err.fields) showFieldErrors(form, err);
+    } finally {
+      saving = false;
     }
   });
   return form;
@@ -261,7 +268,7 @@ function addPartPanel() {
     clear(results).append(el('p', { class: 'muted', text: 'Searching…' }));
     try {
       const { parts } = await api('GET', `/api/parts?${new URLSearchParams({ q })}`);
-      clear(results).append(parts.length ? searchTable(parts, (p) => addPart(p)) : el('p', { class: 'muted', text: `No catalogue part matches “${q}”. Use Add manual line to keep it as a draft.` }));
+      clear(results).append(parts.length ? searchTable(parts, (p, qty) => addPart(p, qty)) : el('p', { class: 'muted', text: `No catalogue part matches “${q}”. Use Add manual line to keep it as a draft.` }));
     } catch (err) { clear(results).append(el('div', { class: 'form-error', text: err.message })); }
   });
   return el('div', { class: 'panel stack' }, form, results);
@@ -324,7 +331,7 @@ function confirmRemove(line) {
 }
 
 function confirmDeleteBom() {
-  const btn = el('button', { class: 'btn btn-primary', type: 'button', text: 'Delete BOM' });
+  const btn = el('button', { class: 'btn btn-destructive', type: 'button', text: 'Delete BOM' });
   const d = dialog(`Delete “${ws.name}”?`, [el('p', { text: 'This deletes the BOM, its lines, chosen offers, collaborator access and any public link. This cannot be undone.' })], btn);
   btn.addEventListener('click', async () => {
     btn.disabled = true;

@@ -1,6 +1,6 @@
 // Public read-only snapshot at /p/:token, with the Copy BOM flow.
-import { api, el, clear, toast, getMe, renderTopbar, showFieldErrors, formError, fmtInt, icon } from '/js/common.js?v=20261207f';
-import { partCell } from '/js/part-icon.js?v=20261207f';
+import { api, el, clear, toast, getMe, renderTopbar, showFieldErrors, formError, fmtInt, icon } from '/js/common.js?v=20261207g';
+import { partCell } from '/js/part-icon.js?v=20261207g';
 
 const root = document.getElementById('project-root');
 const dialog = document.getElementById('copy-dialog');
@@ -90,7 +90,7 @@ function partsTable(lines) {
 }
 
 const COVERS = { Robotics: 'robotics', Power: 'power', Sensors: 'sensors', Audio: 'audio', IoT: 'iot', Tools: 'tools' };
-const coverSrc = (category) => `/img/market/${COVERS[category] || 'other'}.svg?v=20261207f`;
+const coverSrc = (category) => `/img/market/${COVERS[category] || 'other'}.svg?v=20261207g`;
 
 function renderProject() {
   document.title = `${project.title} · Part Sourcer`;

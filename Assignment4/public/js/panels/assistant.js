@@ -1,6 +1,6 @@
 // Ask tab: chat with the sourcing assistant about this BOM.
-import { el } from '/js/common.js?v=20261207f';
-import { createChat } from '/js/chat-core.js?v=20261207f';
+import { el } from '/js/common.js?v=20261207g';
+import { createChat } from '/js/chat-core.js?v=20261207g';
 
 export const BOM_SUGGESTIONS = [
   'What is driving the cost of this BOM?',

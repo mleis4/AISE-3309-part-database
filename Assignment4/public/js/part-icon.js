@@ -1,7 +1,7 @@
 // Small top-down renderings of electronic parts, chosen from the catalogue
 // category and the package named in the part's description. Built with DOM
 // calls only (the CSP forbids inline markup and style attributes).
-import { el } from '/js/common.js?v=20261207f';
+import { el } from '/js/common.js?v=20261207g';
 
 const NS = 'http://www.w3.org/2000/svg';
 

@@ -1,5 +1,5 @@
 // Offer comparison table shared by the Parts page and the BOM workspace.
-import { el, money, fmtInt } from '/js/common.js?v=20261207f';
+import { el, money, fmtInt } from '/js/common.js?v=20261207g';
 
 const safeUrl = (u) => { try { const x = new URL(u); return ['http:', 'https:'].includes(x.protocol) ? x.href : null; } catch { return null; } };
 
@@ -45,6 +45,7 @@ export function renderOffers(data, opts = {}) {
       el('td', { class: 'num' }, fmtInt(o.orderQuantity), orderNote && o.orderQuantity !== quantity ? el('div', { class: 'muted small', text: `need ${fmtInt(quantity)}` }) : null),
       el('td', { class: 'num' }, stockCell),
       el('td', { class: 'num hide-sm', text: money(o.shippingFee) }),
+      el('td', { class: 'num hide-sm', text: o.estShipDays == null ? '—' : `${o.estShipDays} ${Number(o.estShipDays) === 1 ? 'day' : 'days'}` }),
       el('td', { class: 'num' }, el('strong', { text: money(o.estimatedTotal, o.currency) })),
       opts.onChoose ? el('td', { class: 'actions' }, el('button', {
         class: isBest(o) ? 'btn btn-sm btn-primary' : 'btn btn-sm', type: 'button',
@@ -59,7 +60,7 @@ export function renderOffers(data, opts = {}) {
       el('thead', {}, el('tr', {},
         el('th', { scope: 'col', text: 'Distributor' }), el('th', { scope: 'col', class: 'num', text: 'Unit price' }),
         el('th', { scope: 'col', class: 'num', text: 'Order qty' }), el('th', { scope: 'col', class: 'num', text: 'Stock' }),
-        el('th', { scope: 'col', class: 'num hide-sm', text: 'Shipping' }), el('th', { scope: 'col', class: 'num', text: 'Est. total' }),
+        el('th', { scope: 'col', class: 'num hide-sm', text: 'Shipping' }), el('th', { scope: 'col', class: 'num hide-sm', text: 'Ships in' }), el('th', { scope: 'col', class: 'num', text: 'Est. total' }),
         opts.onChoose ? el('th', { scope: 'col', class: 'actions', text: '' }) : null)),
       el('tbody', {}, rows))),
     el('p', { class: 'muted small', text: 'Estimated total = order quantity × unit price + the distributor’s shipping fee. Order quantity is raised to the minimum order and package multiple. Tax and duties are not included.' }));
