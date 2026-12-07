@@ -1,5 +1,5 @@
 // Public Marketplace: title search and category filter over published snapshots.
-import { api, el, clear, getMe, renderTopbar, fmtInt, icon, spotlight, countUp } from '/js/common.js';
+import { api, el, clear, getMe, renderTopbar, fmtInt, icon, spotlight, countUp } from '/js/common.js?v=20261207b';
 
 const form = document.getElementById('market-filters');
 const input = document.getElementById('market-q');

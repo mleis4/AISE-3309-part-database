@@ -59,7 +59,7 @@ app.get('/app', page('app.html'));
 app.get('/app/parts', page('app.html'));
 app.get('/app/boms/:bomId', page('bom.html'));
 
-app.use(express.static(PUBLIC_DIR, { index: false, maxAge: '1h' }));
+app.use(express.static(PUBLIC_DIR, { index: false, maxAge: 0 }));
 app.use((_req, res) => res.status(404).sendFile(path.join(PUBLIC_DIR, '404.html')));
 app.use(errorMiddleware);
 

@@ -1,5 +1,5 @@
 // Public read-only snapshot at /p/:token, with the Copy BOM flow.
-import { api, el, clear, toast, getMe, renderTopbar, showFieldErrors, formError, fmtInt, icon } from '/js/common.js';
+import { api, el, clear, toast, getMe, renderTopbar, showFieldErrors, formError, fmtInt, icon } from '/js/common.js?v=20261207b';
 
 const root = document.getElementById('project-root');
 const dialog = document.getElementById('copy-dialog');
