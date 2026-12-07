@@ -48,9 +48,9 @@ export function assertRole(bom, minRole) {
 /**
  * Inside a transaction: lock the BOM row, recheck the caller's role, check the
  * expected revision and bump it. Throws 403/404/409. Returns the BOM with the
- * new revision.
+ * new revision (unless bump is false).
  */
-export async function lockForWrite(conn, bomId, user, expectedRevision, minRole = 'editor') {
+export async function lockForWrite(conn, bomId, user, expectedRevision, minRole = 'editor', { bump = true } = {}) {
   const bom = await resolveBom(bomId, user, conn, { lock: true });
   assertRole(bom, minRole);
   if (expectedRevision !== undefined) {
@@ -61,6 +61,8 @@ export async function lockForWrite(conn, bomId, user, expectedRevision, minRole 
       throw conflict('stale_revision', 'Someone else changed this BOM. Reload to see the latest version, then try again.');
     }
   }
+  // Access and publication changes lock the row but leave the content revision alone.
+  if (!bump) return bom;
   await conn.execute('UPDATE a4_bom_meta SET revision = revision + 1, updated_at = CURRENT_TIMESTAMP WHERE bom_id = ?', [bom.bomId]);
   return { ...bom, revision: bom.revision + 1 };
 }
