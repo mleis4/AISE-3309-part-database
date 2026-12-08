@@ -93,26 +93,32 @@ export async function searchParts({ q, mpn, category, limit = 25, offset = 0 }) 
     const like = `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
     params.push(like, like, like);
   }
+  // Rank and page first, then add the review summary (A2 /AvgStarRating) for the page's rows only.
   const rows = await query(
-    `SELECT p.ManufacturerName AS manufacturer, p.Manufacturer_PartNum AS mpn, p.Name AS name,
-            p.Category AS category, p.Datasheet_link AS datasheetUrl,
-            COUNT(l.Distributor_PartNum) AS offerCount, MIN(l.UnitPrice) AS fromPrice,
-            MAX(CASE WHEN x.source_type = 'planning_estimate' THEN 1 ELSE 0 END) AS verified,
+    `SELECT pg.*,
             (SELECT ROUND(AVG(r.StarRating), 1) FROM review r
-              WHERE r.ManufacturerName = p.ManufacturerName AND r.Manufacturer_PartNum = p.Manufacturer_PartNum) AS avgStarRating,
+              WHERE r.ManufacturerName = pg.manufacturer AND r.Manufacturer_PartNum = pg.mpn) AS avgStarRating,
             (SELECT COUNT(*) FROM review r
-              WHERE r.ManufacturerName = p.ManufacturerName AND r.Manufacturer_PartNum = p.Manufacturer_PartNum) AS reviewCount
-       FROM part p
-       LEFT JOIN listing l ON l.ManufacturerName = p.ManufacturerName AND l.Manufacturer_PartNum = p.Manufacturer_PartNum
-       LEFT JOIN a4_listing_ext x ON x.DistributorName = l.DistributorName AND x.Distributor_PartNum = l.Distributor_PartNum
-      ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
-      GROUP BY p.ManufacturerName, p.Manufacturer_PartNum, p.Name, p.Category, p.Datasheet_link
-      ORDER BY verified DESC, (p.Manufacturer_PartNum = ?) DESC, p.Name, p.ManufacturerName, p.Manufacturer_PartNum
-      LIMIT ${Number(limit)} OFFSET ${Number(offset)}`,
-    [...params, q || mpn || ''],
+              WHERE r.ManufacturerName = pg.manufacturer AND r.Manufacturer_PartNum = pg.mpn) AS reviewCount
+       FROM (
+         SELECT p.ManufacturerName AS manufacturer, p.Manufacturer_PartNum AS mpn, p.Name AS name,
+                p.Category AS category, p.Datasheet_link AS datasheetUrl,
+                COUNT(l.Distributor_PartNum) AS offerCount, MIN(l.UnitPrice) AS fromPrice,
+                MAX(CASE WHEN x.source_type = 'planning_estimate' THEN 1 ELSE 0 END) AS verified,
+                (p.Manufacturer_PartNum = ?) AS exactMpn
+           FROM part p
+           LEFT JOIN listing l ON l.ManufacturerName = p.ManufacturerName AND l.Manufacturer_PartNum = p.Manufacturer_PartNum
+           LEFT JOIN a4_listing_ext x ON x.DistributorName = l.DistributorName AND x.Distributor_PartNum = l.Distributor_PartNum
+          ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
+          GROUP BY p.ManufacturerName, p.Manufacturer_PartNum, p.Name, p.Category, p.Datasheet_link
+          ORDER BY verified DESC, exactMpn DESC, p.Name, p.ManufacturerName, p.Manufacturer_PartNum
+          LIMIT ${Number(limit)} OFFSET ${Number(offset)}
+       ) pg
+      ORDER BY pg.verified DESC, pg.exactMpn DESC, pg.name, pg.manufacturer, pg.mpn`,
+    [q || mpn || '', ...params],
   );
-  return rows.map((r) => ({
-    ...r, offerCount: Number(r.offerCount), verified: Boolean(r.verified),
+  return rows.map(({ exactMpn, ...r }) => ({
+    ...r, offerCount: Number(r.offerCount), verified: Boolean(Number(r.verified)),
     // A2 derived attribute /AvgStarRating, one decimal, null without reviews
     avgStarRating: r.avgStarRating === null ? null : Number(r.avgStarRating), reviewCount: Number(r.reviewCount),
   }));

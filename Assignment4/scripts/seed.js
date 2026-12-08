@@ -7,6 +7,7 @@ import { closePool, withTransaction } from '../src/db/pool.js';
 import { insertBom } from '../src/boms/service.js';
 import { publishSnapshot } from '../src/sharing/service.js';
 import { buildCatalogue } from './lib/catalogue.js';
+import { shoppers, buildReviews } from './lib/activity.js';
 
 export const SEED_OWNER = 'projects@partsourcer.test';
 const BATCH = 400;
@@ -129,8 +130,35 @@ const counts = await withTransaction(async (conn) => {
       description: 'Five-part charger board: three capacitors, a current-limit resistor and a switching transistor.',
     });
   }
-  return { parts, listings, projects };
+  // 4. Sample shoppers (customer rows without sign-in) and their reviews of catalogue parts
+  const [taken] = await conn.query('SELECT Email AS e, Username AS u FROM customer');
+  const emails = new Set(taken.map((r) => r.e.toLowerCase()));
+  const usernames = new Set(taken.map((r) => r.u.toLowerCase()));
+  const pool = shoppers();
+  const reviewers = pool.filter((s) => emails.has(s.email) || !usernames.has(s.username));
+  const shopperCount = await insertBatches(conn, 'INSERT INTO customer (Email, Username, FirstName, LastName)', '',
+    reviewers.filter((s) => !emails.has(s.email)).map((s) => [s.email, s.username, s.first, s.last]), [1, 2, 3, 4]);
+  const [catalogueParts] = await conn.query(
+    `SELECT p.ManufacturerName AS manufacturer, p.Manufacturer_PartNum AS mpn, p.Category AS category,
+            EXISTS (SELECT 1 FROM bomline b WHERE b.CustomerEmail = ? AND b.ManufacturerName = p.ManufacturerName
+                       AND b.Manufacturer_PartNum = p.Manufacturer_PartNum) AS popular
+       FROM part p
+      WHERE EXISTS (SELECT 1 FROM listing l
+                      JOIN a4_listing_ext x ON x.DistributorName = l.DistributorName AND x.Distributor_PartNum = l.Distributor_PartNum
+                     WHERE l.ManufacturerName = p.ManufacturerName AND l.Manufacturer_PartNum = p.Manufacturer_PartNum
+                       AND x.source_type IN ('catalogue', 'planning_estimate'))
+      ORDER BY p.ManufacturerName, p.Manufacturer_PartNum`, [SEED_OWNER]);
+  const [haveReviews] = await conn.query(
+    `SELECT CustomerEmail AS e, ManufacturerName AS m, Manufacturer_PartNum AS n FROM review WHERE CustomerEmail LIKE '%@example.org'`);
+  const reviewed = new Set(haveReviews.map((r) => `${r.e}|${r.m}|${r.n}`.toLowerCase()));
+  const newReviews = buildReviews(catalogueParts.map((p) => ({ ...p, popular: Boolean(Number(p.popular)) })), reviewers)
+    .filter((r) => !reviewed.has(`${r.email}|${r.manufacturer}|${r.mpn}`.toLowerCase()));
+  const reviews = await insertBatches(conn,
+    'INSERT INTO review (CustomerEmail, ManufacturerName, Manufacturer_PartNum, ReviewText, StarRating)', '',
+    newReviews.map((r) => [r.email, r.manufacturer, r.mpn, r.text, r.stars]), [1, 2, 3, 4, 5]);
+
+  return { parts, listings, projects, shoppers: shopperCount, reviews };
 });
 
-console.log(`seeded ${counts.parts} new parts, ${counts.listings} new listings, ${counts.projects} new projects in ${((Date.now() - started) / 1000).toFixed(1)} s`);
+console.log(`seeded ${counts.parts} new parts, ${counts.listings} new listings, ${counts.projects} new projects, ${counts.shoppers} sample shoppers, ${counts.reviews} reviews in ${((Date.now() - started) / 1000).toFixed(1)} s`);
 await closePool();
